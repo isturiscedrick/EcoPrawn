@@ -54,7 +54,7 @@ export function SidebarTooltip({
         left: coords.left,
         transform: "translateY(-50%)",
       }}
-      className="z-[9999] pointer-events-none hidden lg:flex items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)]/95 px-3 py-1.5 text-xs text-[var(--ep-text)] shadow-2xl backdrop-blur-md animate-in fade-in duration-150 whitespace-nowrap"
+      className="z-[9999] pointer-events-none hidden lg:flex items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)]/95 px-3 py-1.5 text-xs text-[var(--ep-text)] shadow-2xl backdrop-blur-md whitespace-nowrap"
     >
       {children}
     </div>,

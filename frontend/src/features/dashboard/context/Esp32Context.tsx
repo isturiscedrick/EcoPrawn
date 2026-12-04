@@ -15,6 +15,28 @@ interface SerialSession {
   stopped: boolean;
   abort: AbortController;
 }
+class Esp32SerialSession implements SerialSession {
+  reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+  stopped = false;
+  readonly abort = new AbortController();
+
+  stop(): void {
+    this.stopped = true;
+    this.abort.abort();
+  }
+
+  async cancelReader(): Promise<void> {
+    await this.reader?.cancel().catch(() => {});
+  }
+
+  isStopped(): boolean {
+    return this.stopped;
+  }
+
+  signal(): AbortSignal {
+    return this.abort.signal;
+  }
+}
 interface Esp32ConnectionValue {
   supported: boolean | null;
   status: "disconnected" | "connecting" | "connected";
@@ -35,7 +57,7 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
   const [reading, setReading] = useState<HardwareReading | null>(null);
   const [saved, setSaved] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const session = useRef<SerialSession | null>(null);
+  const session = useRef<Esp32SerialSession | null>(null);
   const mounted = useRef(true);
 
   useEffect(() => {
@@ -44,9 +66,8 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
     return () => {
       mounted.current = false;
       if (session.current) {
-        session.current.stopped = true;
-        session.current.abort.abort();
-        void session.current.reader?.cancel().catch(() => {});
+        session.current.stop();
+        void session.current.cancelReader();
       }
     };
   }, []);
@@ -54,9 +75,8 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
   function disconnect() {
     const current = session.current;
     if (!current) return;
-    current.stopped = true;
-    current.abort.abort();
-    void current.reader?.cancel().catch(() => {});
+    current.stop();
+    void current.cancelReader();
   }
 
   async function connect(tankId: string, emptyDistance: string, fullDistance: string) {
@@ -75,7 +95,7 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
       setError("Enter both distances from 2 to 400 cm. Empty distance must be greater than full distance.");
       return;
     }
-    const current: SerialSession = { reader: null, stopped: false, abort: new AbortController() };
+    const current = new Esp32SerialSession();
     session.current = current;
     setError(null);
     setSaved(0);
@@ -86,22 +106,22 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
     try {
       // Must run directly from the button gesture so the browser can show its port chooser.
       port = await navigator.serial.requestPort();
-      if (current.stopped) return;
+      if (current.isStopped()) return;
       await port.open({ baudRate: 115200 });
-      if (current.stopped) return;
+      if (current.isStopped()) return;
       if (!port.readable) throw new Error("The serial port has no readable stream");
       current.reader = port.readable.getReader();
       if (mounted.current) setStatus("connected");
       const decoder = new TextDecoder();
       const parse = createEsp32Parser();
       let buffer = "";
-      while (!current.stopped) {
+      while (!current.isStopped()) {
         const { value, done } = await current.reader.read();
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
         if (buffer.length > 16384) { buffer = ""; continue; }
         let end: number;
-        while ((end = buffer.indexOf("\n")) !== -1 && !current.stopped) {
+        while ((end = buffer.indexOf("\n")) !== -1 && !current.isStopped()) {
           const sample = parse(buffer.slice(0, end));
           buffer = buffer.slice(end + 1);
           if (!sample) continue;
@@ -115,7 +135,7 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
               body: JSON.stringify({ tankId, ...sample, ...(calibrated ? {
                 emptyDistanceCm: Number(empty), fullDistanceCm: Number(full),
               } : {}) }),
-              signal: current.abort.signal,
+              signal: current.signal(),
             });
             const result: unknown = await response.json();
             if (!response.ok) throw new Error(typeof result === "object" && result !== null && "error" in result && typeof result.error === "string" ? result.error : "Unable to save this reading. Check that you are signed in.");
@@ -128,12 +148,12 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
                 sample.distanceCm === null ? "Ultrasonic echo missing or outside 2 to 400 cm; temperature saved." : null);
             }
           } catch (cause) {
-            if (!current.stopped && mounted.current) setError(cause instanceof Error ? cause.message : "Unable to save reading");
+            if (!current.isStopped() && mounted.current) setError(cause instanceof Error ? cause.message : "Unable to save reading");
           }
         }
       }
     } catch (cause) {
-      if (!current.stopped && mounted.current) {
+      if (!current.isStopped() && mounted.current) {
         setError(cause instanceof DOMException && cause.name === "NotFoundError" ? "No port selected." :
           "Cannot open the ESP32. Close Arduino Serial Monitor, then select its USB serial port again.");
       }

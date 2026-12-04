@@ -37,7 +37,7 @@ const SUGGESTED_QUERIES = [
 ];
 
 export function AssistantView() {
-  const { tanks, loading } = useTanks();
+  const { tanks } = useTanks();
   const liveAlerts = deriveTankAlerts(tanks);
   const activeAlertCount = liveAlerts.length;
 
@@ -241,11 +241,11 @@ Would you like me to analyze a specific tank's sensor stream or generate an auto
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span data-assistant-brand className="flex h-6 items-center gap-1.5 rounded-full bg-[var(--ep-accent-tint)] px-2.5 text-[11px] font-semibold text-[var(--ep-primary)] border border-[var(--ep-accent)]/30">
-              <Icon name="sparkles" size={13} className="text-[var(--ep-accent)] animate-pulse" />
+              <Icon name="sparkles" size={13} className="text-[var(--ep-accent)]" />
               EcoPrawn Intelligence
             </span>
             <span className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--ep-text-muted)]">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+              <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block" />
               <span className="hidden sm:inline">Active Telemetry Linked</span>
               <span className="sm:hidden">Online</span>
             </span>
@@ -382,12 +382,12 @@ Would you like me to analyze a specific tank's sensor stream or generate an auto
           {isGenerating && (
             <div className="flex gap-3 max-w-xl mr-auto">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white">
-                <Icon name="sparkles" size={16} className="animate-spin" />
+                <Icon name="sparkles" size={16} />
               </div>
               <div className="flex items-center gap-1.5 px-4 py-3 rounded-2xl rounded-tl-sm bg-[var(--ep-bg)] border border-[var(--ep-line)] text-xs text-[var(--ep-text-muted)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)] animate-bounce" />
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)] animate-bounce [animation-delay:0.15s]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)] animate-bounce [animation-delay:0.3s]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)]" />
                 <span className="ml-1 font-medium">Analyzing telemetry & telemetry models…</span>
               </div>
             </div>

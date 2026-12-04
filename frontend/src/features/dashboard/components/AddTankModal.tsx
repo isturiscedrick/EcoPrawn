@@ -274,7 +274,7 @@ export function AddTankModal({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="ep-fade-in absolute inset-0 bg-slate-950/60 backdrop-blur-md dark:bg-black/80"
+        className="absolute inset-0 bg-slate-950/60 backdrop-blur-md dark:bg-black/80"
       />
 
       <div

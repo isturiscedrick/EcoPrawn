@@ -1,8 +1,6 @@
 import "@/styles/dashboard.css";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import gsap from "gsap";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { MOTION_ALLOWED_QUERY } from "@/components/motion/motionPolicy";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { Icon } from "@/components/ui/Icon";
 import { Sidebar } from "../components/Sidebar";
@@ -53,31 +51,6 @@ export function SystemLayout({ children }: SystemLayoutProps) {
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const pullStartY = useRef<number | null>(null);
 
-  useLayoutEffect(() => {
-    const main = document.querySelector<HTMLElement>("[data-dashboard-route-content]");
-    if (!main) return;
-    const mm = gsap.matchMedia();
-    mm.add(MOTION_ALLOWED_QUERY, () => {
-      const ctx = gsap.context(() => {
-        const content = Array.from(main.children) as HTMLElement[];
-        if (content.length) gsap.fromTo(
-          content,
-          { y: 12, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.42,
-            stagger: 0.045,
-            ease: "power3.out",
-            clearProps: "transform,opacity,visibility",
-            overwrite: "auto",
-          }
-        );
-      }, main);
-      return () => ctx.revert();
-    });
-    return () => mm.revert();
-  }, [pathname]);
 
   useEffect(() => {
     const syncProfileImage = () => {
@@ -293,7 +266,7 @@ export function SystemLayout({ children }: SystemLayoutProps) {
               aria-atomic="true"
               className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 py-2.5 text-xs font-medium text-[var(--ep-primary)] shadow-sm"
             >
-              <Icon name="loader-circle" size={15} className="animate-spin" />
+              <Icon name="loader-circle" size={15} />
               <span>Refreshing data…</span>
             </div>
           )}

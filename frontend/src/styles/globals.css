@@ -1,6 +1,22 @@
 @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
-@import "tw-animate-css";
+
+/* Static UI: animations and motion are intentionally disabled across the app.
+   This also neutralizes third-party utility animation classes and legacy keyframes. */
+html {
+  scroll-behavior: auto !important;
+}
+
+.ecoprawn-root *,
+.ecoprawn-root *::before,
+.ecoprawn-root *::after {
+  animation: none !important;
+  animation-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
 
 /* Foundational tokens and shared theme components. */
 @import "./foundations/foundations.css";

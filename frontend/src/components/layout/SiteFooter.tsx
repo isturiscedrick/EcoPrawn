@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { ScrollEnhancements } from "@/components/motion/ScrollUi";
 import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { BrandMark } from "./BrandMark";
 
@@ -87,7 +86,6 @@ export function SiteFooter() {
         </div>
       </footer>
 
-      <ScrollEnhancements />
     </>
   );
 }

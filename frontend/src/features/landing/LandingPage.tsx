@@ -1,14 +1,11 @@
 import "@/styles/marketing.css";
 import { useEffect, useRef } from "react";
-import { PublicChromeMotion } from "@/components/motion/PublicChromeMotion";
 import { Link } from "@tanstack/react-router";
 import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { Reveal } from "@/components/motion/Reveal";
-import { LandingMotion } from "@/components/motion/LandingMotion";
 import { AquacultureIllustration } from "@/components/illustrations/AquacultureIllustration";
 import { heroReadoutUnits } from "@/config/sensors";
 import { heroReadouts } from "@/content/landing-preview";
@@ -18,9 +15,6 @@ import { STEPS } from "./landing-content";
 
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
-
-const buttonMotion =
-  "transition-all duration-200 hover:-translate-y-px active:translate-y-0";
 
 const eyebrow =
   "mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em]";
@@ -99,15 +93,13 @@ export function LandingPage() {
 
   return (
     <div className="ep-landing ep-business-landing flex min-h-screen flex-col">
-      <LandingMotion />
-      <PublicChromeMotion />
       <a
         href="#main"
         className={`sr-only z-[120] rounded-lg bg-[var(--ep-accent)] px-4 py-2 text-sm font-semibold text-[var(--ep-on-accent)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 ${focusRing}`}
       >
         Skip to content
       </a>
-      <SiteHeader tone="white" integrated />
+      <SiteHeader tone="white" />
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* HERO — centered product-first composition inspired by CloudNexus */}
@@ -427,9 +419,9 @@ export function LandingPage() {
           </div>
         </section>
 
-        <Reveal>
+        <div>
           <CtaBand secondaryHref="/about" secondaryLabel="See how it works" />
-        </Reveal>
+        </div>
       </main>
 
       <SiteFooter />

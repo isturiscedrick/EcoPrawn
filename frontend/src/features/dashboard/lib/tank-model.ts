@@ -97,10 +97,52 @@ const validName = (value: unknown) =>
   value.length > 0 &&
   value.length <= 100;
 
+abstract class TankValueValidator {
+  protected abstract validate(value: unknown): boolean;
+
+  accepts(value: unknown): boolean {
+    return this.validate(value);
+  }
+}
+
+class TankTextValidator extends TankValueValidator {
+  protected validate(value: unknown): boolean {
+    return validName(value);
+  }
+}
+
+class TankNumberValidator extends TankValueValidator {
+  constructor(
+    protected readonly min = 0,
+    protected readonly max = Number.MAX_VALUE,
+  ) {
+    super();
+  }
+
+  protected validate(value: unknown): boolean {
+    return validNumber(value, this.min, this.max);
+  }
+}
+
+class TankIntegerValidator extends TankNumberValidator {
+  constructor(min = 0, max = Number.MAX_VALUE) {
+    super(min, max);
+  }
+
+  protected validate(value: unknown): boolean {
+    return typeof value === "number" && Number.isInteger(value) && validNumber(value, this.min, this.max);
+  }
+}
+
+const tankTextValidator = new TankTextValidator();
+const tankNumberValidator = new TankNumberValidator();
+const tankPopulationValidator = new TankIntegerValidator(0, 2147483647);
+const tankAbnormalValidator = new TankIntegerValidator(0, 2147483647);
+
 export function isValidNewTank(input: NewTankInput): boolean {
   return (
-    validName(input.name) &&
-    validName(input.pl) &&
+    tankTextValidator.accepts(input.name) &&
+    tankTextValidator.accepts(input.pl) &&
     [
       input.biomass,
       input.fcr,
@@ -108,11 +150,9 @@ export function isValidNewTank(input: NewTankInput): boolean {
       input.dispensedToday,
       input.bodyLength,
       input.weight,
-    ].every((value) => validNumber(value)) &&
-    Number.isInteger(input.population) &&
-    validNumber(input.population, 0, 2147483647) &&
-    Number.isInteger(input.abnormal) &&
-    validNumber(input.abnormal, 0, 2147483647) &&
+    ].every((value) => tankNumberValidator.accepts(value)) &&
+    tankPopulationValidator.accepts(input.population) &&
+    tankAbnormalValidator.accepts(input.abnormal) &&
     input.abnormal <= input.population &&
     validNumber(input.dissolvedOxygen, 0, 100) &&
     validNumber(input.ph, 0, 14) &&
@@ -128,9 +168,9 @@ export function isValidTankPatch(patch: Partial<Tank>): boolean {
     entries.length > 0 &&
     entries.every(([key, value]) =>
       key === "name" || key === "pl"
-        ? validName(value)
+        ? tankTextValidator.accepts(value)
         : ["biomass", "targetToday", "fcr", "dispensedToday"].includes(key) &&
-          validNumber(value),
+          tankNumberValidator.accepts(value),
     )
   );
 }

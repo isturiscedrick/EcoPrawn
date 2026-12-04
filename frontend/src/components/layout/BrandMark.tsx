@@ -22,13 +22,13 @@ export function BrandMark({ size = 30, className = "", logoColor, logoTextColor,
         ...(logoTextColor ? { "--ep-logo-text": logoTextColor } : {}),
       } as CSSProperties}
     >
-      {/* Shrimp only. Cropped to the shrimp's bounds, same as BrandIcon. */}
+      {/* Shrimp only, cropped to the shrimp's bounds. */}
       <svg
         aria-hidden="true"
         viewBox="60 0 430 362"
         style={{ height: size, width: "auto" }}
       >
-        {SHAPES.filter((shape) => shape.kind === "shrimp").map((shape, i) => (
+        {SHAPES.map((shape, i) => (
           <path
             key={i}
             className="ep-logo-shape ep-logo-shrimp"

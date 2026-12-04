@@ -1,11 +1,8 @@
 import "@/styles/marketing.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { PublicChromeMotion } from "@/components/motion/PublicChromeMotion";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { Icon, IconChip, type IconName } from "@/components/ui/Icon";
-import { Reveal } from "@/components/motion/Reveal";
-import { AboutMotion } from "@/components/motion/AboutMotion";
 import { SectionNav } from "./SectionNav";
 import { AquacultureIllustration } from "@/components/illustrations/AquacultureIllustration";
 import { objectives, features, inScope, outOfScope } from "@/content/site";
@@ -26,9 +23,7 @@ const FEATURE_ICONS: IconName[] = ["wrench", "gauge", "eye", "repeat", "leaf"];
 export function AboutPage() {
   return (
     <div className="ep-landing ep-about-page flex min-h-screen flex-col">
-      <AboutMotion />
-      <PublicChromeMotion />
-      <SiteHeader tone="white" integrated />
+      <SiteHeader tone="white" />
 
       <main className="flex-1">
         <PageHero
@@ -82,7 +77,7 @@ export function AboutPage() {
         ========================================================= */}
         <section id="objectives" className={`w-full box-border scroll-mt-[140px] md:scroll-mt-[150px] ${SECTION_PAD}`}>
           <div className="ep-about-content-frame mx-auto w-full max-w-[1200px]">
-            <Reveal>
+            <div>
               <div className="ep-about-objective mb-6 rounded-3xl border border-l-4 border-[var(--ep-line)] border-l-[var(--ep-accent)] bg-[var(--ep-surface)] px-6 py-8 shadow-[0_16px_30px_-28px_rgba(15,23,42,0.18)] sm:px-10 sm:py-10">
                 <div className="mb-3 text-sm font-semibold text-[var(--ep-text-muted)]">
                   General objective
@@ -92,11 +87,11 @@ export function AboutPage() {
                   &quot;An AIoT-enabled system for water monitoring, precision feeding, and healthier indoor shrimp farming.&quot;
                 </p>
               </div>
-            </Reveal>
+            </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {objectives.map((objective, i) => (
-                <Reveal key={objective.num} delay={(i % 3) * 90} className="h-full">
+                <div key={objective.num} className="h-full">
                   <article className="group h-full rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--ep-accent)] hover:shadow-[0_18px_32px_-24px_rgba(15,23,42,0.22)]">
                     <IconChip
                       name={OBJECTIVE_ICONS[i] ?? "layers"}
@@ -113,7 +108,7 @@ export function AboutPage() {
                       {objective.body}
                     </p>
                   </article>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
@@ -135,7 +130,7 @@ export function AboutPage() {
           }}
         >
           <div className="ep-about-content-frame mx-auto w-full max-w-[1200px]">
-            <Reveal>
+            <div>
               <div className={`max-w-[700px] ${SECTION_HEADER_MARGIN}`}>
                 <div className={`${eyebrow} text-[var(--ep-on-deep-muted)]`}>
                   <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-zone)]" />
@@ -152,11 +147,11 @@ export function AboutPage() {
                   What each module contributes.
                 </p>
               </div>
-            </Reveal>
+            </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {features.map((feature, i) => (
-                <Reveal key={feature.index} className="h-full">
+                <div key={feature.index} className="h-full">
                   <article className="group h-full rounded-2xl border border-white/20 bg-white/[0.06] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--ep-marker)] hover:bg-white/[0.09]">
                     <div className="mb-5 flex items-center gap-4">
                       <span
@@ -189,7 +184,7 @@ export function AboutPage() {
                       ))}
                     </div>
                   </article>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
@@ -197,7 +192,7 @@ export function AboutPage() {
 
         <section className="ep-about-journey px-4 py-14 sm:px-8 sm:py-20" aria-labelledby="ep-about-journey-title">
           <div className="mx-auto w-full max-w-[1200px]">
-            <Reveal>
+            <div>
               <div className="mb-10 max-w-[42rem]">
                 <div className={`${eyebrow} text-[var(--ep-text-muted)]`}>
                   <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-accent)]" />
@@ -206,7 +201,7 @@ export function AboutPage() {
                 <h2 id="ep-about-journey-title" className={heading}>How the modules work together.</h2>
                 <p className={lead}>Four stages, from observation to management.</p>
               </div>
-            </Reveal>
+            </div>
             <AquacultureIllustration variant="about" className="ep-about-workflow-illustration" />
             <ol className="ep-about-journey-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -233,7 +228,7 @@ export function AboutPage() {
         ========================================================= */}
         <section id="scope" className={`w-full box-border scroll-mt-[140px] md:scroll-mt-[150px] ${SECTION_PAD}`}>
           <div className="ep-about-content-frame mx-auto w-full max-w-[1200px]">
-            <Reveal>
+            <div>
               <div className={`max-w-[700px] ${SECTION_HEADER_MARGIN}`}>
                 <div className={`${eyebrow} text-[var(--ep-text-muted)]`}>
                   <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-accent)]" />
@@ -247,11 +242,11 @@ export function AboutPage() {
                   actually does.
                 </p>
               </div>
-            </Reveal>
+            </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {/* In scope: solid outline */}
-              <Reveal className="h-full">
+              <div className="h-full">
                 <article className="h-full rounded-2xl border-2 border-[var(--ep-primary)] bg-[var(--ep-surface)] p-6 sm:p-8">
                   <div className="mb-6 flex items-center justify-between gap-3">
                     <h3 className="ep-font-display flex items-center gap-3 text-2xl font-semibold">
@@ -288,10 +283,10 @@ export function AboutPage() {
                     ))}
                   </div>
                 </article>
-              </Reveal>
+              </div>
 
               {/* Out of scope: dashed outline, a second signal beyond colour */}
-              <Reveal delay={120} className="h-full">
+              <div className="h-full">
                 <article className="ep-about-outscope h-full rounded-2xl border border-dashed border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.16)] sm:p-8">
                   <div className="mb-6 flex items-center justify-between gap-3">
                     <h3 className="ep-font-display flex items-center gap-3 text-2xl font-semibold">
@@ -328,7 +323,7 @@ export function AboutPage() {
                     ))}
                   </div>
                 </article>
-              </Reveal>
+              </div>
             </div>
           </div>
         </section>

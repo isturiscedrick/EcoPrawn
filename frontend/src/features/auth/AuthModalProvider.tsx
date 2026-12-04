@@ -12,7 +12,6 @@ import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/ui/Icon";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { LoginForm, type AuthMode } from "./LoginForm";
-import { AuthModalMotion, playAuthExit } from "./AuthModalMotion";
 import "@/styles/components/auth-modal.css";
 
 import { AuthModalContext } from "./AuthModalContext";
@@ -32,12 +31,12 @@ function AuthDialog({
   const panelRef = useRef<HTMLDivElement>(null);
   const closing = useRef(false);
 
-  // Every way of closing (Escape, backdrop, X button) goes through here so the
-  // exit animation plays before the dialog unmounts.
+  // Every way of closing (Escape, backdrop, X button) goes through the same
+  // immediate unmount path.
   const requestClose = useCallback(() => {
     if (closing.current) return;
     closing.current = true;
-    playAuthExit(overlayRef.current, panelRef.current, onClose);
+    onClose();
   }, [onClose]);
 
   useEffect(() => {
@@ -97,16 +96,13 @@ function AuthDialog({
       ref={overlayRef}
       className="ep-auth-overlay fixed inset-0 z-[100] flex items-center overflow-hidden overscroll-contain p-3 sm:p-6"
     >
-      {/* Backdrop (faded in and out by AuthModalMotion) */}
+      {/* Backdrop */}
       <div
         data-auth-backdrop=""
         aria-hidden="true"
         onClick={requestClose}
         className="fixed inset-0 bg-[rgba(8,30,34,0.65)] backdrop-blur-sm"
       />
-
-      {/* Decorative bubbles + all modal motion */}
-      <AuthModalMotion overlayRef={overlayRef} panelRef={panelRef} />
 
       {/* Modal panel */}
       <div

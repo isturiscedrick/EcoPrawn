@@ -47,7 +47,7 @@ function NavTooltip({
         left: coords.left,
         transform: "translateY(-50%)",
       }}
-      className="z-[9999] pointer-events-none hidden lg:flex items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)]/95 px-3 py-2 text-xs text-[var(--ep-text)] shadow-2xl backdrop-blur-md animate-in fade-in duration-150"
+      className="z-[9999] pointer-events-none hidden lg:flex items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)]/95 px-3 py-2 text-xs text-[var(--ep-text)] shadow-2xl backdrop-blur-md"
     >
       <div className="flex flex-col gap-0.5">
         <div className="flex items-center gap-2 font-semibold">
@@ -167,14 +167,14 @@ export function SidebarNavItem({
             {/* Pending Spinner in Collapsed Mode */}
             {pending && collapsed && (
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />
+                <span className="h-3 w-3 rounded-full border-2 border-current border-r-transparent" />
               </span>
             )}
 
             {/* Collapsed Alert Indicator Dot */}
             {collapsed && hasAlertBadge && !pending && (
               <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500 ring-2 ring-[var(--ep-surface)]" />
               </span>
             )}
@@ -205,7 +205,7 @@ export function SidebarNavItem({
               aria-label={`Opening ${item.label}`}
               className="ml-auto inline-flex"
             >
-              <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />
+              <span className="h-3 w-3 rounded-full border-2 border-current border-r-transparent" />
             </span>
           ) : null}
 
@@ -222,7 +222,7 @@ export function SidebarNavItem({
                       : "bg-[var(--ep-tint)] text-[var(--ep-text-muted)] group-hover:text-[var(--ep-primary)]"
                   }`}
                 >
-                  {isAi && <Icon name="sparkles" size={10} className="animate-pulse" />}
+                  {isAi && <Icon name="sparkles" size={10} />}
                   {badgeText}
                 </span>
               )}

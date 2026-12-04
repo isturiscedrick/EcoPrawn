@@ -30,7 +30,7 @@ export function DashboardLogoutDialog({
         <div
           aria-hidden="true"
           onClick={onCancel}
-          className="ep-fade-in absolute inset-0 bg-slate-950/60 backdrop-blur-md dark:bg-black/80"
+          className="absolute inset-0 bg-slate-950/60 backdrop-blur-md dark:bg-black/80"
         />
         <div ref={dialogRef} tabIndex={-1} className="dashboard-confirm-panel ep-pop-in relative z-10 w-full max-w-[390px] rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 text-[var(--ep-text)] shadow-2xl outline-none">
           <div className="mb-4 flex items-center gap-3.5">
@@ -69,7 +69,7 @@ export function DashboardLogoutDialog({
               className="dashboard-logout-confirm inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold shadow-sm transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-surface)] disabled:cursor-wait disabled:opacity-65"
             >
               {loggingOut ? (
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
+                <span className="h-4 w-4 rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
               ) : (
                 <LogoutIcon className="h-4 w-4" />
               )}

@@ -9,7 +9,6 @@ interface SiteHeaderProps {
   showLinks?: boolean;
   variant?: "default" | "auth";
   tone?: "cream" | "white";
-  integrated?: boolean;
 }
 
 const focusRing =
@@ -31,12 +30,9 @@ function ThemeIcon({ dark }: { dark: boolean }) {
 export function SiteHeader({
   showLinks = true,
   variant = "default",
-  integrated = false,
 }: SiteHeaderProps) {
   const isAuth = variant === "auth";
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  // The landing page is also rendered at /login (with the sign-in modal open).
-  const onLanding = pathname === "/" || pathname === "/login";
   const navHref = pathname === "/login" ? "/" : pathname;
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

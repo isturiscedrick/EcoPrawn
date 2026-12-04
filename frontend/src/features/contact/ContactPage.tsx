@@ -1,12 +1,9 @@
 import "@/styles/marketing.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { PublicChromeMotion } from "@/components/motion/PublicChromeMotion";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { IconChip, type IconName } from "@/components/ui/Icon";
-import { Reveal } from "@/components/motion/Reveal";
 import { ContactForm } from "./ContactForm";
-import { ContactMotion } from "@/components/motion/ContactMotion";
 import { AquacultureIllustration } from "@/components/illustrations/AquacultureIllustration";
 
 const SECTION_PAD = "px-4 py-16 sm:px-8 sm:py-20 lg:py-24";
@@ -22,9 +19,7 @@ const CONTACT_DETAILS: { label: string; value: string; icon: IconName }[] = [
 export function ContactPage() {
   return (
     <div className="ep-landing ep-contact-page flex min-h-screen flex-col">
-      <ContactMotion />
-      <PublicChromeMotion />
-      <SiteHeader tone="white" integrated />
+      <SiteHeader tone="white" />
 
       <main className="flex-1">
         <PageHero
@@ -68,7 +63,7 @@ export function ContactPage() {
               <h2 className="ep-font-display mt-2 text-2xl font-semibold tracking-tight text-[var(--ep-text)] sm:text-3xl">Project team</h2>
             </div>
             <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8">
-              <Reveal>
+              <div>
                 <dl data-contact-details="" className="flex flex-col gap-4">
                   {CONTACT_DETAILS.map((item) => (
                     <div
@@ -86,13 +81,13 @@ export function ContactPage() {
                     </div>
                   ))}
                 </dl>
-              </Reveal>
+              </div>
 
-              <Reveal delay={120} className="h-full">
+              <div className="h-full">
                 <div data-contact-form="" className="h-full">
                   <ContactForm />
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
         </section>

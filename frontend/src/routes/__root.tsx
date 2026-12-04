@@ -8,7 +8,6 @@ import {
 } from "@tanstack/react-router";
 import stylesheet from "@/styles/globals.css?url";
 import { AuthModalProvider } from "@/features/auth/AuthModalProvider";
-import { LogoIntroGate } from "@/components/motion/LogoIntroGate";
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -62,7 +61,6 @@ function Root() {
         />
       </head>
       <body className="ecoprawn-root">
-        <LogoIntroGate />
         <AuthModalProvider>
           <HomeScrollReset />
           <Outlet />
