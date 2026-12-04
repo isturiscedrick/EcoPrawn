@@ -5,195 +5,195 @@
    brand colors. Semantic success, warning, and error indicators are retained.
    ========================================================================== */
 :root {
-  --background: #f8fafc;
-  --foreground: #111827;
-  --card: #ffffff;
-  --card-foreground: #111827;
-  --popover: #ffffff;
-  --popover-foreground: #111827;
-  --primary: #087e8b;
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #1f2937;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --accent: #087e8b;
-  --accent-foreground: #ffffff;
-  --border: #dbe2ea;
-  --input: #dbe2ea;
-  --ring: #087e8b;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #111827;
-  --sidebar-primary: #087e8b;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e6f4f3;
-  --sidebar-accent-foreground: #066874;
-  --sidebar-border: #dbe2ea;
-  --sidebar-ring: #087e8b;
-  --ep-bg: #f8fafc;
-  --ep-surface: #ffffff;
-  --ep-tint: #f1f5f9;
-  --ep-line: #dbe2ea;
-  --ep-primary: #111827;
-  --ep-primary-soft: #1f2937;
-  --ep-secondary: #1f2937;
-  --ep-text-muted: #475569;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #ffffff;
-  --water-deep: #111827;
-  --water-mid: #1f2937;
-  --ink: #111827;
+  --background: var(--ep-color-background);
+  --foreground: var(--ep-color-text);
+  --card: var(--ep-color-surface);
+  --card-foreground: var(--ep-color-text);
+  --popover: var(--ep-color-surface);
+  --popover-foreground: var(--ep-color-text);
+  --primary: var(--ep-color-brand-primary);
+  --primary-foreground: var(--ep-color-on-accent);
+  --secondary: var(--ep-color-surface-secondary);
+  --secondary-foreground: var(--ep-color-text);
+  --muted: var(--ep-color-surface-secondary);
+  --muted-foreground: var(--ep-color-text-secondary);
+  --accent: var(--ep-color-brand-primary);
+  --accent-foreground: var(--ep-color-on-accent);
+  --border: var(--ep-color-border);
+  --input: var(--ep-color-border);
+  --ring: var(--ep-color-brand-primary);
+  --sidebar: var(--ep-color-surface);
+  --sidebar-foreground: var(--ep-color-text);
+  --sidebar-primary: var(--ep-color-brand-primary);
+  --sidebar-primary-foreground: var(--ep-color-on-accent);
+  --sidebar-accent: var(--ep-color-surface-secondary);
+  --sidebar-accent-foreground: var(--ep-color-brand-hover);
+  --sidebar-border: var(--ep-color-border);
+  --sidebar-ring: var(--ep-color-brand-primary);
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-primary-soft: var(--ep-color-structure);
+  --ep-secondary: var(--ep-color-structure);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --water-deep: var(--ep-color-text);
+  --water-mid: var(--ep-color-structure);
+  --ink: var(--ep-color-text);
 }
 html.dark {
-  --background: #0b171b;
-  --foreground: #e8f4f2;
-  --card: #102328;
-  --card-foreground: #e8f4f2;
-  --popover: #102328;
-  --popover-foreground: #e8f4f2;
-  --primary: #45c5b3;
-  --primary-foreground: #071426;
-  --secondary: #153a3e;
-  --secondary-foreground: #e8f4f2;
-  --muted: #153a3e;
-  --muted-foreground: #a7c2c1;
-  --accent: #45c5b3;
-  --accent-foreground: #071426;
-  --border: #285158;
-  --input: #285158;
-  --ring: #45c5b3;
-  --sidebar: #102b31;
-  --sidebar-foreground: #e8f4f2;
-  --sidebar-primary: #45c5b3;
-  --sidebar-primary-foreground: #071426;
-  --sidebar-accent: #153a3e;
-  --sidebar-accent-foreground: #70d7c8;
-  --sidebar-border: #285158;
-  --sidebar-ring: #45c5b3;
-  --ep-bg: #0b171b;
-  --ep-surface: #102328;
-  --ep-tint: #153a3e;
-  --ep-line: #285158;
-  --ep-primary: #e8f4f2;
-  --ep-primary-soft: #c9e2df;
-  --ep-secondary: #c9e2df;
-  --ep-text-muted: #a7c2c1;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
-  --water-deep: #f8fafc;
-  --water-mid: #e2e8f0;
-  --ink: #e8f4f2;
+  --background: var(--ep-color-background);
+  --foreground: var(--ep-color-text);
+  --card: var(--ep-color-surface);
+  --card-foreground: var(--ep-color-text);
+  --popover: var(--ep-color-surface);
+  --popover-foreground: var(--ep-color-text);
+  --primary: var(--ep-color-brand-primary);
+  --primary-foreground: var(--ep-color-on-accent);
+  --secondary: var(--ep-color-surface-secondary);
+  --secondary-foreground: var(--ep-color-text);
+  --muted: var(--ep-color-surface-secondary);
+  --muted-foreground: var(--ep-color-text-secondary);
+  --accent: var(--ep-color-brand-primary);
+  --accent-foreground: var(--ep-color-on-accent);
+  --border: var(--ep-color-border);
+  --input: var(--ep-color-border);
+  --ring: var(--ep-color-brand-primary);
+  --sidebar: var(--ep-color-surface);
+  --sidebar-foreground: var(--ep-color-text);
+  --sidebar-primary: var(--ep-color-brand-primary);
+  --sidebar-primary-foreground: var(--ep-color-on-accent);
+  --sidebar-accent: var(--ep-color-surface-secondary);
+  --sidebar-accent-foreground: var(--ep-color-brand-hover);
+  --sidebar-border: var(--ep-color-border);
+  --sidebar-ring: var(--ep-color-brand-primary);
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-primary-soft: var(--ep-color-text-secondary);
+  --ep-secondary: var(--ep-color-structure);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --water-deep: var(--ep-color-text);
+  --water-mid: var(--ep-color-text-secondary);
+  --ink: var(--ep-color-text);
 }
 html:not(.dark) body.ecoprawn-root {
-  background: #f8fafc;
-  color: #111827;
+  background: var(--ep-color-background);
+  color: var(--ep-color-text);
 }
 html.dark body.ecoprawn-root {
-  background: #0b171b;
-  color: #e8f4f2;
+  background: var(--ep-color-background);
+  color: var(--ep-color-text);
 }
 .ep-landing,
 .ep-about-page,
 .ep-contact-page {
-  --ep-bg: #f8fafc;
-  --ep-surface: #ffffff;
-  --ep-tint: #f1f5f9;
-  --ep-line: #dbe2ea;
-  --ep-primary: #111827;
-  --ep-secondary: #1f2937;
-  --ep-text: #111827;
-  --ep-text-muted: #475569;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #ffffff;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-structure);
+  --ep-text: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
 }
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-bg: #0b171b;
-  --ep-surface: #102328;
-  --ep-tint: #153a3e;
-  --ep-line: #334155;
-  --ep-primary: #f8fafc;
-  --ep-secondary: #e2e8f0;
-  --ep-text: #f8fafc;
-  --ep-text-muted: #cbd5e1;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-text-secondary);
+  --ep-text: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
 }
 :is(.ep-landing, .ep-about-page, .ep-contact-page) :is(button, a)[class*="bg-"] {
-  --tw-ring-color: #087e8b;
+  --tw-ring-color: var(--ep-color-brand-primary);
 }
 :is(.ep-landing, .ep-about-page, .ep-contact-page) :is(button, a):focus-visible {
-  outline-color: #087e8b !important;
+  outline-color: var(--ep-color-brand-primary) !important;
 }
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) :is(button, a):focus-visible {
-  outline-color: #45c5b3 !important;
+  outline-color: var(--ep-color-brand-primary) !important;
 }
 .ep-logo {
-  --ep-logo-color: #111827 !important;
-  --ep-logo-text: #111827 !important;
+  --ep-logo-color: var(--ep-color-text) !important;
+  --ep-logo-text: var(--ep-color-text) !important;
 }
 .ep-logo .ep-logo-shrimp {
-  fill: #111827 !important;
-  stroke: #111827 !important;
+  fill: var(--ep-color-text) !important;
+  stroke: var(--ep-color-text) !important;
 }
 .ep-logo .ep-logo-wordmark {
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
+  color: var(--ep-color-text) !important;
+  -webkit-text-fill-color: var(--ep-color-text) !important;
 }
 html.dark .ep-logo {
-  --ep-logo-color: #f8fafc !important;
-  --ep-logo-text: #f8fafc !important;
+  --ep-logo-color: var(--ep-color-text) !important;
+  --ep-logo-text: var(--ep-color-text) !important;
 }
 html.dark .ep-logo .ep-logo-shrimp {
-  fill: #f8fafc !important;
-  stroke: #f8fafc !important;
+  fill: var(--ep-color-text) !important;
+  stroke: var(--ep-color-text) !important;
 }
 html.dark .ep-logo .ep-logo-wordmark {
-  color: #f8fafc !important;
-  -webkit-text-fill-color: #f8fafc !important;
+  color: var(--ep-color-text) !important;
+  -webkit-text-fill-color: var(--ep-color-text) !important;
 }
 footer[data-site-footer] {
-  background: #f8fafc !important;
-  color: #111827 !important;
+  background: var(--ep-color-background) !important;
+  color: var(--ep-color-text) !important;
 }
 html.dark footer[data-site-footer] {
-  background: #07191e !important;
-  color: #e8f4f2 !important;
+  background: var(--ep-color-structure) !important;
+  color: var(--ep-color-on-structure) !important;
 }
 footer[data-site-footer] :is(p, h2, h3, h4, li, small, address, strong, nav a, span) {
-  color: #111827 !important;
+  color: var(--ep-color-text) !important;
 }
 html.dark footer[data-site-footer] :is(p, h2, h3, h4, li, small, address, strong, nav a, span) {
-  color: #f8fafc !important;
+  color: var(--ep-color-on-structure) !important;
 }
 footer[data-site-footer] nav a:hover {
-  color: #087e8b !important;
+  color: var(--ep-color-brand-primary) !important;
 }
 html.dark footer[data-site-footer] nav a:hover {
-  color: #45c5b3 !important;
+  color: var(--ep-color-brand-primary) !important;
 }
 
 /* Final marketing-page cleanup: neutralize legacy green/teal utility colors. */
 :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-deep: #111827;
-  --ep-on-deep: #ffffff;
-  --ep-on-deep-muted: #cbd5e1;
-  --ep-primary: #111827;
-  --ep-secondary: #1f2937;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
+  --ep-deep: var(--ep-color-structure);
+  --ep-on-deep: var(--ep-color-on-structure);
+  --ep-on-deep-muted: var(--ep-color-text-secondary);
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-structure);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
 }
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-deep: #0b171b;
-  --ep-on-deep: #f8fafc;
-  --ep-on-deep-muted: #cbd5e1;
-  --ep-primary: #f8fafc;
-  --ep-secondary: #e2e8f0;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
+  --ep-deep: var(--ep-color-structure);
+  --ep-on-deep: var(--ep-color-on-structure);
+  --ep-on-deep-muted: var(--ep-color-text-secondary);
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
 }
 /* Remap legacy teal utility classes to Ocean Teal. Preserve emerald/green
    utilities for semantic success indicators. */
@@ -239,48 +239,48 @@ html.dark .ep-logo .ep-logo-text {
 /* Dashboard surfaces follow the same 60/30/10 system as public pages:
    neutral canvas/cards, deep-ocean structure, and restrained brand accents. */
 .dashboard-shell {
-  --ep-brand-primary: #087e8b;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-primary: #173b46;
-  --ep-primary-soft: #245563;
-  --ep-secondary: #245563;
-  --ep-text: #173b46;
-  --ep-text-muted: #58717a;
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-primary: var(--ep-color-text);
+  --ep-primary-soft: var(--ep-color-structure);
+  --ep-secondary: var(--ep-color-structure);
+  --ep-text: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
   --ep-on-accent: #ffffff;
-  --ep-accent-tint: rgba(8, 126, 139, 0.11);
-  --ep-accent-tint-soft: rgba(8, 126, 139, 0.065);
-  --ep-bg: #f8fafc;
-  --ep-surface: #ffffff;
-  --ep-tint: #f1f5f9;
-  --ep-line: #dbe2ea;
-  --ep-status-success: #15803d;
-  --ep-status-warning: #b45309;
-  --ep-status-danger: #b91c1c;
-  background: #f8fafc !important;
-  color: #173b46;
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 11%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 7%, transparent);
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-status-success: var(--ep-color-status-success);
+  --ep-status-warning: var(--ep-color-status-warning);
+  --ep-status-danger: var(--ep-color-status-critical);
+  background: var(--ep-color-background) !important;
+  color: var(--ep-color-text);
 }
 html.dark .dashboard-shell {
-  --ep-brand-primary: #45c5b3;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-primary: #e8f4f2;
-  --ep-primary-soft: #c9e2df;
-  --ep-secondary: #c9e2df;
-  --ep-text: #e8f4f2;
-  --ep-text-muted: #a7c2c1;
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-primary: var(--ep-color-text);
+  --ep-primary-soft: var(--ep-color-text-secondary);
+  --ep-secondary: var(--ep-color-text-secondary);
+  --ep-text: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
   --ep-on-accent: #092b31;
-  --ep-accent-tint: rgba(69, 197, 179, 0.14);
-  --ep-accent-tint-soft: rgba(69, 197, 179, 0.08);
-  --ep-bg: #0b171b;
-  --ep-surface: #102328;
-  --ep-tint: #153a3e;
-  --ep-line: #285158;
-  --ep-status-success: #86efac;
-  --ep-status-warning: #fcd34d;
-  --ep-status-danger: #fca5a5;
-  background: #0b171b !important;
-  color: #e8f4f2;
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 14%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 8%, transparent);
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-status-success: var(--ep-color-status-success);
+  --ep-status-warning: var(--ep-color-status-warning);
+  --ep-status-danger: var(--ep-color-status-critical);
+  background: var(--ep-color-background) !important;
+  color: var(--ep-color-text);
 }
 .dashboard-shell aside,
 html:not(.dark) .dashboard-shell aside {

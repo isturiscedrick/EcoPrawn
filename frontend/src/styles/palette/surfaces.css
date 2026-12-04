@@ -133,32 +133,32 @@ html.dark .ecoprawn-root [class*="border-rose-"] {
 /* Public-page surface tokens share the same neutral/ocean system as the
    dashboard. Keep the canvas and borders neutral; teal is reserved for accents. */
 :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-bg: #f8fafc;
-  --ep-surface: #ffffff;
-  --ep-tint: #f1f5f9;
-  --ep-line: #dbe2ea;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
   --ep-brand-soft: #45c5b3;
 }
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-bg: #0b171b;
-  --ep-surface: #102328;
-  --ep-tint: #153a3e;
-  --ep-line: #285158;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
   --ep-brand-soft: #70d7c8;
 }
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-primary: #f8fafc;
-  --ep-secondary: #e2f5f2;
-  --ep-text: #f8fafc;
-  --ep-text-muted: #a7c2c1;
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-text-secondary);
+  --ep-text: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
   --ep-on-accent: #092b31;
-  --ep-deep: #07191e;
-  --ep-on-deep: #f8fafc;
-  --ep-on-deep-muted: #bfd5d2;
+  --ep-deep: var(--ep-color-structure);
+  --ep-on-deep: var(--ep-color-on-structure);
+  --ep-on-deep-muted: var(--ep-color-text-secondary);
   --ep-zone: #45c5b3;
   --ep-marker: #70d7c8;
-  --ep-status-info: #70d7c8;
-  --ep-status-info-bg: #153a3e;
+  --ep-status-info: var(--ep-color-status-info);
+  --ep-status-info-bg: var(--ep-color-status-info-bg);
 }
 
 :is(.ep-landing, .ep-about-page, .ep-contact-page) [class*="text-blue-"],

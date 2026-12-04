@@ -45,51 +45,51 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #087e8b;
+  --background: var(--ep-color-background);
+  --foreground: var(--ep-color-text);
+  --card: var(--ep-color-surface);
+  --card-foreground: var(--ep-color-text);
+  --popover: var(--ep-color-surface);
+  --popover-foreground: var(--ep-color-text);
+  --primary: var(--ep-color-brand-primary);
   --primary-foreground: #ffffff;
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: #475569;
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #dbe2ea;
-  --input: oklch(0.922 0 0);
-  --ring: #087e8b;
+  --secondary: var(--ep-color-surface-secondary);
+  --secondary-foreground: var(--ep-color-text);
+  --muted: var(--ep-color-surface-secondary);
+  --muted-foreground: var(--ep-color-text-secondary);
+  --accent: var(--ep-color-surface-secondary);
+  --accent-foreground: var(--ep-color-text);
+  --destructive: var(--ep-color-status-critical);
+  --border: var(--ep-color-border);
+  --input: var(--ep-color-border);
+  --ring: var(--ep-color-brand-primary);
   /* Single-brand chart palette: Ocean Teal with neutral supporting series. */
-  --chart-1: #087e8b;
-  --chart-2: #173b46;
-  --chart-3: #173b46;
+  --chart-1: var(--ep-color-brand-primary);
+  --chart-2: var(--ep-color-structure);
+  --chart-3: var(--ep-color-text-secondary);
   --chart-4: #45c5b3;
   --chart-5: #94a3b8;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #087e8b;
+  --sidebar: var(--ep-color-surface-secondary);
+  --sidebar-foreground: var(--ep-color-text);
+  --sidebar-primary: var(--ep-color-brand-primary);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent: var(--ep-color-surface-secondary);
+  --sidebar-accent-foreground: var(--ep-color-text);
+  --sidebar-border: var(--ep-color-border);
+  --sidebar-ring: var(--ep-color-brand-primary);
 
   /* EcoPrawn theme tokens */
-  --water-deep: #111827;
-  --water-mid: #1f2937;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-surface: #ffffff;
-  --ep-line: #dbe2ea;
+  --water-deep: var(--ep-color-text);
+  --water-mid: var(--ep-color-structure);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-surface: var(--ep-color-surface);
+  --ep-line: var(--ep-color-border);
   --amber: #e8a23a;
   --amber-text: #8f5a12;
   --danger: #d64545;
   --danger-text: #a82020;
-  --ink: #111827;
+  --ink: var(--ep-color-text);
 
   /* Typography */
   --font-display: "Lexend", system-ui, sans-serif;
@@ -106,38 +106,38 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: #45c5b3;
+  --background: var(--ep-color-background);
+  --foreground: var(--ep-color-text);
+  --card: var(--ep-color-surface);
+  --card-foreground: var(--ep-color-text);
+  --popover: var(--ep-color-surface);
+  --popover-foreground: var(--ep-color-text);
+  --primary: var(--ep-color-brand-primary);
   --primary-foreground: #092b31;
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --secondary: var(--ep-color-surface-secondary);
+  --secondary-foreground: var(--ep-color-text);
+  --muted: var(--ep-color-surface-secondary);
+  --muted-foreground: var(--ep-color-text-secondary);
+  --accent: var(--ep-color-surface-secondary);
+  --accent-foreground: var(--ep-color-text);
+  --destructive: var(--ep-color-status-critical);
+  --border: var(--ep-color-border);
+  --input: var(--ep-color-border);
+  --ring: var(--ep-color-brand-primary);
   /* Dark chart colors retain brand identity without sacrificing separation. */
   --chart-1: #45c5b3;
   --chart-2: #94a3b8;
   --chart-3: #d9f0ef;
   --chart-4: #70d7c8;
   --chart-5: #cbd5e1;
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: #45c5b3;
+  --sidebar: var(--ep-color-surface);
+  --sidebar-foreground: var(--ep-color-text);
+  --sidebar-primary: var(--ep-color-brand-primary);
   --sidebar-primary-foreground: #092b31;
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-accent: var(--ep-color-surface-secondary);
+  --sidebar-accent-foreground: var(--ep-color-text);
+  --sidebar-border: var(--ep-color-border);
+  --sidebar-ring: var(--ep-color-brand-primary);
 }
 
 @layer base {

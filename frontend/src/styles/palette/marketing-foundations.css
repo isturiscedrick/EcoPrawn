@@ -20,15 +20,15 @@
 
 /* Authentication dialog accent tokens remain global because its provider lives at the app root. */
 .ep-auth-modal {
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
   --ep-on-accent: #ffffff;
   --ep-accent-tint: rgba(8, 126, 139, 0.12);
   --ep-accent-tint-soft: rgba(8, 126, 139, 0.065);
 }
 html.dark .ep-auth-modal {
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
   --ep-on-accent: #071426;
   --ep-accent-tint: rgba(69, 197, 179, 0.14);
   --ep-accent-tint-soft: rgba(69, 197, 179, 0.075);

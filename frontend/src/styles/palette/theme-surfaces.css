@@ -4,58 +4,60 @@
    in both themes. Semantic status/data colors remain untouched.
    ========================================================================== */
 :root {
-  --ep-page-bg: #f3f8f8;
-  --ep-page-surface: #ffffff;
-  --ep-page-surface-raised: #ffffff;
-  --ep-page-tint: #e9f5f3;
-  --ep-page-border: #d7e5e5;
-  --ep-page-text: #173b46;
-  --ep-page-muted: #58717a;
-  --ep-header-bg: rgba(255, 255, 255, 0.94);
-  --ep-sidebar-bg: #f6f8f9;
-  --ep-sidebar-surface: #ffffff;
-  --ep-sidebar-subtle: #eef2f3;
-  --ep-footer-bg: #e9f5f3;
-  --ep-footer-text: #173b46;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #071426;
+  --ep-page-bg: var(--ep-color-background);
+  --ep-page-surface: var(--ep-color-surface);
+  --ep-page-surface-raised: var(--ep-color-surface-secondary);
+  --ep-page-tint: var(--ep-color-seafoam);
+  --ep-page-border: var(--ep-color-border);
+  --ep-page-text: var(--ep-color-text);
+  --ep-page-muted: var(--ep-color-text-secondary);
+  --ep-header-bg: color-mix(in srgb, var(--ep-color-surface) 94%, transparent);
+  --ep-header-text: var(--ep-color-header-text);
+  --ep-sidebar-bg: var(--ep-color-surface-secondary);
+  --ep-sidebar-surface: var(--ep-color-surface);
+  --ep-sidebar-subtle: var(--ep-color-surface-secondary);
+  --ep-footer-bg: var(--ep-color-seafoam);
+  --ep-footer-text: var(--ep-color-structure);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: #ffffff;
   color-scheme: light;
 }
 html.dark {
-  --background: #0b171b;
-  --card: #102328;
-  --popover: #102328;
-  --secondary: #153a3e;
-  --muted: #153a3e;
-  --border: #285158;
-  --input: #285158;
-  --sidebar: #102b31;
-  --sidebar-foreground: #e8f4f2;
-  --sidebar-accent: #153a3e;
-  --sidebar-accent-foreground: #70d7c8;
-  --sidebar-border: #285158;
-  --ep-bg: #0b171b;
-  --ep-surface: #102328;
-  --ep-tint: #153a3e;
-  --ep-line: #285158;
-  --ep-page-bg: #0b171b;
-  --ep-page-surface: #102328;
-  --ep-page-surface-raised: #153a3e;
-  --ep-page-tint: #153a3e;
-  --ep-page-border: #285158;
-  --ep-page-text: #e8f4f2;
-  --ep-page-muted: #a7c2c1;
-  --ep-header-bg: rgba(16, 35, 40, 0.94);
-  --ep-sidebar-bg: #101e23;
-  --ep-sidebar-surface: #14272d;
-  --ep-sidebar-subtle: #192e34;
-  --ep-footer-bg: #07191e;
-  --ep-footer-text: #e8f4f2;
-  --accent: #45c5b3;
-  --ring: #45c5b3;
-  --sidebar-primary: #45c5b3;
-  --sidebar-ring: #45c5b3;
+  --background: var(--ep-color-background);
+  --card: var(--ep-color-surface);
+  --popover: var(--ep-color-surface);
+  --secondary: var(--ep-color-surface-secondary);
+  --muted: var(--ep-color-surface-secondary);
+  --border: var(--ep-color-border);
+  --input: var(--ep-color-border);
+  --sidebar: var(--ep-color-surface);
+  --sidebar-foreground: var(--ep-color-text);
+  --sidebar-accent: var(--ep-color-surface-secondary);
+  --sidebar-accent-foreground: var(--ep-color-brand-hover);
+  --sidebar-border: var(--ep-color-border);
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-page-bg: var(--ep-color-background);
+  --ep-page-surface: var(--ep-color-surface);
+  --ep-page-surface-raised: var(--ep-color-surface-secondary);
+  --ep-page-tint: var(--ep-color-surface-secondary);
+  --ep-page-border: var(--ep-color-border);
+  --ep-page-text: var(--ep-color-text);
+  --ep-page-muted: var(--ep-color-text-secondary);
+  --ep-header-bg: color-mix(in srgb, var(--ep-color-surface) 94%, transparent);
+  --ep-header-text: var(--ep-color-header-text);
+  --ep-sidebar-bg: var(--ep-color-background);
+  --ep-sidebar-surface: var(--ep-color-surface);
+  --ep-sidebar-subtle: var(--ep-color-surface-secondary);
+  --ep-footer-bg: var(--ep-color-structure);
+  --ep-footer-text: var(--ep-color-text);
+  --accent: var(--ep-color-surface-secondary);
+  --ring: var(--ep-color-brand-primary);
+  --sidebar-primary: var(--ep-color-brand-primary);
+  --sidebar-ring: var(--ep-color-brand-primary);
   color-scheme: dark;
 }
 
@@ -117,7 +119,7 @@ html.dark .dashboard-shell main :is(.rounded-xl.border, .rounded-2xl.border) {
 #site-header {
   background: var(--ep-header-bg) !important;
   border-bottom: 1px solid var(--ep-page-border) !important;
-  color: var(--ep-page-text) !important;
+  color: var(--ep-header-text) !important;
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   backdrop-filter: blur(16px) saturate(135%);
   box-shadow: 0 8px 26px -22px rgba(23, 59, 70, 0.5);
@@ -125,7 +127,7 @@ html.dark .dashboard-shell main :is(.rounded-xl.border, .rounded-2xl.border) {
 html.dark #site-header {
   background: var(--ep-header-bg) !important;
   border-bottom-color: var(--ep-page-border) !important;
-  color: var(--ep-page-text) !important;
+  color: var(--ep-header-text) !important;
   box-shadow: 0 8px 26px -22px rgba(0, 0, 0, 0.8);
 }
 #site-header :is(a, button, [role="button"]) {

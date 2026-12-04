@@ -158,9 +158,9 @@
 
 /* Ocean Teal authentication theme — keep modal controls aligned with the app. */
 .ep-auth-modal {
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #ffffff;
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
 }
 .ep-auth-modal [role="group"][aria-label="Account access"] button[aria-pressed="true"],
 .ep-auth-modal button[type="submit"] {
@@ -193,9 +193,9 @@
   transform: translateY(-2px);
 }
 html.dark .ep-auth-modal {
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
 }
 html.dark .ep-auth-modal [role="group"][aria-label="Account access"] button[aria-pressed="true"],
 html.dark .ep-auth-modal button[type="submit"] {

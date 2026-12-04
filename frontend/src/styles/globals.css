@@ -1,8 +1,69 @@
 @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
-/* Static UI: animations and motion are intentionally disabled across the app.
-   This also neutralizes third-party utility animation classes and legacy keyframes. */
+/* Shared foundations, responsive utilities, and palette layers. */
+@import "./foundations/foundations.css";
+@import "./foundations/theme-components.css";
+@import "./utilities/responsive.css";
+@import "./palette/brand-utilities.css";
+@import "./palette/brand-states.css";
+@import "./palette/surfaces.css";
+@import "./palette/theme-surfaces.css";
+@import "./palette/surface-overrides.css";
+@import "./palette/marketing-foundations.css";
+@import "./palette/marketing-composition.css";
+@import "./palette/public-contrast.css";
+@import "./palette/mobile-public-chrome.css";
+
+/* Shared design-system tokens: components consume these through semantic vars. */
+:root {
+  --ep-color-brand-primary: #087e8b;
+  --ep-color-brand-hover: #066874;
+  --ep-color-background: #f8fafc;
+  --ep-color-surface: #ffffff;
+  --ep-color-surface-secondary: #f1f5f9;
+  --ep-color-border: #e2e8f0;
+  --ep-color-text: #111827;
+  --ep-color-text-secondary: #475569;
+  --ep-color-structure: #173b46;
+  --ep-color-on-structure: #e8f4f2;
+  --ep-color-header-text: #31535c;
+  --ep-color-on-accent: #ffffff;
+  --ep-color-status-success: #16a34a;
+  --ep-color-status-warning: #d97706;
+  --ep-color-status-critical: #dc2626;
+  --ep-color-status-info: #2563eb;
+  --ep-color-status-neutral: #64748b;
+  --ep-color-status-success-bg: #dcfce7;
+  --ep-color-status-warning-bg: #fef3c7;
+  --ep-color-status-critical-bg: #fee2e2;
+  --ep-color-status-info-bg: #dbeafe;
+  --ep-color-status-neutral-bg: #f1f5f9;
+  --ep-color-sand: #f4c7a1;
+  --ep-color-coral: #e9a18b;
+  --ep-color-seafoam: #dcefe9;
+  --ep-color-terracotta: #d97757;
+}
+
+html.dark {
+  --ep-color-brand-primary: #45c5b3;
+  --ep-color-brand-hover: #70d7c8;
+  --ep-color-background: #0b171b;
+  --ep-color-surface: #102328;
+  --ep-color-surface-secondary: #153a3e;
+  --ep-color-border: #285158;
+  --ep-color-text: #e8f4f2;
+  --ep-color-text-secondary: #a7c2c1;
+  --ep-color-header-text: #e8f4f2;
+  --ep-color-on-accent: #092b31;
+  --ep-color-status-success-bg: #123c2a;
+  --ep-color-status-warning-bg: #49320d;
+  --ep-color-status-critical-bg: #4a1d22;
+  --ep-color-status-info-bg: #1e3a8a;
+  --ep-color-status-neutral-bg: #263244;
+}
+
+/* Motion remains disabled globally. */
 html {
   scroll-behavior: auto !important;
 }
@@ -17,21 +78,3 @@ html {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-
-/* Foundational tokens and shared theme components. */
-@import "./foundations/foundations.css";
-@import "./foundations/theme-components.css";
-
-/* Public pages and shared responsive safeguards. */
-@import "./utilities/responsive.css";
-
-/* Palette layers: ordering is intentional and must remain stable. */
-@import "./palette/brand-utilities.css";
-@import "./palette/brand-states.css";
-@import "./palette/surfaces.css";
-@import "./palette/theme-surfaces.css";
-@import "./palette/surface-overrides.css";
-@import "./palette/marketing-foundations.css";
-@import "./palette/marketing-composition.css";
-@import "./palette/public-contrast.css";
-@import "./palette/mobile-public-chrome.css";

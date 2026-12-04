@@ -5,41 +5,41 @@
 
 /* ---------- Base Palette Tokens ---------- */
 :root {
-  --ep-bg: #ffffff;
-  --ep-surface: #ffffff;
-  --ep-tint: #ffffff;
-  --ep-line: #dbe2ea;
-  --ep-primary: #111827;
-  --ep-primary-soft: #111827;
-  --ep-text-muted: #475569;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-ok: #1e7a46;
-  --ep-warn-text: #8f5a12;
-  --ep-danger: #b3261e;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-primary-soft: var(--ep-color-structure);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-ok: var(--ep-color-status-success);
+  --ep-warn-text: var(--ep-color-status-warning);
+  --ep-danger: var(--ep-color-status-critical);
 }
 
 /* ---------- Dashboard: Light Mode Surfaces ---------- */
 html:not(.dark) .dashboard-shell {
-  --ep-bg: #f8fafc;
-  --ep-surface: #ffffff;
-  --ep-line: #cbd5e1;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-line: var(--ep-color-border);
   background: var(--ep-bg);
 }
 
 html:not(.dark) .dashboard-shell aside {
-  border-right: 1px solid #cbd5e1;
+  border-right: 1px solid var(--ep-color-border);
   box-shadow: 2px 0 8px rgba(11, 46, 51, 0.06);
 }
 
 html:not(.dark) .dashboard-shell aside .ep-logo {
-  --ep-logo-color: #087e8b;
-  --ep-logo-text: #111827;
+  --ep-logo-color: var(--ep-color-brand-primary);
+  --ep-logo-text: var(--ep-color-text);
 }
 
 html:not(.dark) .dashboard-shell .border-\[rgba\(11\,46\,51\,0\.12\)\],
 html:not(.dark) .dashboard-shell .border-\[var\(--ep-line\)\] {
-  border-color: #cbd5e1;
+  border-color: var(--ep-color-border);
 }
 
 html:not(.dark) .dashboard-shell .text-\[rgba\(11\,35\,32\,0\.55\)\],
@@ -47,12 +47,12 @@ html:not(.dark) .dashboard-shell .text-\[rgba\(11\,35\,32\,0\.6\)\],
 html:not(.dark) .dashboard-shell .text-\[rgba\(11\,35\,32\,0\.68\)\],
 html:not(.dark) .dashboard-shell .text-\[rgba\(11\,46\,51\,0\.62\)\],
 html:not(.dark) .dashboard-shell .text-\[rgba\(11\,46\,51\,0\.68\)\] {
-  color: #475569;
+  color: var(--ep-color-text-secondary);
 }
 
 html:not(.dark) .dashboard-shell .text-\[rgba\(11\,35\,32\,0\.45\)\],
 html:not(.dark) .dashboard-shell .text-\[rgba\(11\,35\,32\,0\.5\)\] {
-  color: #475569;
+  color: var(--ep-color-text-secondary);
 }
 
 html:not(.dark) .dashboard-shell .dashboard-nav-active {
@@ -69,35 +69,35 @@ html:not(.dark) .dashboard-shell .dashboard-nav-active-dot {
 
 /* ---------- Dashboard: Dark Mode Surfaces ---------- */
 html.dark .dashboard-shell {
-  --ep-bg: #090d16;
-  --ep-surface: #111827;
-  --ep-tint: #1f2937;
-  --ep-line: rgba(255, 255, 255, 0.12);
-  --ep-primary: #f8fafc;
-  --ep-primary-soft: #e2e8f0;
-  --ep-text-muted: #cbd5e1;
-  --amber-text: #e8a23a;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-primary-soft: var(--ep-color-text-secondary);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --amber-text: var(--ep-color-status-warning);
   background: var(--ep-bg);
-  color: #f8fafc;
+  color: var(--ep-color-text);
 }
 
 html.dark .dashboard-shell .bg-white {
-  background-color: #111827;
+  background-color: var(--ep-color-surface);
 }
 
 html.dark .dashboard-shell aside {
-  background-color: #111827;
-  color: #f8fafc;
+  background-color: var(--ep-color-surface);
+  color: var(--ep-color-text);
   box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12);
 }
 
 html.dark .dashboard-shell aside .ep-logo {
-  --ep-logo-color: #45c5b3;
-  --ep-logo-text: #70d7c8;
+  --ep-logo-color: var(--ep-color-brand-primary);
+  --ep-logo-text: var(--ep-color-brand-hover);
 }
 
 html.dark .dashboard-shell .text-\[var\(--water-deep\)\] {
-  color: #f8fafc;
+  color: var(--ep-color-text);
 }
 
 html.dark .dashboard-shell .text-\[rgba\(11\,35\,32\,0\.4\)\],

@@ -4,17 +4,17 @@
    Ocean Teal accents. Teal is decorative/supporting, never
    used as the dominant page or card background. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #ffffff;
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
   --ep-accent-tint: rgba(8, 126, 139, 0.12);
   --ep-accent-tint-soft: rgba(8, 126, 139, 0.065);
 }
 html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
 
-  --ep-on-accent: #092b31;
+  --ep-on-accent: var(--ep-color-on-accent);
   --ep-accent-tint: rgba(69, 197, 179, 0.14);
   --ep-accent-tint-soft: rgba(69, 197, 179, 0.075);
 }
@@ -114,18 +114,18 @@ html:not(.dark) :is(.ep-about-page, .ep-contact-page) [data-page-hero] > [aria-h
 
 /* Public page accent tokens and semantic accent utilities. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #ffffff;
-  --ep-accent-tint: rgba(8, 126, 139, 0.12);
-  --ep-accent-tint-soft: rgba(8, 126, 139, 0.065);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 12%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 6.5%, transparent);
 }
 html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
-  --ep-accent-tint: rgba(69, 197, 179, 0.14);
-  --ep-accent-tint-soft: rgba(69, 197, 179, 0.075);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 14%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 7.5%, transparent);
 }
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page)
   :is(.ep-secondary-accent, [data-secondary-accent]) {
@@ -151,20 +151,20 @@ html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-pag
 
 /* Public page surface tokens. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-color-neutral-60: #f8fafc;
-  --ep-color-ocean-30: #173b46;
-  --ep-color-teal-10: #087e8b;
-  --ep-page-bg: var(--ep-color-neutral-60);
-  --ep-page-surface: #ffffff;
-  --ep-structure: var(--ep-color-ocean-30);
+  --ep-color-neutral-60: var(--ep-color-background);
+  --ep-color-ocean-30: var(--ep-color-structure);
+  --ep-color-teal-10: var(--ep-color-brand-primary);
+  --ep-page-bg: var(--ep-color-background);
+  --ep-page-surface: var(--ep-color-surface);
+  --ep-structure: var(--ep-color-structure);
 }
 html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-color-neutral-60: #0b171b;
-  --ep-color-ocean-30: #102b31;
-  --ep-color-teal-10: #45c5b3;
-  --ep-page-bg: var(--ep-color-neutral-60);
-  --ep-page-surface: #102328;
-  --ep-structure: var(--ep-color-ocean-30);
+  --ep-color-neutral-60: var(--ep-color-background);
+  --ep-color-ocean-30: var(--ep-color-structure);
+  --ep-color-teal-10: var(--ep-color-brand-primary);
+  --ep-page-bg: var(--ep-color-background);
+  --ep-page-surface: var(--ep-color-surface);
+  --ep-structure: var(--ep-color-structure);
 }
 
 /* Keep large content surfaces neutral; reserve deep ocean for structure and

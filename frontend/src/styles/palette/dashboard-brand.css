@@ -3,50 +3,50 @@
    Shared by every dashboard view, public page, and global interaction state.
    ========================================================================== */
 :root {
-  --primary: #087e8b;
-  --primary-foreground: #ffffff;
-  --accent: #087e8b;
-  --accent-foreground: #ffffff;
-  --ring: #087e8b;
-  --sidebar-primary: #087e8b;
-  --sidebar-ring: #087e8b;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #071426;
-  --ep-brand-primary: #087e8b;
+  --primary: var(--ep-color-brand-primary);
+  --primary-foreground: var(--ep-color-on-accent);
+  --accent: var(--ep-color-brand-primary);
+  --accent-foreground: var(--ep-color-on-accent);
+  --ring: var(--ep-color-brand-primary);
+  --sidebar-primary: var(--ep-color-brand-primary);
+  --sidebar-ring: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-brand-primary: var(--ep-color-brand-primary);
 }
 html.dark {
-  --primary: #45c5b3;
-  --primary-foreground: #092b31;
-  --accent: #45c5b3;
-  --accent-foreground: #092b31;
-  --ring: #45c5b3;
-  --sidebar-primary: #45c5b3;
-  --sidebar-ring: #45c5b3;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
-  --ep-brand-primary: #45c5b3;
+  --primary: var(--ep-color-brand-primary);
+  --primary-foreground: var(--ep-color-on-accent);
+  --accent: var(--ep-color-brand-primary);
+  --accent-foreground: var(--ep-color-on-accent);
+  --ring: var(--ep-color-brand-primary);
+  --sidebar-primary: var(--ep-color-brand-primary);
+  --sidebar-ring: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-brand-primary: var(--ep-color-brand-primary);
 }
 
 /* Dashboard pages share the same brand tokens and active navigation treatment. */
 .dashboard-shell {
-  --ep-brand-primary: #087e8b;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #ffffff;
-  --ep-accent-tint: rgba(8, 126, 139, 0.12);
-  --ep-accent-tint-soft: rgba(8, 126, 139, 0.07);
-  --ep-brand-glow: rgba(8, 126, 139, 0.22);
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 12%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 7%, transparent);
+  --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 22%, transparent);
 }
 html.dark .dashboard-shell {
-  --ep-brand-primary: #45c5b3;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
-  --ep-accent-tint: rgba(69, 197, 179, 0.15);
-  --ep-accent-tint-soft: rgba(69, 197, 179, 0.08);
-  --ep-brand-glow: rgba(69, 197, 179, 0.2);
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 15%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 8%, transparent);
+  --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 20%, transparent);
 }
 .dashboard-shell :is(button, a, [role="button"]):focus-visible {
   outline: 2px solid var(--ep-accent) !important;
@@ -87,14 +87,14 @@ html.dark .dashboard-shell {
 
 /* Dashboard accent values are pinned for consistent light and dark rendering. */
 .dashboard-shell {
-  --ep-accent: #087e8b !important;
-  --ep-accent-hover: #066874 !important;
-  --ep-accent-tint: rgba(8, 126, 139, 0.14) !important;
-  --ep-accent-tint-soft: rgba(8, 126, 139, 0.08) !important;
+  --ep-accent: var(--ep-color-brand-primary) !important;
+  --ep-accent-hover: var(--ep-color-brand-hover) !important;
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 14%, transparent) !important;
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 8%, transparent) !important;
 }
 html.dark .dashboard-shell {
-  --ep-accent: #45c5b3 !important;
-  --ep-accent-hover: #70d7c8 !important;
-  --ep-accent-tint: rgba(69, 197, 179, 0.16) !important;
-  --ep-accent-tint-soft: rgba(69, 197, 179, 0.09) !important;
+  --ep-accent: var(--ep-color-brand-primary) !important;
+  --ep-accent-hover: var(--ep-color-brand-hover) !important;
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 16%, transparent) !important;
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 9%, transparent) !important;
 }

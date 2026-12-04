@@ -4,20 +4,20 @@
    Tailwind's bg-white/text utilities and older auth rules cannot win. */
 html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel,
 html.dark .ep-auth-overlay [role="dialog"].ep-auth-modal {
-  --ep-bg: #0b171b !important;
-  --ep-surface: #102328 !important;
-  --ep-tint: #153a3e !important;
-  --ep-line: #285158 !important;
-  --ep-primary: #e8f4f2 !important;
-  --ep-secondary: #e8f4f2 !important;
-  --ep-text: #e8f4f2 !important;
-  --ep-text-muted: #a7c2c1 !important;
-  --ep-accent: #45c5b3 !important;
-  --ep-accent-hover: #70d7c8 !important;
-  --ep-on-accent: #092b31 !important;
-  background: #102328 !important;
-  border-color: #285158 !important;
-  color: #e8f4f2 !important;
+  --ep-bg: var(--ep-color-background) !important;
+  --ep-surface: var(--ep-color-surface) !important;
+  --ep-tint: var(--ep-color-surface-secondary) !important;
+  --ep-line: var(--ep-color-border) !important;
+  --ep-primary: var(--ep-color-text) !important;
+  --ep-secondary: var(--ep-color-text-secondary) !important;
+  --ep-text: var(--ep-color-text) !important;
+  --ep-text-muted: var(--ep-color-text-secondary) !important;
+  --ep-accent: var(--ep-color-brand-primary) !important;
+  --ep-accent-hover: var(--ep-color-brand-hover) !important;
+  --ep-on-accent: var(--ep-color-on-accent) !important;
+  background: var(--ep-color-surface) !important;
+  border-color: var(--ep-color-border) !important;
+  color: var(--ep-color-text) !important;
 }
 html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel .ep-auth-brand {
   border-color: #285158 !important;
@@ -112,10 +112,10 @@ html.dark .ep-auth-overlay [data-auth-backdrop] {
    Ocean Teal details (10%). Ocean Teal remains the primary submit/selected
    action color for clear interaction hierarchy. */
 .ep-auth-modal {
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-accent-tint: rgba(8, 126, 139, 0.12);
-  --ep-accent-tint-soft: rgba(8, 126, 139, 0.065);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 12%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 6.5%, transparent);
 }
 .ep-auth-modal::before {
   background: #087e8b !important;
@@ -138,10 +138,10 @@ html.dark .ep-auth-overlay [data-auth-backdrop] {
   color: #066874 !important;
 }
 html.dark .ep-auth-modal {
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-accent-tint: rgba(69, 197, 179, 0.14);
-  --ep-accent-tint-soft: rgba(69, 197, 179, 0.075);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 14%, transparent);
+  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 7.5%, transparent);
 }
 html.dark .ep-auth-modal::before {
   background: #45c5b3 !important;

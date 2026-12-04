@@ -25,15 +25,15 @@
 
 /* ---------- Modal Container: Light Mode ---------- */
 .ep-auth-modal {
-  --ep-bg: #f8fafc;
-  --ep-surface: #ffffff;
-  --ep-tint: #f1f5f9;
-  --ep-line: #dbe2ea;
-  --ep-primary: #111827;
-  --ep-secondary: #111827;
-  --ep-text-muted: #475569;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
   width: min(100%, 480px);
   max-height: min(860px, calc(100dvh - 24px));
   padding: clamp(20px, 4vw, 34px);
@@ -233,15 +233,15 @@
 
 /* ---------- Modal Container: Dark Mode ---------- */
 html.dark .ep-auth-modal {
-  --ep-bg: #0b171b;
-  --ep-surface: #102328;
-  --ep-tint: #153a3e;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
   --ep-line: rgba(69, 197, 179, 0.25);
-  --ep-primary: #f2f5f3;
-  --ep-secondary: #70d7c8;
-  --ep-text-muted: #b8c4c0;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-text-secondary);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
   background: #102328 !important;
   color: #f2f5f3 !important;
   border-color: rgba(69, 197, 179, 0.28) !important;

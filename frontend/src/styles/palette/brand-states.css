@@ -3,18 +3,18 @@
    Brand accents only; preserve semantic success, warning and danger colors.
    ========================================================================== */
 :root {
-  --ep-brand-primary: #087e8b;
-  --ep-brand-hover: #066874;
-  --ep-brand-soft: #45c5b3;
-  --ep-brand-glow: rgba(8, 126, 139, 0.24);
-  --ep-brand-wash: rgba(8, 126, 139, 0.09);
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-brand-hover: var(--ep-color-brand-hover);
+  --ep-brand-soft: var(--ep-color-brand-hover);
+  --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 24%, transparent);
+  --ep-brand-wash: color-mix(in srgb, var(--ep-color-brand-primary) 9%, transparent);
 }
 html.dark {
-  --ep-brand-primary: #45c5b3;
-  --ep-brand-hover: #70d7c8;
-  --ep-brand-soft: #70d7c8;
-  --ep-brand-glow: rgba(69, 197, 179, 0.24);
-  --ep-brand-wash: rgba(69, 197, 179, 0.11);
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-brand-hover: var(--ep-color-brand-hover);
+  --ep-brand-soft: var(--ep-color-brand-hover);
+  --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 24%, transparent);
+  --ep-brand-wash: color-mix(in srgb, var(--ep-color-brand-primary) 11%, transparent);
 }
 
 /* Ensure every page root and nested layout inherits the same brand tokens. */
@@ -25,12 +25,12 @@ html.dark {
 .ep-contact-page,
 #site-header,
 footer[data-site-footer] {
-  --ep-brand-primary: #087e8b;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #071426;
-  --ep-brand-glow: rgba(8, 126, 139, 0.24);
-  --ep-brand-wash: rgba(8, 126, 139, 0.09);
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 24%, transparent);
+  --ep-brand-wash: color-mix(in srgb, var(--ep-color-brand-primary) 9%, transparent);
 }
 html.dark
   :is(
@@ -42,12 +42,12 @@ html.dark
     #site-header,
     footer[data-site-footer]
   ) {
-  --ep-brand-primary: #45c5b3;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
-  --ep-brand-glow: rgba(69, 197, 179, 0.24);
-  --ep-brand-wash: rgba(69, 197, 179, 0.11);
+  --ep-brand-primary: var(--ep-color-brand-primary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
+  --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 24%, transparent);
+  --ep-brand-wash: color-mix(in srgb, var(--ep-color-brand-primary) 11%, transparent);
 }
 
 /* Shared structure: header, footer, desktop sidebar, mobile drawer and bottom nav. */

@@ -1,32 +1,32 @@
 /* Landing uses one matched text/surface palette in both themes. */
 .ep-business-landing {
   color-scheme: light;
-  --ep-bg: #f3f8f8;
-  --ep-surface: #ffffff;
-  --ep-tint: #e9f5f3;
-  --ep-line: #d7e5e5;
-  --ep-primary: #173b46;
-  --ep-secondary: #173b46;
-  --ep-text: #173b46;
-  --ep-text-muted: #58717a;
-  --ep-accent: #087e8b;
-  --ep-accent-hover: #066874;
-  --ep-on-accent: #ffffff;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-structure);
+  --ep-text: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
 }
 
 html.dark .ep-business-landing {
   color-scheme: dark;
-  --ep-bg: #0b171b;
-  --ep-surface: #102328;
-  --ep-tint: #153a3e;
-  --ep-line: #285158;
-  --ep-primary: #e8f4f2;
-  --ep-secondary: #e8f4f2;
-  --ep-text: #e8f4f2;
-  --ep-text-muted: #a7c2c1;
-  --ep-accent: #45c5b3;
-  --ep-accent-hover: #70d7c8;
-  --ep-on-accent: #092b31;
+  --ep-bg: var(--ep-color-background);
+  --ep-surface: var(--ep-color-surface);
+  --ep-tint: var(--ep-color-surface-secondary);
+  --ep-line: var(--ep-color-border);
+  --ep-primary: var(--ep-color-text);
+  --ep-secondary: var(--ep-color-text-secondary);
+  --ep-text: var(--ep-color-text);
+  --ep-text-muted: var(--ep-color-text-secondary);
+  --ep-accent: var(--ep-color-brand-primary);
+  --ep-accent-hover: var(--ep-color-brand-hover);
+  --ep-on-accent: var(--ep-color-on-accent);
 }
 
 /* Dark public cards inherit theme-aware text and icon colors. Avoid forcing

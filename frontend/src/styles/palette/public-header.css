@@ -17,7 +17,7 @@
     padding: 0 18px !important;
     border: 1px solid transparent !important;
     border-radius: 999px !important;
-    color: #31535c !important;
+    color: var(--ep-color-header-text) !important;
     background: transparent !important;
     box-shadow: none !important;
     transition:
@@ -29,14 +29,14 @@
     #site-header
     nav[aria-label="Primary navigation"]
     a:hover:not([aria-current="page"]) {
-    background: #edf6f6 !important;
-    color: #075b65 !important;
+    background: var(--ep-color-surface-secondary) !important;
+    color: var(--ep-color-brand-hover) !important;
   }
   html:not(.dark) #site-header nav[aria-label="Primary navigation"] a[aria-current="page"] {
-    background: #087e8b !important;
-    border-color: #087e8b !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    background: var(--ep-color-brand-primary) !important;
+    border-color: var(--ep-color-brand-primary) !important;
+    color: var(--ep-color-on-accent) !important;
+    -webkit-text-fill-color: var(--ep-color-on-accent) !important;
     box-shadow: 0 4px 12px rgba(8, 126, 139, 0.18) !important;
   }
   html:not(.dark)
@@ -44,21 +44,21 @@
     nav[aria-label="Primary navigation"]
     a[aria-current="page"]
     :is(span, svg) {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: var(--ep-color-on-accent) !important;
+    -webkit-text-fill-color: var(--ep-color-on-accent) !important;
     stroke: currentColor !important;
   }
   html:not(.dark) #site-header .ep-cta-primary {
     min-width: 42px;
     min-height: 42px;
-    border: 1px solid #087e8b !important;
+    border: 1px solid var(--ep-color-brand-primary) !important;
     border-radius: 999px !important;
-    background: #087e8b !important;
-    color: #ffffff !important;
+    background: var(--ep-color-brand-primary) !important;
+    color: var(--ep-color-on-accent) !important;
     box-shadow: 0 5px 14px -8px rgba(8, 126, 139, 0.65) !important;
   }
   html:not(.dark) #site-header .ep-cta-primary svg {
-    color: #ffffff !important;
+    color: var(--ep-color-on-accent) !important;
     stroke: currentColor !important;
   }
 }
@@ -68,8 +68,8 @@
    teal pill (dark icon). */
 @media (min-width: 1024px) {
   html.dark #site-header nav[aria-label="Primary navigation"] a[aria-current="page"] {
-    color: #092b31 !important;
-    -webkit-text-fill-color: #092b31 !important;
+    color: var(--ep-color-on-accent) !important;
+    -webkit-text-fill-color: var(--ep-color-on-accent) !important;
   }
   html:not(.dark) #site-header nav[aria-label="Primary navigation"] a[aria-current="page"] svg,
   html:not(.dark) #site-header nav[aria-label="Primary navigation"] a[aria-current="page"] svg * {
@@ -130,7 +130,7 @@
 .ep-business-landing .ep-cloudnexus-mini-sidebar {
   background: #ffffff !important;
   border-right: 1px solid #e1eaec !important;
-  color: #58717a !important;
+  color: var(--ep-color-text-secondary) !important;
 }
 .ep-business-landing .ep-cloudnexus-mini-sidebar > span {
   color: #355761 !important;
