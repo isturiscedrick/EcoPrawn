@@ -41,12 +41,18 @@
   width: min(100%, 1440px);
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
+:is(.ep-about-page, .ep-contact-page) [data-page-hero].ep-editorial-page-hero > .ep-editorial-page-hero-inner {
+  align-items: flex-start;
+  text-align: left;
+}
 :is(.ep-about-page, .ep-contact-page) [data-page-hero-headline] {
   font-size: clamp(2.6rem, 6vw, 5rem);
   line-height: 1.02;
+  margin-inline: 0;
 }
 :is(.ep-about-page, .ep-contact-page) [data-page-lead] {
   line-height: 1.75;
+  margin-inline: 0;
 }
 
 /* Public page content keeps consistent side gutters at every breakpoint. */

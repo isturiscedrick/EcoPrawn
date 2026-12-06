@@ -77,12 +77,11 @@ html.dark
   padding-bottom: 0;
 }
 
-/* About uses a deliberate two-line desktop headline. Give Contact's
-   single-line title the same line-box height so all three text elements
-   retain matching vertical positions without breaking "Contact us.". */
+/* Keep shared About/Contact headline rhythm without stretching the single-line
+   Contact title into the two-line About title's line box. */
 @media (min-width: 768px) {
   .ep-contact-page [data-page-hero-headline] {
-    line-height: 2.02;
+    line-height: 1.02;
   }
 }
 

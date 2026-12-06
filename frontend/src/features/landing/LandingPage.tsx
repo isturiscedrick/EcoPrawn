@@ -11,68 +11,13 @@ import { heroReadoutUnits } from "@/config/sensors";
 import { heroReadouts } from "@/content/landing-preview";
 import { DashboardShowcasePreview } from "./DashboardShowcasePreview";
 import { pct, targetRangeFor, ZONES } from "./landing-preview-utils";
-import { STEPS } from "./landing-content";
+import { platformCapabilities, STEPS } from "./landing-content";
 
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
 
 const eyebrow =
   "mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em]";
-
-const platformCapabilities: {
-  icon: IconName;
-  category: string;
-  title: string;
-  description: string;
-  detail: string;
-}[] = [
-  {
-    icon: "waves",
-    category: "01 / Monitor",
-    title: "Water quality",
-    description: "View five sensor readings, compare them with configured thresholds, and review water history.",
-    detail: "DO · pH · temperature · salinity · level",
-  },
-  {
-    icon: "camera",
-    category: "02 / Understand",
-    title: "Growth vision",
-    description: "Follow recorded shrimp scans, body measurements, biomass and population estimates, and growth trends.",
-    detail: "Camera-based growth records",
-  },
-  {
-    icon: "utensils",
-    category: "03 / Plan",
-    title: "Feeding operations",
-    description: "Review daily feeding cycles and compare feed dispensed with each tank’s target.",
-    detail: "Schedule · allocation · feed use",
-  },
-  {
-    icon: "tank-stack",
-    category: "04 / Manage",
-    title: "Tank operations",
-    description: "Manage tank records, stocking data, water status, and connected ESP32 equipment.",
-    detail: "Tank-level facility overview",
-  },
-  {
-    icon: "bell-ring",
-    category: "05 / Respond",
-    title: "Alerts and analytics",
-    description: "Review threshold alerts and compare water, growth, and feeding trends across the farm.",
-    detail: "Events · trends · history",
-  },
-  {
-    icon: "leaf",
-    category: "06 / Treat",
-    title: "Biofloc and effluent",
-    description: "Track treatment metrics and review effluent routing activity.",
-    detail: "Treatment · discharge",
-  },
-];
-
-
-
-
 
 export function LandingPage() {
   const processDetailsRef = useRef<HTMLOListElement>(null);
@@ -103,23 +48,23 @@ export function LandingPage() {
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* HERO — centered product-first composition inspired by CloudNexus */}
-        <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
+        <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero ep-editorial-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-one" />
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-two" />
           <div className="ep-cloudnexus-hero-inner mx-auto w-full px-5 pb-10 pt-14 sm:px-8 sm:pb-14 sm:pt-16 lg:px-10 lg:pt-20">
-            <div data-hero="text" className="mx-auto flex max-w-[900px] flex-col items-center text-center">
+            <div data-hero="text" className="ep-editorial-hero-copy mx-auto flex max-w-[1180px] flex-col items-start text-left">
               <p className="ep-cloudnexus-eyebrow mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.16em] sm:text-[11px]">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--ep-accent)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--ep-accent)_12%,transparent)]" />
                 Smart aquaculture · Connected farm intelligence
               </p>
               <h1 data-hero="headline" className="ep-font-display ep-cloudnexus-headline max-w-[900px] text-[clamp(38px,5.5vw,76px)] font-semibold leading-[1.02] tracking-[-0.065em]">
-                Smarter shrimp farming,
-                <span className="block ep-cloudnexus-highlight">always in range.</span>
+                A clearer view of
+                <span className="block ep-cloudnexus-highlight">your shrimp farm.</span>
               </h1>
-              <p data-hero="lead" className="mx-auto mt-5 max-w-[660px] text-sm leading-[1.8] text-[var(--ep-text-muted)] sm:mt-6 sm:text-base">
-                Track water quality, growth, and daily farm operations in one workspace.
+              <p data-hero="lead" className="mt-5 max-w-[610px] text-sm leading-[1.8] text-[var(--ep-text-muted)] sm:mt-6 sm:text-base">
+                Monitor water quality, track growth, and coordinate everyday farm operations from one connected workspace.
               </p>
-              <div data-hero="cta" className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+              <div data-hero="cta" className="mt-7 flex w-full flex-col items-start justify-start gap-3 sm:w-auto sm:flex-row">
                 <AuthLink
                   mode="signin"
                   aria-label="Open EcoPrawn dashboard sign in"

@@ -30,7 +30,7 @@ export function ContactPage() {
               <span data-page-hero-accent="">{" "}us.</span>
             </>
           }
-          lead="Project questions and collaboration."
+          lead="Project questions, collaboration ideas, and the work behind EcoPrawn."
         />
 
         <section className="ep-contact-intro px-4 pb-4 pt-12 sm:px-8 sm:pb-6 sm:pt-16 lg:pb-8">
@@ -41,7 +41,7 @@ export function ContactPage() {
                 What would you like to discuss?
               </h2>
               <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-[var(--ep-text-muted)] sm:text-base">
-                Use the form to reach the project team.
+                Draft a note for the project team. The form currently creates a local preview only; nothing is sent.
               </p>
             </div>
             <div className="ep-contact-visuals" aria-hidden="true">
