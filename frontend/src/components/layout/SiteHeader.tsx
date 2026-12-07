@@ -4,6 +4,7 @@ import { BrandMark } from "./BrandMark";
 import { NavLinks } from "./NavLinks";
 import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { Icon } from "@/components/ui/Icon";
+import "./SiteHeader.css";
 
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
