@@ -75,7 +75,7 @@ export function LandingPage() {
                   <span aria-hidden="true" className="ep-hero-book-demo-arrow">
                     <Icon name="arrow-right" size={16} />
                   </span>
-                </Link>
+                </AuthLink>
                 <a href="#platform-signals" className={`ep-hero-explore-platform inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 sm:w-auto ${focusRing}`}>
                   Explore the platform <Icon name="arrow-right" size={15} />
                 </a>
