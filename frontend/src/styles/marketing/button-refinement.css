@@ -1,0 +1,80 @@
+/* Button refinement: use a confident, softly squared shape rather than pills.
+   Scoped to public marketing pages and the desktop header; dashboard controls
+   retain their established component styling. */
+:is(.ep-landing, .ep-about-page, .ep-contact-page)
+  :is([data-hero="cta"] a, [data-page-hero-actions] a, [data-contact-form] button, [data-contact-form] input[type="submit"]) {
+  border-radius: 0.7rem !important;
+}
+
+:is(.ep-landing, .ep-about-page, .ep-contact-page)
+  :is([data-hero="cta"] a, [data-page-hero-actions] a) {
+  min-height: 3.15rem;
+  font-weight: 600;
+}
+
+#site-header .ep-header-demo-link {
+  display: inline-flex;
+  min-height: 2.65rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #087e8b;
+  border-radius: 0.65rem;
+  background: #087e8b;
+  color: #ffffff !important;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: 0 7px 18px -12px rgba(8, 126, 139, 0.7);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+#site-header .ep-header-demo-link .ep-header-demo-arrow {
+  display: inline-grid;
+  width: 1.45rem;
+  height: 1.45rem;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #site-header .ep-header-demo-link:hover {
+    transform: translateY(-1px);
+    border-color: #066874;
+    background: #066874;
+    color: #ffffff !important;
+    box-shadow: 0 9px 22px -12px rgba(8, 126, 139, 0.8);
+  }
+}
+
+html.dark #site-header .ep-header-demo-link {
+  border-color: #45c5b3;
+  background: #45c5b3;
+  color: #092b31 !important;
+  box-shadow: 0 7px 18px -12px rgba(69, 197, 179, 0.6);
+}
+
+html.dark #site-header .ep-header-demo-link .ep-header-demo-arrow {
+  background: rgba(9, 43, 49, 0.12);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.dark #site-header .ep-header-demo-link:hover {
+    border-color: #70d7c8;
+    background: #70d7c8;
+    color: #092b31 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-header .ep-header-demo-link {
+    transition: none;
+  }
+}
