@@ -37,6 +37,7 @@ export function ContactPage() {
               <span data-page-hero-accent="">{" "}us.</span>
             </>
           }
+<<<<<<< HEAD
           lead="Project questions and collaboration."
           actions={
             <>
@@ -50,6 +51,23 @@ export function ContactPage() {
           }
           visual={
             <div className="ep-contact-visuals">
+=======
+          lead="Project questions, collaboration ideas, and the work behind EcoPrawn."
+        />
+
+        <section className="ep-contact-intro px-4 pb-4 pt-12 sm:px-8 sm:pb-6 sm:pt-16 lg:pb-8">
+          <div className="ep-contact-intro-panel mx-auto grid w-full max-w-[1200px] gap-6 rounded-[1.75rem] border border-[var(--ep-line)] bg-[var(--ep-tint)] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">Start a conversation</p>
+              <h2 className="ep-font-display mt-3 max-w-[18ch] text-[clamp(1.75rem,3.8vw,2.75rem)] font-semibold leading-[1.08] tracking-[-.045em] text-[var(--ep-text)]">
+                What would you like to discuss?
+              </h2>
+              <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-[var(--ep-text-muted)] sm:text-base">
+                Draft a note for the project team. The form currently creates a local preview only; nothing is sent.
+              </p>
+            </div>
+            <div className="ep-contact-visuals" aria-hidden="true">
+>>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
               <AquacultureIllustration variant="contact" />
               <div className="ep-contact-signal">
                 <span className="ep-contact-signal-ring ep-contact-signal-ring-one" />

@@ -64,6 +64,42 @@ html.dark
   }
 }
 
+<<<<<<< HEAD
+=======
+/* Final About/Contact hero alignment.
+   The inner content must occupy the full fixed-height hero before flex
+   centering can position the kicker, headline and lead as one stack. */
+:is(.ep-about-page, .ep-contact-page) [data-page-hero] > .relative.z-10 {
+  box-sizing: border-box;
+  width: min(100%, 1440px);
+  height: 100%;
+  min-height: 100%;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Keep shared About/Contact headline rhythm without stretching the single-line
+   Contact title into the two-line About title's line box. */
+@media (min-width: 768px) {
+  .ep-contact-page [data-page-hero-headline] {
+    line-height: 1.02;
+  }
+}
+
+@media (max-width: 767px) {
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero] > .relative.z-10 {
+    height: auto;
+    min-height: 310px;
+    padding-top: 4.75rem;
+    padding-bottom: 4.75rem;
+  }
+  .ep-contact-page [data-page-hero-headline] {
+    line-height: 0.99;
+  }
+}
+
+>>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
 /* Remove the legacy decorative underline from public hero headings.
    Hero emphasis is now carried by the Ocean Teal typography gradient only. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page)

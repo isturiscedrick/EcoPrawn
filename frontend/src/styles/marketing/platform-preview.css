@@ -98,6 +98,44 @@ html.dark .ep-business-landing .ep-cloudnexus-highlight {
   filter: blur(36px);
   pointer-events: none;
 }
+
+/* Editorial alignment: lead with the business message, then the live product view. */
+.ep-business-landing #top.ep-editorial-hero .ep-cloudnexus-hero-inner {
+  max-width: 1440px;
+}
+.ep-business-landing #top.ep-editorial-hero [data-hero="text"] {
+  width: 100%;
+  margin-inline: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+.ep-business-landing #top.ep-editorial-hero .ep-cloudnexus-eyebrow {
+  align-self: flex-start;
+}
+.ep-business-landing #top.ep-editorial-hero .ep-cloudnexus-headline {
+  max-width: 13ch;
+}
+.ep-business-landing #top.ep-editorial-hero [data-hero="cta"] {
+  justify-content: flex-start;
+}
+.ep-business-landing #top.ep-editorial-hero .ep-cloudnexus-preview-wrap {
+  margin-inline: auto;
+}
+@media (max-width: 639px) {
+  .ep-business-landing #top.ep-editorial-hero .ep-cloudnexus-hero-inner {
+    padding-top: 2rem;
+  }
+  .ep-business-landing #top.ep-editorial-hero .ep-cloudnexus-eyebrow {
+    align-self: flex-start;
+    margin-inline: 0;
+  }
+  .ep-business-landing #top.ep-editorial-hero [data-hero="cta"] {
+    align-items: stretch;
+  }
+  .ep-business-landing #top.ep-editorial-hero [data-hero="cta"] > * {
+    width: 100%;
+  }
+}
 .ep-business-landing .ep-cloudnexus-tabs {
   display: flex;
   justify-content: center;

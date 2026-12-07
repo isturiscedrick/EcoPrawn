@@ -9,7 +9,7 @@ import { heroReadoutUnits } from "@/config/sensors";
 import { heroReadouts } from "@/content/landing-preview";
 import { DashboardShowcasePreview } from "./DashboardShowcasePreview";
 import { pct, targetRangeFor, ZONES } from "./landing-preview-utils";
-import { STEPS } from "./landing-content";
+import { platformCapabilities, STEPS } from "./landing-content";
 
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
@@ -17,6 +17,7 @@ const focusRing =
 const eyebrow =
   "mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em]";
 
+<<<<<<< HEAD
 const platformCapabilities: {
   icon: IconName;
   category: string;
@@ -51,6 +52,8 @@ const platformCapabilities: {
 
 
 
+=======
+>>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
 export function LandingPage() {
   const processDetailsRef = useRef<HTMLOListElement>(null);
 
@@ -79,17 +82,27 @@ export function LandingPage() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+<<<<<<< HEAD
         {/* HERO */}
         <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero ep-reference-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-one" />
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-two" />
           <div className="ep-cloudnexus-hero-inner ep-reference-hero-inner mx-auto w-full px-5 pb-10 pt-14 sm:px-8 sm:pb-14 sm:pt-16 lg:px-10 lg:pt-20">
             <div data-hero="text" className="mx-auto flex max-w-[900px] flex-col items-center text-center">
+=======
+        {/* HERO — centered product-first composition inspired by CloudNexus */}
+        <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero ep-editorial-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
+          <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-one" />
+          <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-two" />
+          <div className="ep-cloudnexus-hero-inner mx-auto w-full px-5 pb-10 pt-14 sm:px-8 sm:pb-14 sm:pt-16 lg:px-10 lg:pt-20">
+            <div data-hero="text" className="ep-editorial-hero-copy mx-auto flex max-w-[1180px] flex-col items-start text-left">
+>>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
               <p className="ep-cloudnexus-eyebrow mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.16em] sm:text-[11px]">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--ep-accent)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--ep-accent)_12%,transparent)]" />
                 Smart shrimp farming
               </p>
               <h1 data-hero="headline" className="ep-font-display ep-cloudnexus-headline max-w-[900px] text-[clamp(38px,5.5vw,76px)] font-semibold leading-[1.02] tracking-[-0.065em]">
+<<<<<<< HEAD
                 Shrimp farming
                 <span className="block ep-cloudnexus-highlight">always in range.</span>
               </h1>
@@ -104,6 +117,22 @@ export function LandingPage() {
                   title="Book a demo"
                   data-book-demo-entry=""
                   className={`ep-hero-book-demo inline-flex min-h-11 w-full items-center justify-between gap-0 border px-0 py-0 text-sm font-semibold transition-all duration-200 sm:w-auto ${focusRing}`}
+=======
+                A clearer view of
+                <span className="block ep-cloudnexus-highlight">your shrimp farm.</span>
+              </h1>
+              <p data-hero="lead" className="mt-5 max-w-[610px] text-sm leading-[1.8] text-[var(--ep-text-muted)] sm:mt-6 sm:text-base">
+                Monitor water quality, track growth, and coordinate everyday farm operations from one connected workspace.
+              </p>
+              <div data-hero="cta" className="mt-7 flex w-full flex-col items-start justify-start gap-3 sm:w-auto sm:flex-row">
+                <AuthLink
+                  mode="signin"
+                  aria-label="Open EcoPrawn dashboard sign in"
+                  aria-haspopup="dialog"
+                  title="Open EcoPrawn dashboard sign in"
+                  data-dashboard-entry=""
+                  className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--ep-accent)] bg-[var(--ep-accent)] px-6 py-3 text-sm font-semibold text-[var(--ep-on-accent)] shadow-[0_9px_24px_-12px_rgba(8,126,139,.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--ep-accent-hover)] hover:shadow-[0_14px_30px_-12px_rgba(8,126,139,.42)] active:translate-y-0 sm:w-auto ${focusRing}`}
+>>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
                 >
                   <span className="ep-hero-book-demo-label">Book a demo</span>
                   <span aria-hidden="true" className="ep-hero-book-demo-arrow">

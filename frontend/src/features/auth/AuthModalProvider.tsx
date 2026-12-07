@@ -1,22 +1,11 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ComponentProps,
-  type MouseEvent,
-  type ReactNode,
-} from "react";
-
+import { useCallback, useState, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Icon } from "@/components/ui/Icon";
-import { BrandMark } from "@/components/layout/BrandMark";
-import { LoginForm, type AuthMode } from "./LoginForm";
-import "@/styles/components/auth-modal.css";
-
+import { AuthDialog } from "./AuthDialog";
+import type { AuthMode } from "./LoginForm";
 import { AuthModalContext } from "./AuthModalContext";
 import { useAuthModal } from "./useAuthModal";
 
+<<<<<<< HEAD
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -142,6 +131,8 @@ function AuthDialog({
   );
 }
 
+=======
+>>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
 export function AuthModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<AuthMode>("signin");

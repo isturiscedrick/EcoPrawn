@@ -17,9 +17,20 @@ const heading =
   "ep-font-display text-[clamp(28px,3.6vw,42px)] font-semibold leading-[1.12] tracking-tight";
 const lead = "mt-3 max-w-[36rem] text-lg leading-relaxed text-[var(--ep-text-muted)]";
 
-// One icon per objective / system, in the same order as the arrays in content/site.ts.
-const OBJECTIVE_ICONS: IconName[] = ["cpu", "droplet", "wifi", "utensils", "camera", "layers"];
-const FEATURE_ICONS: IconName[] = ["wrench", "gauge", "eye", "repeat", "leaf"];
+const OBJECTIVE_ICONS: Record<string, IconName> = {
+  "01": "cpu",
+  "02": "droplet",
+  "03": "wifi",
+  "04": "utensils",
+  "05": "camera",
+};
+const FEATURE_ICONS: Record<string, IconName> = {
+  "01": "wrench",
+  "02": "gauge",
+  "03": "eye",
+  "04": "repeat",
+  "05": "leaf",
+};
 
 export function AboutPage() {
   return (
@@ -42,11 +53,34 @@ export function AboutPage() {
               <span data-page-hero-accent="">Five connected systems.</span>
             </>
           }
+<<<<<<< HEAD
           lead="How the project modules fit together."
           actions={
             <>
               <a href="#systems">
                 Explore systems <Icon name="arrow-right" size={16} />
+=======
+          lead="Explore the connected systems behind water monitoring, growth tracking, and everyday farm operations."
+        />
+
+        <SectionNav />
+
+        <section id="mission" className="ep-about-mission px-4 py-14 sm:px-8 sm:py-20">
+          <div className="ep-about-mission-panel mx-auto grid w-full max-w-[1200px] gap-8 overflow-hidden rounded-[2rem] border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:p-14">
+            <div className="relative z-10">
+              <div className={`${eyebrow} text-[var(--ep-text-muted)]`}>
+                <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-accent)]" />
+                Our purpose
+              </div>
+              <h2 className="ep-font-display max-w-[15ch] text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-.055em]">
+                Better visibility for every stage of shrimp farming.
+              </h2>
+              <p className="mt-5 max-w-[38rem] text-base leading-relaxed text-[var(--ep-text-muted)] sm:text-lg">
+                Sensor readings, growth observations, and farm controls in one system.
+              </p>
+              <a href="#systems" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ep-accent)] transition-transform hover:translate-x-1">
+                View the system modules <Icon name="arrow-right" size={17} />
+>>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
               </a>
               <Link to="/contact">
                 Contact the team <Icon name="arrow-up-right" size={16} />
@@ -89,11 +123,11 @@ export function AboutPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {objectives.map((objective, i) => (
+              {objectives.map((objective) => (
                 <div key={objective.num} className="h-full">
                   <article className="group h-full rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--ep-accent)] hover:shadow-[0_18px_32px_-24px_rgba(15,23,42,0.22)]">
                     <IconChip
-                      name={OBJECTIVE_ICONS[i] ?? "layers"}
+                      name={OBJECTIVE_ICONS[objective.num] ?? "layers"}
                       tone="brand"
                       size={20}
                       className="mb-5"
@@ -157,7 +191,7 @@ export function AboutPage() {
                         aria-hidden="true"
                         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/35 text-[var(--ep-marker)]"
                       >
-                        <Icon name={FEATURE_ICONS[i] ?? "layers"} size={19} />
+                        <Icon name={FEATURE_ICONS[feature.index] ?? "layers"} size={19} />
                       </span>
                       <div className="min-w-0">
                         <div className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ep-on-deep-muted)]">
