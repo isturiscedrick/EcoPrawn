@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CtaBand } from "@/components/CtaBand";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { heroReadoutUnits } from "@/config/sensors";
 import { heroReadouts } from "@/content/landing-preview";
 import { DashboardShowcasePreview } from "./DashboardShowcasePreview";
