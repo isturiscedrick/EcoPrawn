@@ -37,7 +37,7 @@ html.dark
 }
 html.dark
   .ep-auth-overlay
-  .ep-auth-modal.ep-auth-panel
+  .ep-auth-modal.ep-auth-panel:not([data-theme="light"])
   :is(
     button[type="submit"],
     [role="group"][aria-label="Account access"] button[aria-pressed="true"]

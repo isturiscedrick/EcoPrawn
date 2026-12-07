@@ -5,33 +5,10 @@ import { NavLinks } from "./NavLinks";
 import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { Icon } from "@/components/ui/Icon";
 
-interface SiteHeaderProps {
-  showLinks?: boolean;
-  variant?: "default" | "auth";
-  tone?: "cream" | "white";
-}
-
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
 
-function ThemeIcon({ dark }: { dark: boolean }) {
-  // Show the current theme: sun in light mode, moon in dark mode.
-  return dark ? (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", transform: "none", rotate: "0deg", transformOrigin: "center" }}>
-      <path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z" />
-    </svg>
-  ) : (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-    </svg>
-  );
-}
-
-export function SiteHeader({
-  showLinks = true,
-  variant = "default",
-}: SiteHeaderProps) {
-  const isAuth = variant === "auth";
+export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const navHref = pathname === "/login" ? "/" : pathname;
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -40,46 +17,12 @@ export function SiteHeader({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
-  // Start from a stable server/client value; sync the saved preference after mount.
-  const [darkMode, setDarkMode] = useState(false);
 
   // Explicit closes (backdrop, X, swipe, Escape) hand focus back to the menu button.
   const closeDrawer = useCallback(() => {
     setMobileNavOpen(false);
     menuButtonRef.current?.focus({ preventScroll: true });
   }, []);
-
-  useEffect(() => {
-    const syncTheme = () => {
-      const enabled = window.localStorage.getItem("ep-dashboard-theme") === "dark";
-      setDarkMode(enabled);
-      document.documentElement.classList.toggle("dark", enabled);
-    };
-    syncTheme();
-    window.addEventListener("ecoprawn-theme-change", syncTheme);
-    window.addEventListener("storage", syncTheme);
-    return () => {
-      window.removeEventListener("ecoprawn-theme-change", syncTheme);
-      window.removeEventListener("storage", syncTheme);
-    };
-  }, [pathname]);
-
-  function toggleTheme() {
-    // Read the applied root class as the source of truth so this stays in sync
-    // with theme changes made by other public/dashboard components.
-    const root = document.documentElement;
-    const next = !root.classList.contains("dark");
-
-    setDarkMode(next);
-    window.localStorage.setItem("ep-dashboard-theme", next ? "dark" : "light");
-    root.classList.add("theme-transitioning");
-    root.classList.toggle("dark", next);
-    window.dispatchEvent(new Event("ecoprawn-theme-change"));
-
-    window.setTimeout(() => {
-      root.classList.remove("theme-transitioning");
-    }, 480);
-  }
 
   useEffect(() => {
     setMobileNavOpen(false);
@@ -190,12 +133,9 @@ export function SiteHeader({
       >
         {/* Three columns (logo | nav | actions) so the nav is truly centered and can never overlap. */}
         <div
-          className={`mx-auto min-h-[66px] max-w-[1440px] items-center gap-3 px-4 sm:gap-4 sm:px-8 lg:px-12 ${
-            showLinks ? "grid grid-cols-[1fr_auto_1fr] lg:grid-cols-[1fr_auto_1fr]" : "flex justify-between"
-          } ${isAuth ? "w-full" : ""}`}
+          className="mx-auto grid min-h-[66px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:gap-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:px-12"
         >
-          {showLinks && (
-            <button
+          <button
               ref={menuButtonRef}
               type="button"
               onClick={() => setMobileNavOpen(true)}
@@ -207,75 +147,44 @@ export function SiteHeader({
               style={{ color: "var(--ep-primary)", backgroundColor: "transparent", borderColor: "transparent", boxShadow: "none" }}
             >
               <Icon name="menu" size={19} />
-            </button>
-          )}
+          </button>
 
           <Link
             to="/"
             resetScroll
             aria-label="EcoPrawn home"
             activeOptions={{ exact: true }}
-            className={`flex shrink-0 items-center justify-self-center rounded-xl transition-transform duration-200 hover:scale-[1.025] active:scale-[.99] ${focusRing} ${showLinks ? "lg:justify-self-start" : ""}`}
+            className={`flex shrink-0 items-center justify-self-center rounded-xl transition-transform duration-200 hover:scale-[1.025] active:scale-[.99] ${focusRing} lg:justify-self-start`}
           >
             <BrandMark size={36} />
           </Link>
 
-          {showLinks && (
-            <div className="hidden justify-self-center lg:block">
-              <NavLinks variant="desktop" activeHref={navHref} />
-            </div>
-          )}
+          <div className="hidden justify-self-center lg:block">
+            <NavLinks variant="desktop" activeHref={navHref} />
+          </div>
 
           <div className="flex shrink-0 items-center justify-self-end gap-1.5 sm:gap-3">
-            {!isAuth && (
-              <button
-                type="button"
-                onClick={toggleTheme}
-                role="switch"
-                aria-checked={darkMode}
-                aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-                title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 hover:-translate-y-0.5 ${focusRing}`}
-                style={{
-                  color: "var(--ep-primary)",
-                  borderColor: "var(--ep-line)",
-                  backgroundColor: "var(--ep-surface)",
-                }}
-              >
-                <ThemeIcon dark={darkMode} />
-              </button>
-            )}
-
-            {isAuth ? (
-              <Link to="/" className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${focusRing}`} style={{ borderColor: "var(--ep-line)", color: "var(--ep-primary)" }}>
-                <span aria-hidden="true">←</span> Back to home
-              </Link>
-            ) : (
-              <div className="hidden items-center gap-1.5 xl:gap-3 lg:flex" aria-label="Desktop account actions">
+            <div className="hidden items-center gap-5 lg:flex" aria-label="Desktop account actions">
                 <AuthLink
                   aria-label="Log in"
                   title="Log in"
-                  className={`ep-cta-control ep-cta-secondary hidden h-10 w-10 items-center justify-center whitespace-nowrap rounded-full border text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 lg:inline-flex xl:w-auto xl:px-5 ${focusRing}`}
-                  style={{ borderColor: "var(--ep-line)", color: "var(--ep-primary)", backgroundColor: "var(--ep-surface)" }}
+                  className="ep-header-login-link inline-flex min-h-9 items-center whitespace-nowrap px-1 text-xs font-medium"
                 >
-                  <svg className="xl:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                  <span className="hidden xl:inline">Log in</span>
+                  Log in
                 </AuthLink>
-                <AuthLink
-                  mode="signup"
-                  aria-label="Get started"
-                  title="Get started"
-                  className={`ep-cta-control ep-cta-primary hidden h-10 w-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-0 text-xs font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 lg:inline-flex xl:w-auto xl:px-5 ${focusRing}`}
-                  style={{ backgroundColor: "var(--ep-accent)", color: "var(--ep-on-accent)" }}
+                <Link
+                  to="/contact"
+                  hash="contact-form"
+                  aria-label="Book a demo"
+                  title="Book a demo"
+                  className="ep-header-demo-link"
                 >
-                  <span className="hidden whitespace-nowrap xl:inline">Get started</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
-                </AuthLink>
-              </div>
-            )}
+                  <span>Book a demo</span>
+                  <span aria-hidden="true" className="ep-header-demo-arrow">
+                    <Icon name="arrow-up-right" size={13} />
+                  </span>
+                </Link>
+            </div>
 
 
           </div>
@@ -284,8 +193,7 @@ export function SiteHeader({
 
       {/* MOBILE DRAWER: a sibling of the header (not a child), because the header's
           backdrop-blur would otherwise trap this fixed layer inside the header box. */}
-      {showLinks && (
-        <div className="lg:hidden">
+      <div className="lg:hidden">
           <div
             aria-hidden="true"
             onClick={closeDrawer}
@@ -321,7 +229,7 @@ export function SiteHeader({
             {/* Drawer header */}
             <div className="relative flex shrink-0 items-center justify-between border-b border-[var(--ep-line)] px-5 py-4">
               <div className="flex min-w-0 flex-col gap-1">
-                <BrandMark size={32} logoColor="#087e8b" logoTextColor="var(--ep-secondary)" />
+                <BrandMark size={32} logoColor="#066874" logoTextColor="var(--ep-secondary)" />
                 <span className="ep-mobile-drawer-caption pl-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ep-text-muted)]">Explore EcoPrawn</span>
               </div>
               <button
@@ -343,7 +251,7 @@ export function SiteHeader({
               <NavLinks variant="mobile" activeHref={navHref} onLinkClick={() => setMobileNavOpen(false)} />
             </div>
 
-            {/* Account + theme */}
+            {/* Account actions */}
             <div className="flex shrink-0 flex-col gap-2.5 border-t border-[var(--ep-line)] bg-[var(--ep-surface)]/70 px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
               <AuthLink
                 mode="signup"
@@ -364,7 +272,6 @@ export function SiteHeader({
             </div>
           </div>
         </div>
-      )}
     </>
   );
 }

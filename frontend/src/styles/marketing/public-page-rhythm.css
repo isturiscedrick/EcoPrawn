@@ -30,25 +30,6 @@
   overflow-wrap: anywhere;
 }
 
-/* About and Contact share one fixed hero height so their page headers
-   align consistently even when their headline text wraps differently. */
-:is(.ep-about-page, .ep-contact-page) [data-page-hero] {
-  height: clamp(360px, 42vw, 540px);
-  min-height: clamp(360px, 42vw, 540px);
-  box-sizing: border-box;
-}
-:is(.ep-about-page, .ep-contact-page) [data-page-hero] > div:last-child {
-  width: min(100%, 1440px);
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
-}
-:is(.ep-about-page, .ep-contact-page) [data-page-hero-headline] {
-  font-size: clamp(2.6rem, 6vw, 5rem);
-  line-height: 1.02;
-}
-:is(.ep-about-page, .ep-contact-page) [data-page-lead] {
-  line-height: 1.75;
-}
-
 /* Public page content keeps consistent side gutters at every breakpoint. */
 :is(.ep-about-page, .ep-contact-page) main > section:not([data-page-hero]) {
   padding-inline: clamp(1rem, 3.2vw, 2.5rem);
@@ -111,18 +92,6 @@
   }
 }
 @media (max-width: 767px) {
-  :is(.ep-about-page, .ep-contact-page) [data-page-hero] {
-    height: auto;
-    min-height: 0;
-  }
-  :is(.ep-about-page, .ep-contact-page) [data-page-hero] > div:last-child {
-    min-height: 310px;
-    padding-top: 5.5rem;
-    padding-bottom: 3.25rem;
-  }
-  :is(.ep-about-page, .ep-contact-page) [data-page-hero-headline] {
-    font-size: clamp(2.35rem, 10vw, 3.75rem);
-  }
   .ep-contact-page main > section > div > div {
     grid-template-columns: minmax(0, 1fr);
   }

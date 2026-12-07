@@ -13,8 +13,7 @@
     column-gap: 10px !important;
     padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)) !important;
   }
-  #site-header button[aria-controls="mobile-nav-panel"],
-  #site-header button[role="switch"] {
+  #site-header button[aria-controls="mobile-nav-panel"] {
     display: inline-flex;
     width: 44px !important;
     min-width: 44px !important;
@@ -172,19 +171,7 @@
     min-height: 3.25rem;
   }
 
-  /* About: turn the mission and objective panels into phone-native cards. */
-  .ep-about-page .ep-about-mission {
-    padding: 2.75rem 1rem;
-  }
-  .ep-about-page .ep-about-mission-panel {
-    gap: 1.25rem;
-    border-radius: 1.35rem;
-    padding: 1.25rem;
-  }
-  .ep-about-page .ep-about-mission-panel h2 {
-    font-size: clamp(1.8rem, 8vw, 2.45rem);
-    line-height: 1.06;
-  }
+  /* About: keep objective panels phone-native. */
   .ep-about-page .ep-about-orbit-visual {
     transform: scale(0.86);
     transform-origin: center;
@@ -217,14 +204,6 @@
   }
 
   /* Contact: keep the illustration supportive and put the form in the flow. */
-  .ep-contact-page .ep-contact-intro {
-    padding-top: 2rem;
-  }
-  .ep-contact-page .ep-contact-intro-panel {
-    gap: 1rem;
-    border-radius: 1.25rem;
-    padding: 1.2rem;
-  }
   .ep-contact-page .ep-contact-visuals {
     min-height: 8rem;
     justify-content: center;

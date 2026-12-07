@@ -35,29 +35,31 @@
 @import "./palette/public-depth.css";
 @import "./palette/public-card-contrast.css";
 @import "./palette/public-header.css";
+@import "./marketing/landing-reference.css";
+@import "./marketing/public-page-hero.css";
 
 /* Public brand rules extracted from the dashboard palette. */
 /* Landing, About, and Contact use Ocean Teal for links, calls to action and accents. */
 :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: var(--ep-color-brand-primary);
-  --ep-accent-hover: var(--ep-color-brand-hover);
-  --ep-on-accent: var(--ep-color-on-accent);
-  --ep-zone: var(--ep-color-brand-primary);
-  --ep-marker: var(--ep-color-brand-hover);
+  --ep-accent: #066874;
+  --ep-accent-hover: #05545e;
+  --ep-on-accent: #ffffff;
+  --ep-zone: #066874;
+  --ep-marker: #05545e;
   --ep-status-info: var(--ep-color-status-info);
   --ep-status-info-bg: var(--ep-color-status-info-bg);
 }
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: var(--ep-color-brand-primary);
-  --ep-accent-hover: var(--ep-color-brand-hover);
-  --ep-on-accent: var(--ep-color-on-accent);
-  --ep-zone: var(--ep-color-brand-primary);
-  --ep-marker: var(--ep-color-brand-hover);
+  --ep-accent: #066874;
+  --ep-accent-hover: #05545e;
+  --ep-on-accent: #ffffff;
+  --ep-zone: #066874;
+  --ep-marker: #05545e;
   --ep-status-info: var(--ep-color-status-info);
   --ep-status-info-bg: var(--ep-color-status-info-bg);
 }
 :is(.ep-landing, .ep-about-page, .ep-contact-page) :is(a, button, [role="button"]):focus-visible {
-  outline: 2px solid #087e8b !important;
+  outline: 2px solid #066874 !important;
   outline-offset: 3px;
 }
 html.dark
@@ -68,8 +70,8 @@ html.dark
 .ep-landing #top [data-hero="headline"] > .ep-hero-headline-secondary,
 .ep-about-page [data-page-hero-headline] > span:last-child,
 .ep-contact-page [data-page-hero-headline] > span:last-child {
-  color: #087e8b !important;
-  -webkit-text-fill-color: #087e8b !important;
+  color: #066874 !important;
+  -webkit-text-fill-color: #066874 !important;
 }
 html.dark .ep-landing #top [data-hero="headline"] > .ep-hero-headline-secondary,
 html.dark .ep-about-page [data-page-hero-headline] > span:last-child,

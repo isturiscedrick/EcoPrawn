@@ -3,7 +3,7 @@ import { useId, useState, type FormEvent } from "react";
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
 
-const inputClass = `w-full rounded-xl border border-[var(--ep-line)] bg-[var(--ep-bg)] px-4 py-3 text-base text-[var(--ep-text)] transition-[border-color,box-shadow] duration-200 placeholder:text-[var(--ep-text-muted)] placeholder:opacity-70 hover:border-[var(--ep-accent)] focus:border-[var(--ep-accent)] focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--ep-accent)_18%,transparent)] ${focusRing}`;
+const inputClass = `w-full rounded-xl border border-[var(--ep-line)] bg-[var(--ep-bg)] px-4 py-3 text-base text-[var(--ep-text)] transition-[border-color,box-shadow] duration-200 placeholder:text-[var(--ep-text-muted)] hover:border-[var(--ep-accent)] focus:border-[var(--ep-accent)] focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--ep-accent)_18%,transparent)] ${focusRing}`;
 
 const labelClass = "mb-1.5 block text-sm font-semibold text-[var(--ep-text)]";
 

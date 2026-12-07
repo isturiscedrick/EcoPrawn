@@ -120,7 +120,6 @@ footer[data-site-footer] .ep-footer-bottom {
 /* Desktop header actions remain circular at every available width. */
 @media (min-width: 1024px) {
   #site-header .ep-cta-control,
-  #site-header button[role="switch"],
   #site-header a[href="/"] + nav a {
     border-radius: 9999px !important;
   }
@@ -137,14 +136,6 @@ footer[data-site-footer] .ep-footer-bottom {
     border-radius: 9999px !important;
   }
 
-  #site-header button[role="switch"] {
-    flex: 0 0 2.5rem;
-    width: 2.5rem;
-    min-width: 2.5rem;
-    height: 2.5rem;
-    aspect-ratio: 1 / 1;
-    border-radius: 9999px !important;
-  }
 }
 
 /* Keep the Platform footer column consistent with the other content columns.

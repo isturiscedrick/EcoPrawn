@@ -1,4 +1,5 @@
 import "@/styles/marketing.css";
+import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
@@ -23,9 +24,15 @@ const FEATURE_ICONS: IconName[] = ["wrench", "gauge", "eye", "repeat", "leaf"];
 export function AboutPage() {
   return (
     <div className="ep-landing ep-about-page flex min-h-screen flex-col">
-      <SiteHeader tone="white" />
+      <a
+        href="#main"
+        className="sr-only z-[120] rounded-lg bg-[var(--ep-accent)] px-4 py-2 text-sm font-semibold text-[var(--ep-on-accent)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
 
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <PageHero
           kicker="How it works"
           title={
@@ -36,28 +43,18 @@ export function AboutPage() {
             </>
           }
           lead="How the project modules fit together."
-        />
-
-        <SectionNav />
-
-        <section id="mission" className="ep-about-mission px-4 py-14 sm:px-8 sm:py-20">
-          <div className="ep-about-mission-panel mx-auto grid w-full max-w-[1200px] gap-8 overflow-hidden rounded-[2rem] border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:p-14">
-            <div className="relative z-10">
-              <div className={`${eyebrow} text-[var(--ep-text-muted)]`}>
-                <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-accent)]" />
-                Our purpose
-              </div>
-              <h2 className="ep-font-display max-w-[15ch] text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-.055em]">
-                Better visibility for every stage of shrimp farming.
-              </h2>
-              <p className="mt-5 max-w-[38rem] text-base leading-relaxed text-[var(--ep-text-muted)] sm:text-lg">
-                Sensor readings, growth observations, and farm controls in one system.
-              </p>
-              <a href="#systems" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ep-accent)] transition-transform hover:translate-x-1">
-                View the system modules <Icon name="arrow-right" size={17} />
+          actions={
+            <>
+              <a href="#systems">
+                Explore systems <Icon name="arrow-right" size={16} />
               </a>
-            </div>
-            <div aria-hidden="true" className="ep-about-orbit-visual">
+              <Link to="/contact">
+                Contact the team <Icon name="arrow-up-right" size={16} />
+              </Link>
+            </>
+          }
+          visual={
+            <div className="ep-about-orbit-visual">
               <span className="ep-about-orbit ep-about-orbit-a" />
               <span className="ep-about-orbit ep-about-orbit-b" />
               <span className="ep-about-orbit ep-about-orbit-c" />
@@ -69,8 +66,10 @@ export function AboutPage() {
                 <Icon name="waves" size={34} strokeWidth={1.7} />
               </span>
             </div>
-          </div>
-        </section>
+          }
+        />
+
+        <SectionNav />
 
         {/* =========================================================
             OBJECTIVES

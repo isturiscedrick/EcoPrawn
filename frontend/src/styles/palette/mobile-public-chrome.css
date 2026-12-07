@@ -1,5 +1,5 @@
-/* Mobile header: the right-hand cluster contains the theme switch and
-   desktop auth links. Hide the links by element type so legacy utility
+/* Keep desktop account links from overlapping the centered mobile wordmark.
+   Hide links by element type so legacy utility
    classes cannot make them overlap the centered wordmark. */
 @media (max-width: 1023px) {
   #site-header > div {
@@ -39,24 +39,13 @@
   #site-header > div > div:last-child .ep-cta-control {
     display: none !important;
   }
-  #site-header > div > div:last-child > button[role="switch"] {
-    display: inline-flex !important;
-    flex: 0 0 40px !important;
-    width: 40px !important;
-    min-width: 40px !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-  }
 }
 @media (max-width: 380px) {
   #site-header > div {
     grid-template-columns: 36px minmax(0, 1fr) 36px !important;
     column-gap: 6px !important;
   }
-  #site-header > div > button[aria-controls="mobile-nav-panel"],
-  #site-header > div > div:last-child > button[role="switch"] {
+  #site-header > div > button[aria-controls="mobile-nav-panel"] {
     width: 36px !important;
     min-width: 36px !important;
     height: 36px !important;

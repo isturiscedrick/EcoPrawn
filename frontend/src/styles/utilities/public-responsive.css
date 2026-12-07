@@ -37,7 +37,6 @@
   #site-header > div > a[aria-label="EcoPrawn home"] .ep-logo {
     max-width: 128px;
   }
-  #site-header button[role="switch"],
   #site-header button[aria-controls="mobile-nav-panel"] {
     width: 2.35rem;
     height: 2.35rem;

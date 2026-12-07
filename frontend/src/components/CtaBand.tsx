@@ -22,11 +22,11 @@ export function CtaBand({ secondaryHref, secondaryLabel }: CtaBandProps) {
       >
         <div className="min-w-0 lg:flex-1">
           <h2 className="ep-font-display max-w-[28rem] text-balance text-[clamp(28px,3.5vw,40px)] font-semibold leading-[1.1] tracking-tight">
-            See your tanks, always in range.
+            A clearer view. A smarter routine.
           </h2>
           <p className="mt-3 max-w-[34rem] text-lg leading-relaxed text-[var(--ep-on-deep-muted,#cbd5e1)]">
-            Sign in to monitor water quality, feeding, and shrimp growth from a
-            single dashboard.
+            Bring water quality, feeding, and shrimp growth together in one
+            connected farm workspace.
           </p>
         </div>
 

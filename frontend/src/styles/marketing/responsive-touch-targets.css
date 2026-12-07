@@ -75,15 +75,6 @@
     scroll-snap-align: start;
     font-size: 12px;
   }
-  .ep-about-page #mission {
-    padding-block: 2.5rem;
-  }
-  .ep-about-page #mission .ep-about-mission-panel {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding: 1.15rem;
-    border-radius: 1.2rem;
-  }
   .ep-about-page #objectives,
   .ep-about-page #systems,
   .ep-about-page #scope {
@@ -161,9 +152,6 @@
   .ep-contact-page [data-contact-form] form button {
     min-height: 3rem;
   }
-  .ep-contact-page .ep-contact-intro-panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .ep-contact-page .ep-contact-visuals {
     min-height: 6.5rem;
     max-height: 8rem;
@@ -212,8 +200,7 @@
 
   .ep-mobile-site-drawer nav a,
   .ep-mobile-site-drawer button,
-  #site-header button[aria-controls="mobile-nav-panel"],
-  #site-header button[role="switch"] {
+  #site-header button[aria-controls="mobile-nav-panel"] {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
@@ -231,8 +218,7 @@
   }
 
   .ep-mobile-site-drawer button:active,
-  #site-header button[aria-controls="mobile-nav-panel"]:active,
-  #site-header button[role="switch"]:active {
+  #site-header button[aria-controls="mobile-nav-panel"]:active {
     transform: scale(0.96);
   }
 }
@@ -250,8 +236,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ep-mobile-site-drawer,
   .ep-mobile-site-drawer nav a,
-  #site-header button[aria-controls="mobile-nav-panel"],
-  #site-header button[role="switch"] {
+  #site-header button[aria-controls="mobile-nav-panel"] {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
@@ -260,8 +245,7 @@
 
   .ep-mobile-site-drawer nav a:active,
   .ep-mobile-site-drawer button:active,
-  #site-header button[aria-controls="mobile-nav-panel"]:active,
-  #site-header button[role="switch"]:active {
+  #site-header button[aria-controls="mobile-nav-panel"]:active {
     transform: none !important;
   }
 }

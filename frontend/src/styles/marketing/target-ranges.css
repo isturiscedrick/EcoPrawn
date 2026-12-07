@@ -108,9 +108,7 @@ html.dark .ep-business-landing #readings [data-reading] > div:first-child > span
     main [data-contact-form],
     main [data-contact-form] > form,
     main .ep-about-objective,
-    main .ep-about-mission-panel,
     main .ep-about-journey-card,
-    main .ep-contact-intro-panel,
     main #process ol > li,
     [data-site-footer] .grid > div
   ) {
@@ -159,7 +157,7 @@ html:not(.dark) .ep-business-landing #readings .max-w-\[40rem\] p {
     radial-gradient(ellipse at 88% 76%, rgba(8, 126, 139, 0.045), transparent 48%) !important;
 }
 .ep-business-landing .ep-readings-section .ep-readings-kicker {
-  color: #087e8b !important;
+  color: #066874 !important;
 }
 .ep-business-landing .ep-readings-section .ep-readings-title {
   color: #111827 !important;

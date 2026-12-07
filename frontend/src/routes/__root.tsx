@@ -55,8 +55,27 @@ function Root() {
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              '\n              (function () {\n                try {\n                  var migrationKey = "ep-light-mode-default-v1";\n                  if (localStorage.getItem(migrationKey) !== "done") {\n                    localStorage.setItem("ep-dashboard-theme", "light");\n                    localStorage.setItem(migrationKey, "done");\n                  }\n                  var saved = localStorage.getItem("ep-dashboard-theme");\n                  document.documentElement.classList.toggle("dark", saved === "dark");\n                } catch (_) {\n                  document.documentElement.classList.remove("dark");\n                }\n              }());\n            ',
+            __html: `
+              (function () {
+                try {
+                  var migrationKey = "ep-light-mode-default-v1";
+                  if (localStorage.getItem(migrationKey) !== "done") {
+                    localStorage.setItem("ep-dashboard-theme", "light");
+                    localStorage.setItem(migrationKey, "done");
+                  }
+                  var saved = localStorage.getItem("ep-dashboard-theme");
+                  var lightModeOnlyPaths = ["/", "/about", "/contact", "/login"];
+                  var isLightModeOnlyPage =
+                    lightModeOnlyPaths.indexOf(window.location.pathname) !== -1;
+                  document.documentElement.classList.toggle(
+                    "dark",
+                    !isLightModeOnlyPage && saved === "dark"
+                  );
+                } catch (_) {
+                  document.documentElement.classList.remove("dark");
+                }
+              }());
+            `,
           }}
         />
       </head>

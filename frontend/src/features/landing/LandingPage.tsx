@@ -1,12 +1,10 @@
 import "@/styles/marketing.css";
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { AquacultureIllustration } from "@/components/illustrations/AquacultureIllustration";
 import { heroReadoutUnits } from "@/config/sensors";
 import { heroReadouts } from "@/content/landing-preview";
 import { DashboardShowcasePreview } from "./DashboardShowcasePreview";
@@ -29,44 +27,23 @@ const platformCapabilities: {
   {
     icon: "waves",
     category: "01 / Monitor",
-    title: "Water quality",
-    description: "View five sensor readings, compare them with configured thresholds, and review water history.",
-    detail: "DO · pH · temperature · salinity · level",
+    title: "Your water, in clear view.",
+    description: "See the readings that matter and spot changes before they become problems.",
+    detail: "Live water quality · Tank status",
   },
   {
     icon: "camera",
     category: "02 / Understand",
-    title: "Growth vision",
-    description: "Follow recorded shrimp scans, body measurements, biomass and population estimates, and growth trends.",
-    detail: "Camera-based growth records",
+    title: "Look closer, without missing.",
+    description: "Keep growth scans, biomass estimates, and tank trends together in one place.",
+    detail: "Growth records · Farm trends",
   },
   {
     icon: "utensils",
     category: "03 / Plan",
-    title: "Feeding operations",
-    description: "Review daily feeding cycles and compare feed dispensed with each tank’s target.",
-    detail: "Schedule · allocation · feed use",
-  },
-  {
-    icon: "tank-stack",
-    category: "04 / Manage",
-    title: "Tank operations",
-    description: "Manage tank records, stocking data, water status, and connected ESP32 equipment.",
-    detail: "Tank-level facility overview",
-  },
-  {
-    icon: "bell-ring",
-    category: "05 / Respond",
-    title: "Alerts and analytics",
-    description: "Review threshold alerts and compare water, growth, and feeding trends across the farm.",
-    detail: "Events · trends · history",
-  },
-  {
-    icon: "leaf",
-    category: "06 / Treat",
-    title: "Biofloc and effluent",
-    description: "Track treatment metrics and review effluent routing activity.",
-    detail: "Treatment · discharge",
+    title: "The right amount, right time.",
+    description: "Plan feeding around each tank and keep daily operations moving smoothly.",
+    detail: "Feeding schedules · Feed use",
   },
 ];
 
@@ -99,44 +76,47 @@ export function LandingPage() {
       >
         Skip to content
       </a>
-      <SiteHeader tone="white" />
+      <SiteHeader />
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-        {/* HERO — centered product-first composition inspired by CloudNexus */}
-        <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
+        {/* HERO */}
+        <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero ep-reference-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-one" />
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-two" />
-          <div className="ep-cloudnexus-hero-inner mx-auto w-full px-5 pb-10 pt-14 sm:px-8 sm:pb-14 sm:pt-16 lg:px-10 lg:pt-20">
+          <div className="ep-cloudnexus-hero-inner ep-reference-hero-inner mx-auto w-full px-5 pb-10 pt-14 sm:px-8 sm:pb-14 sm:pt-16 lg:px-10 lg:pt-20">
             <div data-hero="text" className="mx-auto flex max-w-[900px] flex-col items-center text-center">
               <p className="ep-cloudnexus-eyebrow mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.16em] sm:text-[11px]">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--ep-accent)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--ep-accent)_12%,transparent)]" />
-                Smart aquaculture · Connected farm intelligence
+                Smart shrimp farming
               </p>
               <h1 data-hero="headline" className="ep-font-display ep-cloudnexus-headline max-w-[900px] text-[clamp(38px,5.5vw,76px)] font-semibold leading-[1.02] tracking-[-0.065em]">
-                Smarter shrimp farming,
+                Shrimp farming
                 <span className="block ep-cloudnexus-highlight">always in range.</span>
               </h1>
               <p data-hero="lead" className="mx-auto mt-5 max-w-[660px] text-sm leading-[1.8] text-[var(--ep-text-muted)] sm:mt-6 sm:text-base">
-                Track water quality, growth, and daily farm operations in one workspace.
+                Monitor water quality, feeding, and shrimp growth in one clear view.
               </p>
               <div data-hero="cta" className="mt-7 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-                <AuthLink
-                  mode="signin"
-                  aria-label="Open EcoPrawn dashboard sign in"
-                  aria-haspopup="dialog"
-                  title="Open EcoPrawn dashboard sign in"
-                  data-dashboard-entry=""
-                  className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--ep-accent)] bg-[var(--ep-accent)] px-6 py-3 text-sm font-semibold text-[var(--ep-on-accent)] shadow-[0_9px_24px_-12px_rgba(8,126,139,.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--ep-accent-hover)] hover:shadow-[0_14px_30px_-12px_rgba(8,126,139,.42)] active:translate-y-0 sm:w-auto ${focusRing}`}
+                <Link
+                  to="/contact"
+                  hash="contact-form"
+                  aria-label="Book a demo"
+                  title="Book a demo"
+                  data-book-demo-entry=""
+                  className={`ep-hero-book-demo inline-flex min-h-11 w-full items-center justify-between gap-0 border px-0 py-0 text-sm font-semibold transition-all duration-200 sm:w-auto ${focusRing}`}
                 >
-                  Open dashboard <Icon name="arrow-up-right" size={16} />
-                </AuthLink>
-                <a href="#platform-signals" className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--ep-line)] bg-[var(--ep-surface)] px-6 py-3 text-sm font-semibold text-[var(--ep-text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ep-accent)] hover:text-[var(--ep-accent)] sm:w-auto ${focusRing}`}>
-                  Explore platform <Icon name="arrow-right" size={15} />
+                  <span className="ep-hero-book-demo-label">Book a demo</span>
+                  <span aria-hidden="true" className="ep-hero-book-demo-arrow">
+                    <Icon name="arrow-right" size={16} />
+                  </span>
+                </Link>
+                <a href="#platform-signals" className={`ep-hero-explore-platform inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 sm:w-auto ${focusRing}`}>
+                  Explore the platform <Icon name="arrow-right" size={15} />
                 </a>
               </div>
             </div>
 
-            <div className="ep-cloudnexus-preview-wrap mx-auto mt-10 w-full max-w-[1240px] sm:mt-12 lg:mt-14">
+            <div className="ep-cloudnexus-preview-wrap ep-reference-dashboard mx-auto mt-10 w-full max-w-[1240px] sm:mt-12 lg:mt-14">
               <DashboardShowcasePreview />
               <p className="mt-3 text-center text-[10px] text-[var(--ep-text-muted)]">
                 Dashboard preview · All figures and activity shown are example data
@@ -149,9 +129,9 @@ export function LandingPage() {
         <section id="platform-signals" aria-label="Connected EcoPrawn capabilities" className="ep-platform-ribbon border-y border-[var(--ep-line)] bg-[var(--ep-surface)] px-5 py-5 sm:px-8">
           <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-0">
             {[
-              { number: "01", label: "Monitor", detail: "Water conditions" },
-              { number: "02", label: "Understand", detail: "Growth and biomass" },
-              { number: "03", label: "Respond", detail: "Coordinated farm actions" },
+              { number: "01", label: "Water", detail: "Quality monitoring" },
+              { number: "02", label: "Growth", detail: "Biomass and scans" },
+              { number: "03", label: "Feeding", detail: "Daily farm routines" },
             ].map((item, index) => (
               <div key={item.number} className="ep-platform-ribbon-item flex items-center gap-4 px-2 py-2 sm:px-6">
                 <span className="ep-platform-ribbon-number">{item.number}</span>
@@ -165,15 +145,30 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section aria-label="Connected aquaculture overview" className="ep-illustration-strip border-b border-[var(--ep-line)] bg-[var(--ep-tint)] px-5 py-5 sm:px-8">
-          <div className="mx-auto flex max-w-[1180px] flex-col items-center gap-3 sm:flex-row sm:justify-between">
-            <div className="max-w-[34rem] text-center sm:text-left">
-              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--ep-accent)]">Connected aquaculture</p>
-              <p className="mt-1 text-sm font-medium text-[var(--ep-text-muted)] sm:text-base">Water, growth, and farm operations—shown together.</p>
+        <section aria-label="Monitor, respond, and plan ahead" className="ep-illustration-strip ep-reference-pillars border-b border-[var(--ep-line)] bg-[var(--ep-tint)] px-5 py-5 sm:px-8">
+          <div className="mx-auto max-w-[1180px]">
+            <div className="ep-reference-pillars-heading mb-6">
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">Farm clarity, every day</p>
+              <h2 className="ep-font-display text-2xl font-semibold tracking-tight text-[var(--ep-text)]">Monitor. Respond. Plan ahead.</h2>
             </div>
-            <AquacultureIllustration variant="landing" />
+            <div className="ep-reference-pillar-grid grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0">
+              {[
+                { icon: "waves" as const, label: "Monitor", detail: "Water conditions at a glance." },
+                { icon: "bell-ring" as const, label: "Respond", detail: "Catch changes and act sooner." },
+                { icon: "chart-bars-trend" as const, label: "Plan ahead", detail: "Make the next decision with confidence." },
+              ].map((item) => (
+                <div key={item.label} className="ep-reference-pillar flex items-center gap-3 px-2 py-2 sm:px-6">
+                  <Icon name={item.icon} size={17} />
+                  <span>
+                    <strong className="block text-sm font-semibold text-[var(--ep-text)]">{item.label}</strong>
+                    <span className="mt-0.5 block text-xs text-[var(--ep-text-muted)]">{item.detail}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-        </section>        {/* WATER QUALITY: deep-water band, light text in both themes */}
+        </section>
+        {/* WATER QUALITY */}
         <section
           id="readings"
           aria-labelledby="readings-title"
@@ -193,16 +188,16 @@ export function LandingPage() {
             <div data-reveal="" className="ep-readings-intro max-w-[40rem]">
               <div className={`${eyebrow} ep-readings-kicker`}>
                 <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-zone)]" />
-                Target ranges
+                FARM VISIBILITY
               </div>
               <h2
                 id="readings-title"
                 className="ep-readings-title ep-font-display text-[clamp(28px,3.6vw,42px)] font-semibold leading-[1.12] tracking-tight"
               >
-                Five readings, each held in range.
+                Monitor. Respond. Plan ahead.
               </h2>
               <p className="ep-readings-description mt-3 text-lg leading-relaxed">
-                Sample values from Tank 1, shown against the range shrimp need.
+                Keep the vital signs of your farm visible, so your next move is never a guess.
               </p>
             </div>
 
@@ -311,14 +306,14 @@ export function LandingPage() {
               <div>
                 <div className={`${eyebrow} text-[var(--ep-text-muted)]`}>
                   <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-accent)]" />
-                  What the system can do
+                  ONE FARM. THREE SMART TOOLS.
                 </div>
                 <h2 id="capabilities-title" className="ep-font-display max-w-[560px] text-[clamp(30px,4vw,48px)] font-semibold leading-[1.08] tracking-tight">
-                  Run daily farm operations from one connected system.
+                  Everything you need to stay in control.
                 </h2>
               </div>
               <p className="max-w-[560px] text-base leading-relaxed text-[var(--ep-text-muted)] lg:justify-self-end lg:text-lg">
-                Monitor conditions, manage tanks and feeding, and review the signals that guide your next action.
+                Make daily farm decisions with connected monitoring, feeding, and growth tools.
               </p>
             </div>
 
@@ -358,6 +353,104 @@ export function LandingPage() {
                 View platform details <Icon name="arrow-right" size={16} />
               </Link>
             </div>
+          </div>
+        </section>
+
+        <section id="dashboard-preview" aria-labelledby="farm-view-title" className="ep-reference-farm-view bg-[var(--ep-bg)] px-5 py-20 sm:px-8 sm:py-24">
+          <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+            <div>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">A connected farm</p>
+              <h2 id="farm-view-title" className="ep-font-display max-w-[15ch] text-[clamp(30px,3.6vw,44px)] font-semibold leading-[1.08] tracking-tight">
+                Your farm in view. You in control.
+              </h2>
+              <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-[var(--ep-text-muted)]">
+                Move from a single tank reading to the bigger picture with a dashboard built for everyday farm work.
+              </p>
+              <div className="ep-reference-farm-art mt-8" aria-hidden="true">
+                <svg viewBox="0 0 720 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="farm-glass" x1="0" y1="0" x2="1" y2="1">
+                      <stop stopColor="#c5e1d7" />
+                      <stop offset="1" stopColor="#477d73" />
+                    </linearGradient>
+                    <linearGradient id="farm-water" x1="0" y1="0" x2="0.8" y2="1">
+                      <stop stopColor="#3c8580" />
+                      <stop offset="1" stopColor="#123f45" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="720" height="320" fill="url(#farm-glass)" />
+                  <path d="M0 0h720L438 116H248L0 34Z" fill="#d8e9df" fillOpacity=".42" />
+                  <path d="M0 34 248 116m472-82L438 116M0 34h720M60 0l214 116M205 0l153 116M360 0l74 116M515 0l-38 116M660 0l-143 116" fill="none" stroke="#f1faf5" strokeOpacity=".62" strokeWidth="5" />
+                  <path d="M92 0v157m158-41v68m190-68v68m185-184v196M0 75h720m-720 78h720" fill="none" stroke="#32645f" strokeOpacity=".44" strokeWidth="4" />
+                  <path d="M0 180h720v140H0z" fill="url(#farm-water)" />
+                  <path d="M0 204c84-17 141 17 226 0s145-16 226 0 157 12 268-3M0 250c102-14 145 13 245 0s153-14 246 0 142 12 229-2M0 291c82-11 149 11 231 0s160-11 244 0 160 8 245-2" fill="none" stroke="#afe2d9" strokeOpacity=".38" strokeWidth="4" />
+                  <path d="M554 166c28-12 57-12 86 0v14h-86z" fill="#d8e8dc" fillOpacity=".74" />
+                  <g stroke="#d7e9df" strokeOpacity=".55" strokeWidth="3" fill="none">
+                    <path d="M570 165v-30h54v30M580 135v30m18-30v30m18-30v30M570 149h54" />
+                  </g>
+                  <g>
+                    <ellipse cx="382" cy="145" rx="26" ry="30" fill="#713f2c" />
+                    <path d="M359 145c-2-29 12-45 31-42 17 2 24 17 20 34-8-7-17-12-27-13-7 11-14 17-24 21Z" fill="#20372f" />
+                    <path d="M347 179c8-18 20-26 39-26 20 0 33 11 40 30l17 57-91 4-14-65Z" fill="#146f69" />
+                    <path d="m356 178-30 39-41 5 1 11 51 3 39-37m55-8 31 34 31 6-2 11-43-4-42-34" fill="none" stroke="#b87754" strokeLinecap="round" strokeWidth="14" />
+                    <path d="m360 235-9 68h24l21-64m22-1 14 65h24l-4-76" fill="#253b3a" />
+                    <path d="M281 230h34v37h-34z" fill="#b9ded5" fillOpacity=".72" stroke="#e6f4ee" strokeWidth="3" />
+                  </g>
+                </svg>
+              </div>
+              <div className="mt-6 grid grid-cols-3 gap-4">
+                {[
+                  ["Qualified growth", "Track scans, biomass, and growth over time."],
+                  ["Connected checking", "Keep sensor readings close to each tank."],
+                  ["Responsible reuse", "Review treatment and discharge activity."],
+                ].map(([title, detail]) => (
+                  <div key={title} className="border-t border-[var(--ep-line)] pt-3">
+                    <strong className="block text-xs font-semibold text-[var(--ep-text)]">{title}</strong>
+                    <span className="mt-1 block text-[11px] leading-relaxed text-[var(--ep-text-muted)]">{detail}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <section className="ep-reference-farm-data" aria-labelledby="farm-data-title">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <p className="ep-reference-farm-label text-[10px] font-bold uppercase tracking-[.16em]">Live overview</p>
+                  <h3 id="farm-data-title" className="mt-1 text-lg font-semibold">Every tank, in view.</h3>
+                </div>
+                <span className="ep-reference-farm-count rounded-full px-3 py-1 text-[10px] font-semibold">6 tanks</span>
+              </div>
+              <table className="ep-reference-farm-table mt-4 text-xs">
+                <caption className="sr-only">Example readings for four tanks</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Tank</th>
+                    <th scope="col">Oxygen</th>
+                    <th scope="col">pH</th>
+                    <th scope="col">Temperature</th>
+                  </tr>
+                </thead>
+                <tbody>
+                {[
+                  ["Tank A1", "6.8", "7.9", "28.1°"],
+                  ["Tank A2", "6.5", "7.8", "28.4°"],
+                  ["Tank B1", "4.9", "7.6", "29.0°"],
+                  ["Tank B2", "6.4", "8.0", "27.9°"],
+                ].map(([tank, oxygen, ph, temperature], index) => (
+                  <tr key={tank}>
+                    <th scope="row">
+                      <span className="ep-reference-tank-indicator" data-attention={index === 2 ? "true" : undefined} aria-hidden="true" />
+                      {tank}
+                      {index === 2 && <span className="sr-only">, needs attention</span>}
+                    </th>
+                    <td>{oxygen}</td>
+                    <td>{ph}</td>
+                    <td>{temperature}</td>
+                  </tr>
+                ))}
+                </tbody>
+              </table>
+              <p className="ep-reference-farm-note mt-5 border-t border-white/10 pt-4 text-[10px]">Example data · readings are illustrative</p>
+            </section>
           </div>
         </section>
 
@@ -419,7 +512,34 @@ export function LandingPage() {
           </div>
         </section>
 
-        <div>
+        <section id="faq" aria-labelledby="faq-title" className="ep-reference-faq bg-[var(--ep-tint)] px-5 py-20 sm:px-8 sm:py-24">
+          <div className="mx-auto grid w-full max-w-[1180px] gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
+            <div>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">Questions, answered</p>
+              <h2 id="faq-title" className="ep-font-display max-w-[12ch] text-[clamp(30px,3.6vw,44px)] font-semibold leading-[1.08] tracking-tight">Good questions.<br />Clear answers.</h2>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--ep-text-muted)]">A few things to know before you get started.</p>
+              <Link to="/contact" className={`mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ep-accent)] ${focusRing}`}>Talk to our team <Icon name="arrow-right" size={15} /></Link>
+            </div>
+            <div className="divide-y divide-[var(--ep-line)] border-y border-[var(--ep-line)]">
+              {[
+                ["What can EcoPrawn monitor?", "EcoPrawn brings dissolved oxygen, pH, temperature, salinity, and water level readings together with tank and farm activity."],
+                ["Does EcoPrawn work with connected tanks?", "The dashboard is designed to show tank information and connected ESP32 equipment status in one place."],
+                ["Can I track shrimp growth and feeding?", "Yes. Growth records, biomass estimates, and feeding operations are part of the farm workspace."],
+                ["Is the dashboard showing real farm data?", "No. The public landing page uses example figures only. Sign in to view your own workspace."],
+              ].map(([question, answer]) => (
+                <details key={question} className="ep-reference-faq-item group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-semibold text-[var(--ep-text)] marker:hidden">
+                    {question}
+                    <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[var(--ep-line)] text-[var(--ep-accent)] transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="max-w-[52rem] pb-5 pr-12 text-sm leading-relaxed text-[var(--ep-text-muted)]">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="ep-reference-final-cta">
           <CtaBand secondaryHref="/about" secondaryLabel="See how it works" />
         </div>
       </main>

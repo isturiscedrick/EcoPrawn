@@ -102,16 +102,6 @@ html:not(.dark) .ep-business-landing #top.ep-hero > [aria-hidden="true"] {
   background-image: none !important;
   opacity: 0 !important;
 }
-html:not(.dark) :is(.ep-about-page, .ep-contact-page) [data-page-hero] {
-  background: #ffffff !important;
-  background-image: none !important;
-}
-html:not(.dark) :is(.ep-about-page, .ep-contact-page) [data-page-hero] > [aria-hidden="true"] {
-  background: none !important;
-  background-image: none !important;
-  opacity: 0 !important;
-}
-
 /* Public page accent tokens and semantic accent utilities. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) {
   --ep-accent: var(--ep-color-brand-primary);
@@ -197,42 +187,6 @@ html.dark
   ) !important;
 }
 
-footer[data-site-footer] {
-  --ep-footer-structure: #173b46;
-  --ep-footer-text: #f8fafc;
-  --ep-footer-muted: #d6e4e7;
-  --ep-footer-accent: #087e8b;
-  background: var(--ep-footer-structure) !important;
-  color: var(--ep-footer-text) !important;
-  border-top: 1px solid color-mix(in srgb, var(--ep-footer-accent) 28%, transparent) !important;
-}
-footer[data-site-footer] :is(p, h2, h3, h4, li, small, address, strong, nav a, span) {
-  color: var(--ep-footer-text) !important;
-}
-footer[data-site-footer] :is(.text-muted-foreground, .ep-footer-muted) {
-  color: var(--ep-footer-muted) !important;
-}
-footer[data-site-footer] nav a:hover,
-footer[data-site-footer] a:focus-visible {
-  color: var(--ep-footer-accent) !important;
-}
-footer[data-site-footer] a:focus-visible {
-  outline: 2px solid var(--ep-footer-accent) !important;
-  outline-offset: 3px;
-}
-footer[data-site-footer] [data-secondary-accent],
-footer[data-site-footer] .ep-secondary-accent {
-  color: var(--ep-footer-accent) !important;
-}
-html.dark footer[data-site-footer] {
-  --ep-footer-structure: #102b31;
-  --ep-footer-text: #e8f4f2;
-  --ep-footer-muted: #b7cecc;
-  --ep-footer-accent: #45c5b3;
-  background: var(--ep-footer-structure) !important;
-  border-top-color: rgba(69, 197, 179, 0.28) !important;
-}
-
 /* Ocean Teal secondary brand treatment for every public hero section.
    Keep primary headline text neutral and reserve Ocean Teal for the emphasized
    phrase, kicker details and small decorative hero accents. */
@@ -245,15 +199,15 @@ html.dark footer[data-site-footer] {
 :is(.ep-about-page, .ep-contact-page)
   [data-page-hero-headline]
   :is([data-page-hero-accent], span:last-child) {
-  color: #087e8b !important;
-  -webkit-text-fill-color: #087e8b !important;
-  text-shadow: 0 10px 34px rgba(8, 126, 139, 0.18) !important;
+  color: #066874 !important;
+  -webkit-text-fill-color: #066874 !important;
+  text-shadow: 0 10px 34px rgba(6, 104, 116, 0.18) !important;
 }
 :is(.ep-business-landing, .ep-landing)
   #top
   :is(.ep-hero-headline-secondary::after, [data-hero="headline"] > span:last-child::after) {
-  background-color: #087e8b !important;
-  border-color: #087e8b !important;
+  background-color: #066874 !important;
+  border-color: #066874 !important;
 }
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page)
   :is(#top, [data-page-hero])
@@ -330,11 +284,9 @@ html:not(.dark)
   :is(.ep-about-page, .ep-contact-page)
   [data-page-hero-headline]
   [data-page-hero-accent] {
-  color: #087e8b !important;
-  background-image: linear-gradient(100deg, #087e8b 0%, #45c5b3 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  color: #066874 !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #066874 !important;
   text-shadow: none !important;
 }
 html.dark :is(.ep-about-page, .ep-contact-page) [data-page-hero-headline] [data-page-hero-accent] {

@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, ReactNode } from "react";
 import { passwordStrength } from "./auth-form-utils";
 
 const inputBase =
-  "w-full rounded-xl border bg-[var(--ep-bg)] py-3 pl-11 pr-4 text-[15px] text-[var(--ep-text)] outline-none transition-all duration-200 placeholder:text-[var(--ep-text-muted)] placeholder:opacity-70";
+  "w-full rounded-xl border bg-[var(--ep-bg)] py-3 pl-11 pr-4 text-[15px] text-[var(--ep-text)] outline-none transition-all duration-200 placeholder:text-[var(--ep-text-muted)]";
 
 const inputOk =
   "border-[var(--ep-line)] hover:border-[var(--ep-accent)] focus:border-[var(--ep-accent)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--ep-accent)_18%,transparent)]";

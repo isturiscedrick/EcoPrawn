@@ -6,6 +6,12 @@ export const LANDING_NAV_LINKS: [string, string][] = [
   ["Contact", "/contact"],
 ];
 
+export const PUBLIC_HEADER_LINKS = [
+  { label: "Platform", to: "/", hash: "capabilities" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+] as const;
+
 export type DashboardView =
   | "overview"
   | "analytics"

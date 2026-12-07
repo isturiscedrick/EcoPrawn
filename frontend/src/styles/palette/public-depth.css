@@ -132,81 +132,7 @@ html.dark .ep-business-landing .ep-illustration-strip {
     linear-gradient(105deg, #153a3e, #102328) !important;
 }
 
-/* Public page heroes: add a subtle editorial frame without changing headline colors. */
-:is(.ep-about-page, .ep-contact-page) [data-page-hero] {
-  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ep-accent) 12%, var(--ep-line));
-}
-:is(.ep-about-page, .ep-contact-page) [data-page-hero]::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  width: clamp(190px, 26vw, 340px);
-  aspect-ratio: 1;
-  right: max(-7vw, -72px);
-  bottom: -54%;
-  border: 1px solid color-mix(in srgb, var(--ep-accent) 18%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 20px color-mix(in srgb, var(--ep-accent) 3%, transparent),
-    0 0 0 48px color-mix(in srgb, var(--ep-accent) 2%, transparent);
-  pointer-events: none;
-}
-:is(.ep-about-page, .ep-contact-page) [data-page-kicker] {
-  box-shadow: 0 10px 28px -22px var(--ep-accent);
-}
-:is(.ep-about-page, .ep-contact-page) [data-page-kicker]::after {
-  content: "";
-  width: 16px;
-  height: 2px;
-  margin-left: 2px;
-  border-radius: 2px;
-  background: var(--ep-public-warm);
-}
 
-/* About: richer mission panel, layered module cards and a clearer journey. */
-.ep-about-page .ep-about-mission-panel {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse at 94% 10%,
-      color-mix(in srgb, var(--ep-accent) 13%, transparent),
-      transparent 36%
-    ),
-    linear-gradient(
-      125deg,
-      var(--ep-surface) 0%,
-      color-mix(in srgb, var(--ep-accent) 5%, var(--ep-surface)) 100%
-    ) !important;
-  box-shadow:
-    var(--ep-public-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
-}
-.ep-about-page .ep-about-mission-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--ep-accent) 0%,
-    color-mix(in srgb, var(--ep-public-warm) 70%, var(--ep-accent)) 48%,
-    transparent 88%
-  );
-  opacity: 0.8;
-}
-html.dark .ep-about-page .ep-about-mission-panel {
-  background:
-    radial-gradient(
-      ellipse at 94% 10%,
-      color-mix(in srgb, var(--ep-accent) 16%, transparent),
-      transparent 38%
-    ),
-    linear-gradient(125deg, #102328 0%, #142f35 100%) !important;
-  box-shadow:
-    var(--ep-public-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.055);
-}
 .ep-about-page .ep-about-orbit-visual {
   filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--ep-accent) 15%, transparent));
 }
@@ -281,52 +207,6 @@ html.dark .ep-about-page .ep-about-journey-card {
   }
 }
 
-/* Contact: separate the intro, information rail and form into tactile layers. */
-.ep-contact-page .ep-contact-intro-panel {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at 94% 18%,
-      color-mix(in srgb, var(--ep-accent) 15%, transparent),
-      transparent 34%
-    ),
-    linear-gradient(
-      115deg,
-      var(--ep-tint),
-      color-mix(in srgb, var(--ep-surface) 80%, var(--ep-accent))
-    ) !important;
-  box-shadow:
-    var(--ep-public-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-.ep-contact-page .ep-contact-intro-panel::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 15rem;
-  aspect-ratio: 1;
-  left: -7rem;
-  bottom: -11rem;
-  border: 1px solid color-mix(in srgb, var(--ep-accent) 20%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 22px color-mix(in srgb, var(--ep-accent) 4%, transparent),
-    0 0 0 48px color-mix(in srgb, var(--ep-accent) 3%, transparent);
-}
-html.dark .ep-contact-page .ep-contact-intro-panel {
-  background:
-    radial-gradient(
-      ellipse at 94% 18%,
-      color-mix(in srgb, var(--ep-accent) 17%, transparent),
-      transparent 36%
-    ),
-    linear-gradient(115deg, #153a3e, #102328) !important;
-  box-shadow:
-    var(--ep-public-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.055);
-}
 .ep-contact-page [data-contact-card],
 .ep-contact-page [data-contact-form] > form,
 .ep-contact-page [data-contact-form] > div[role="status"] {

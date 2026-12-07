@@ -136,7 +136,7 @@ html:not(.dark)
   color: #111827 !important;
 }
 html:not(.dark) footer[data-site-footer] nav a:hover {
-  color: #087e8b !important;
+  color: #066874 !important;
 }
 html:not(.dark) footer[data-site-footer] .ep-logo {
   --ep-logo-color: #111827 !important;

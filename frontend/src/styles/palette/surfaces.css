@@ -238,10 +238,8 @@ html:not(.dark) .ep-business-landing .ep-hero-monitor-panel .text-teal-100\/65 {
 html:not(.dark) .ep-business-landing .ep-hero-monitor-panel .bg-teal-300\/10 {
   background-color: rgba(217, 240, 239, 0.8) !important;
 }
-.ep-about-page .ep-about-mission,
 .ep-about-page .ep-about-journey,
 .ep-about-page #scope,
-.ep-contact-page .ep-contact-intro,
 .ep-contact-page .ep-contact-details-section {
   background-color: var(--ep-tint) !important;
   background-image: radial-gradient(
@@ -249,26 +247,6 @@ html:not(.dark) .ep-business-landing .ep-hero-monitor-panel .bg-teal-300\/10 {
     color-mix(in srgb, var(--ep-accent) 8%, transparent),
     transparent 48%
   );
-}
-.ep-about-page .ep-about-mission-panel,
-.ep-contact-page .ep-contact-intro-panel {
-  background:
-    radial-gradient(
-      ellipse at 90% 12%,
-      color-mix(in srgb, var(--ep-accent) 10%, transparent),
-      transparent 48%
-    ),
-    var(--ep-surface) !important;
-}
-html.dark .ep-about-page .ep-about-mission-panel,
-html.dark .ep-contact-page .ep-contact-intro-panel {
-  background:
-    radial-gradient(
-      ellipse at 90% 12%,
-      color-mix(in srgb, var(--ep-accent) 15%, transparent),
-      transparent 48%
-    ),
-    var(--ep-surface) !important;
 }
 .ep-about-page .ep-about-journey-card,
 .ep-contact-page [data-contact-card] {

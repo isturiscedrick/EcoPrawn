@@ -109,13 +109,11 @@ html.dark #site-header nav[aria-label="Primary navigation"] a[aria-current="page
   stroke-width: 2 !important;
   filter: none;
 }
-html.dark #site-header button[role="switch"],
 html.dark #site-header .ep-cta-secondary {
   background: #142d33 !important;
   border-color: #36565c !important;
   color: #f8fafc !important;
 }
-html.dark #site-header button[role="switch"] svg,
 html.dark #site-header .ep-cta-secondary svg {
   color: #f8fafc !important;
   stroke: currentColor !important;

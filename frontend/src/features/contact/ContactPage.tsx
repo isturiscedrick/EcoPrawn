@@ -1,8 +1,9 @@
 import "@/styles/marketing.css";
+import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
-import { IconChip, type IconName } from "@/components/ui/Icon";
+import { Icon, IconChip, type IconName } from "@/components/ui/Icon";
 import { ContactForm } from "./ContactForm";
 import { AquacultureIllustration } from "@/components/illustrations/AquacultureIllustration";
 
@@ -19,9 +20,15 @@ const CONTACT_DETAILS: { label: string; value: string; icon: IconName }[] = [
 export function ContactPage() {
   return (
     <div className="ep-landing ep-contact-page flex min-h-screen flex-col">
-      <SiteHeader tone="white" />
+      <a
+        href="#main"
+        className="sr-only z-[120] rounded-lg bg-[var(--ep-accent)] px-4 py-2 text-sm font-semibold text-[var(--ep-on-accent)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
 
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <PageHero
           kicker="Get in touch"
           title={
@@ -31,20 +38,18 @@ export function ContactPage() {
             </>
           }
           lead="Project questions and collaboration."
-        />
-
-        <section className="ep-contact-intro px-4 pb-4 pt-12 sm:px-8 sm:pb-6 sm:pt-16 lg:pb-8">
-          <div className="ep-contact-intro-panel mx-auto grid w-full max-w-[1200px] gap-6 rounded-[1.75rem] border border-[var(--ep-line)] bg-[var(--ep-tint)] p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">Start a conversation</p>
-              <h2 className="ep-font-display mt-3 max-w-[18ch] text-[clamp(1.75rem,3.8vw,2.75rem)] font-semibold leading-[1.08] tracking-[-.045em] text-[var(--ep-text)]">
-                What would you like to discuss?
-              </h2>
-              <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-[var(--ep-text-muted)] sm:text-base">
-                Use the form to reach the project team.
-              </p>
-            </div>
-            <div className="ep-contact-visuals" aria-hidden="true">
+          actions={
+            <>
+              <a href="#contact-form">
+                Write a message <Icon name="arrow-right" size={16} />
+              </a>
+              <Link to="/about">
+                Learn about the project <Icon name="arrow-up-right" size={16} />
+              </Link>
+            </>
+          }
+          visual={
+            <div className="ep-contact-visuals">
               <AquacultureIllustration variant="contact" />
               <div className="ep-contact-signal">
                 <span className="ep-contact-signal-ring ep-contact-signal-ring-one" />
@@ -53,8 +58,8 @@ export function ContactPage() {
                 <span className="ep-contact-signal-core" />
               </div>
             </div>
-          </div>
-        </section>
+          }
+        />
 
         <section className={`ep-contact-details-section ${SECTION_PAD}`}>
           <div className="mx-auto max-w-[1200px]">
@@ -84,7 +89,7 @@ export function ContactPage() {
               </div>
 
               <div className="h-full">
-                <div data-contact-form="" className="h-full">
+                <div id="contact-form" data-contact-form="" tabIndex={-1} className="h-full scroll-mt-24 focus:outline-none">
                   <ContactForm />
                 </div>
               </div>

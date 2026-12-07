@@ -70,8 +70,8 @@ html:not(.dark) .ep-business-landing .ep-cloudnexus-headline {
   box-decoration-break: clone;
 }
 html:not(.dark) .ep-business-landing .ep-cloudnexus-highlight {
-  color: #087e8b;
-  background-image: linear-gradient(100deg, #087e8b 0%, #45c5b3 100%);
+  color: #066874;
+  background-image: linear-gradient(100deg, #066874 0%, #05545e 100%);
 }
 html.dark .ep-business-landing .ep-cloudnexus-highlight {
   background-image: linear-gradient(

@@ -102,8 +102,8 @@ html:has(.ep-landing) {
   -webkit-text-fill-color: #111827 !important;
 }
 .ep-landing #top [data-hero="headline"] > .ep-hero-headline-secondary {
-  color: #087e8b !important;
-  -webkit-text-fill-color: #087e8b !important;
+  color: #066874 !important;
+  -webkit-text-fill-color: #066874 !important;
 }
 html.dark .ep-landing #top [data-hero="headline"] > .ep-hero-headline-primary {
   color: #f8fafc !important;
@@ -112,29 +112,6 @@ html.dark .ep-landing #top [data-hero="headline"] > .ep-hero-headline-primary {
 html.dark .ep-landing #top [data-hero="headline"] > .ep-hero-headline-secondary {
   color: #45c5b3 !important;
   -webkit-text-fill-color: #45c5b3 !important;
-}
-
-/* About and Contact hero headlines remain monochrome for clear contrast. */
-.ep-about-page [data-page-hero-headline] > span:first-child {
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
-}
-.ep-about-page [data-page-hero-headline] > span:last-child,
-.ep-contact-page [data-page-hero-headline] > span:first-child,
-.ep-contact-page [data-page-hero-headline] > span:last-child {
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
-}
-html.dark .ep-about-page [data-page-hero-headline] > span:first-child,
-html.dark .ep-contact-page [data-page-hero-headline] > span:first-child {
-  color: #f8fafc !important;
-  -webkit-text-fill-color: #f8fafc !important;
-}
-html.dark .ep-about-page [data-page-hero-headline] > span:last-child,
-html.dark .ep-contact-page [data-page-hero-headline] > span:first-child,
-html.dark .ep-contact-page [data-page-hero-headline] > span:last-child {
-  color: #f8fafc !important;
-  -webkit-text-fill-color: #f8fafc !important;
 }
 
 /* Landing header logo: monochrome in light mode, white in dark mode. */

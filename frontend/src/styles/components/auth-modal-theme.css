@@ -348,3 +348,120 @@ html.dark .ep-auth-modal button[aria-label="Close"] {
     margin-inline: auto !important;
   }
 }
+
+/* The dialog stays light even when it opens over a dark dashboard. */
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] {
+  --ep-bg: #f8fafc !important;
+  --ep-surface: #ffffff !important;
+  --ep-tint: #f1f5f9 !important;
+  --ep-line: #e2e8f0 !important;
+  --ep-primary: #111827 !important;
+  --ep-secondary: #111827 !important;
+  --ep-text: #111827 !important;
+  --ep-text-muted: #475569 !important;
+  --ep-accent: #087e8b !important;
+  --ep-accent-hover: #066874 !important;
+  --ep-on-accent: #ffffff !important;
+  --ep-accent-tint: rgba(8, 126, 139, 0.12) !important;
+  --ep-accent-tint-soft: rgba(8, 126, 139, 0.065) !important;
+  color-scheme: light;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(8, 126, 139, 0.09), transparent 34%),
+    linear-gradient(145deg, #ffffff 0%, #f8fafc 58%, #f0f7f7 100%) !important;
+  border-color: rgba(8, 126, 139, 0.24) !important;
+  color: #111827 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"]::before {
+  background: #087e8b !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"]::after {
+  border-color: rgba(8, 126, 139, 0.16) !important;
+  box-shadow:
+    0 0 0 18px rgba(8, 126, 139, 0.035),
+    0 0 0 42px rgba(8, 126, 139, 0.022) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] .ep-auth-brand {
+  border-color: rgba(8, 126, 139, 0.24) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] .ep-auth-brand .ep-logo {
+  --ep-logo-color: #087e8b !important;
+  --ep-logo-text: #173b46 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] :is(h1, h2, h3, h4, p, label, small, span, div) {
+  color: #111827 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] :is(h1 + p, small, [data-muted]) {
+  color: #475569 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] > div:not(.ep-auth-brand) > div:last-child {
+  color: #475569 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] div:has(> form),
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] [role="status"],
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] [role="alert"] {
+  border-color: rgba(8, 126, 139, 0.16) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(8, 126, 139, 0.055), transparent 48%),
+    linear-gradient(145deg, #ffffff, #f8fbfb) !important;
+  color: #111827 !important;
+  box-shadow: 0 22px 42px -32px rgba(7, 42, 48, 0.34) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] [role="group"][aria-label="Account access"] {
+  border-color: rgba(8, 126, 139, 0.2) !important;
+  background: #edf4f5 !important;
+  box-shadow: inset 0 1px 2px rgba(7, 42, 48, 0.045) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] [role="group"][aria-label="Account access"] button[aria-pressed="false"] {
+  background: transparent !important;
+  color: #111827 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] [role="group"][aria-label="Account access"] button[aria-pressed="true"],
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] button[type="submit"] {
+  border-color: #087e8b !important;
+  background: #087e8b !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px -12px rgba(8, 126, 139, 0.55) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] [role="group"][aria-label="Account access"] button[aria-pressed="false"]:hover:not(:disabled),
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] button[type="submit"]:hover:not(:disabled) {
+  border-color: #066874 !important;
+  background: #066874 !important;
+  color: #ffffff !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] input {
+  border-color: #dbe2ea !important;
+  background: linear-gradient(180deg, #ffffff, #f7fafb) !important;
+  color: #111827 !important;
+  caret-color: #087e8b !important;
+  box-shadow: inset 0 1px 2px rgba(7, 42, 48, 0.045) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] input::placeholder {
+  color: #64748b !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] input:focus {
+  border-color: #087e8b !important;
+  box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.18) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] button[aria-label="Close"] {
+  border-color: rgba(8, 126, 139, 0.14) !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+  color: #475569 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] button[aria-label="Close"]:hover {
+  border-color: #087e8b !important;
+  background: rgba(8, 126, 139, 0.1) !important;
+  color: #066874 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] button:has(> svg[viewBox="0 0 48 48"]) {
+  border-color: #dbe2ea !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] :is(button, a, input):focus-visible {
+  outline-color: #087e8b !important;
+  box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.18) !important;
+}
+html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] :is(.ep-auth-eyebrow, [data-auth-accent]) {
+  color: #066874 !important;
+  -webkit-text-fill-color: #066874 !important;
+}

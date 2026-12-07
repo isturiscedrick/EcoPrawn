@@ -45,12 +45,10 @@ html.dark
 /* Preserve the established dark treatment on the other public pages. */
 html.dark
   :is(
-    .ep-about-page .ep-about-mission-panel,
     .ep-about-page #objectives article,
     .ep-about-page #scope article,
     .ep-about-page #systems article,
     .ep-about-page .ep-about-journey-card,
-    .ep-contact-page .ep-contact-intro-panel,
     .ep-contact-page [data-contact-card],
     .ep-contact-page [data-contact-form] > form,
     .ep-contact-page [data-contact-form] > div[role="status"]
@@ -60,12 +58,10 @@ html.dark
 
 html.dark
   :is(
-    .ep-about-page .ep-about-mission-panel,
     .ep-about-page #objectives article,
     .ep-about-page #scope article,
     .ep-about-page #systems article,
     .ep-about-page .ep-about-journey-card,
-    .ep-contact-page .ep-contact-intro-panel,
     .ep-contact-page [data-contact-card],
     .ep-contact-page [data-contact-form] > form,
     .ep-contact-page [data-contact-form] > div[role="status"]
@@ -80,12 +76,10 @@ html.dark
 
 html.dark
   :is(
-    .ep-about-page .ep-about-mission-panel,
     .ep-about-page #objectives article,
     .ep-about-page #scope article,
     .ep-about-page #systems article,
     .ep-about-page .ep-about-journey-card,
-    .ep-contact-page .ep-contact-intro-panel,
     .ep-contact-page [data-contact-card],
     .ep-contact-page [data-contact-form] > form,
     .ep-contact-page [data-contact-form] > div[role="status"]
@@ -97,7 +91,6 @@ html.dark
 
 html.dark
   :is(
-    .ep-about-page .ep-about-mission-panel,
     .ep-about-page #objectives article,
     .ep-about-page #scope article,
     .ep-about-page .ep-about-journey-card,
