@@ -1,6 +1,7 @@
 import "@/styles/marketing.css";
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
+import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CtaBand } from "@/components/CtaBand";
