@@ -514,3 +514,73 @@ html:not(.dark) :is(.ep-business-landing, .ep-about-page, .ep-contact-page)
   color: #066874 !important;
   -webkit-text-fill-color: #066874 !important;
 }
+
+
+/* Final hero spacing correction: the site header is layered over these page
+   heroes at wide breakpoints, so reserve a real header-safe top inset. */
+@media (min-width: 768px) {
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero] {
+    min-height: 550px !important;
+    height: auto !important;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) .ep-public-page-hero-inner {
+    box-sizing: border-box;
+    min-height: 550px !important;
+    padding-top: 138px !important;
+    padding-bottom: 42px !important;
+    align-items: center;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero-visual] {
+    min-height: 280px;
+    max-height: 340px;
+  }
+
+  .ep-about-page .ep-about-orbit-visual {
+    max-width: 380px;
+  }
+
+  .ep-contact-page .ep-contact-visuals {
+    max-width: 560px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero] {
+    min-height: 510px !important;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) .ep-public-page-hero-inner {
+    min-height: 510px !important;
+    padding-top: 118px !important;
+    padding-bottom: 34px !important;
+    gap: 1.5rem;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero-headline] {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+  }
+
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero-visual] {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 767px) {
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero] {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) .ep-public-page-hero-inner {
+    min-height: 0 !important;
+    padding-top: 5.5rem !important;
+    padding-bottom: 2.75rem !important;
+    gap: 1.5rem;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) [data-page-hero-visual] {
+    min-height: 12rem;
+  }
+}
