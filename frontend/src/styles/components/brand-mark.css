@@ -185,3 +185,26 @@ html.dark header .ep-logo .ep-logo-wordmark {
   color: var(--ep-secondary, #70d7c8) !important;
   -webkit-text-fill-color: var(--ep-secondary, #70d7c8) !important;
 }
+
+
+/* Uploaded official shrimp mark. The SVG is used as a mask so the brand stays
+   crisp at every size and follows the active logo color in both themes. */
+.ep-logo-shrimp-image {
+  display: inline-block;
+  flex: 0 0 auto;
+  background-color: var(--ep-logo-color, #111827);
+  -webkit-mask: url("/assets/ecoprawn-shrimp-mark.svg") center / contain no-repeat;
+  mask: url("/assets/ecoprawn-shrimp-mark.svg") center / contain no-repeat;
+  transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html:not(.dark) .ep-logo-shrimp-image {
+  background-color: var(--ep-logo-color, #111827);
+}
+html.dark .ep-logo-shrimp-image {
+  background-color: var(--ep-logo-color, #f8fafc);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-logo-shrimp-image {
+    transition: none;
+  }
+}
