@@ -47,7 +47,7 @@ export function LandingPage() {
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* HERO — centered product-first composition inspired by CloudNexus */}
-        <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero ep-editorial-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
+        <section id="top" className="ep-hero ep-aquaculture-hero ep-cloudnexus-hero ep-reference-hero ep-editorial-hero relative isolate overflow-hidden" aria-label="EcoPrawn smart aquaculture introduction">
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-one" />
           <div aria-hidden="true" className="ep-cloudnexus-orb ep-cloudnexus-orb-two" />
           <div className="ep-cloudnexus-hero-inner mx-auto w-full px-5 pb-10 pt-14 sm:px-8 sm:pb-14 sm:pt-16 lg:px-10 lg:pt-20">
