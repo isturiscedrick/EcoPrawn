@@ -20,9 +20,9 @@ const lead = "mt-3 max-w-[36rem] text-lg leading-relaxed text-[var(--ep-text-mut
 const OBJECTIVE_ICONS: Record<string, IconName> = {
   "01": "cpu",
   "02": "droplet",
-  "03": "wifi",
-  "04": "utensils",
-  "05": "camera",
+  "03": "utensils",
+  "04": "camera",
+  "05": "layers",
 };
 const FEATURE_ICONS: Record<string, IconName> = {
   "01": "wrench",
