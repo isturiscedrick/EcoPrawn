@@ -57,8 +57,8 @@ export function LandingPage() {
                 Smart shrimp farming
               </p>
               <h1 data-hero="headline" className="ep-font-display ep-cloudnexus-headline max-w-[900px] text-[clamp(38px,5.5vw,76px)] font-semibold leading-[1.02] tracking-[-0.065em]">
-                A clearer view of
-                <span className="block ep-cloudnexus-highlight">your shrimp farm.</span>
+                Shrimp farming,
+                <span className="block ep-cloudnexus-highlight">always in range.</span>
               </h1>
               <p data-hero="lead" className="mt-5 max-w-[610px] text-sm leading-[1.8] text-[var(--ep-text-muted)] sm:mt-6 sm:text-base">
                 Monitor water quality, track growth, and coordinate everyday farm operations from one connected workspace.
