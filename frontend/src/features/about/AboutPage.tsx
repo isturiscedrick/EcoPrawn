@@ -53,34 +53,11 @@ export function AboutPage() {
               <span data-page-hero-accent="">Five connected systems.</span>
             </>
           }
-<<<<<<< HEAD
           lead="How the project modules fit together."
           actions={
             <>
               <a href="#systems">
                 Explore systems <Icon name="arrow-right" size={16} />
-=======
-          lead="Explore the connected systems behind water monitoring, growth tracking, and everyday farm operations."
-        />
-
-        <SectionNav />
-
-        <section id="mission" className="ep-about-mission px-4 py-14 sm:px-8 sm:py-20">
-          <div className="ep-about-mission-panel mx-auto grid w-full max-w-[1200px] gap-8 overflow-hidden rounded-[2rem] border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:p-14">
-            <div className="relative z-10">
-              <div className={`${eyebrow} text-[var(--ep-text-muted)]`}>
-                <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-accent)]" />
-                Our purpose
-              </div>
-              <h2 className="ep-font-display max-w-[15ch] text-[clamp(2rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-.055em]">
-                Better visibility for every stage of shrimp farming.
-              </h2>
-              <p className="mt-5 max-w-[38rem] text-base leading-relaxed text-[var(--ep-text-muted)] sm:text-lg">
-                Sensor readings, growth observations, and farm controls in one system.
-              </p>
-              <a href="#systems" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--ep-accent)] transition-transform hover:translate-x-1">
-                View the system modules <Icon name="arrow-right" size={17} />
->>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
               </a>
               <Link to="/contact">
                 Contact the team <Icon name="arrow-up-right" size={16} />
