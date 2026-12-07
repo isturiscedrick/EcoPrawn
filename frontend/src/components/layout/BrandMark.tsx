@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { SHAPES } from "./BrandMarkPaths";
 import "@/styles/components/brand-mark.css";
 
 interface BrandMarkProps {
@@ -22,23 +21,12 @@ export function BrandMark({ size = 30, className = "", logoColor, logoTextColor,
         ...(logoTextColor ? { "--ep-logo-text": logoTextColor } : {}),
       } as CSSProperties}
     >
-      {/* Shrimp only, cropped to the shrimp's bounds. */}
-      <svg
+      {/* Uploaded shrimp mark; CSS mask keeps it theme-aware and monochrome. */}
+      <span
         aria-hidden="true"
-        viewBox="60 0 430 362"
-        style={{ height: size, width: "auto" }}
-      >
-        {SHAPES.map((shape, i) => (
-          <path
-            key={i}
-            className="ep-logo-shape ep-logo-shrimp"
-            pathLength={1}
-            fillRule="evenodd"
-            d={shape.d}
-            style={{ "--d": `${shape.delay}s`, "--t": `${shape.dur}s` } as CSSProperties}
-          />
-        ))}
-      </svg>
+        className="ep-logo-shrimp-image"
+        style={{ height: size, width: size * (100 / 91) }}
+      />
 
       {/* Real text, not paths. Color comes from --ep-logo-text. */}
       {showWordmark && (
