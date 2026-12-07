@@ -721,3 +721,73 @@
     transition: none;
   }
 }
+
+
+/* Hero layout repair: the current LandingPage uses the reference composition.
+   Keep the preview beside the headline on desktop/tablet instead of stacking it
+   into an oversized hero. Mobile remains a clean vertical flow. */
+@media (min-width: 768px) {
+  .ep-business-landing #top.ep-reference-hero {
+    min-height: clamp(540px, 62vw, 680px);
+    align-items: stretch;
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-hero-inner {
+    box-sizing: border-box;
+    display: grid;
+    width: min(calc(100% - 3.5rem), 1180px);
+    min-height: inherit;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    padding: 7.25rem 0 3rem;
+  }
+
+  .ep-business-landing #top.ep-reference-hero [data-hero="text"] {
+    width: 100%;
+    max-width: 38rem;
+    margin: 0;
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-preview-wrap {
+    width: 100%;
+    max-width: 580px;
+    margin: 0 0 0 auto;
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-preview-wrap > p {
+    margin-top: 0.6rem;
+    text-align: right;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-hero-inner {
+    width: calc(100% - 3rem);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 1.5rem;
+    padding-top: 6.5rem;
+  }
+
+  .ep-business-landing #top.ep-reference-hero [data-hero="headline"] {
+    font-size: clamp(2.8rem, 5.3vw, 3.8rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .ep-business-landing #top.ep-reference-hero {
+    min-height: 0;
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-preview-wrap {
+    margin-top: 2rem;
+  }
+}
