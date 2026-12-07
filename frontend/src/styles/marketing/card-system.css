@@ -64,8 +64,6 @@ html.dark
   }
 }
 
-<<<<<<< HEAD
-=======
 /* Final About/Contact hero alignment.
    The inner content must occupy the full fixed-height hero before flex
    centering can position the kicker, headline and lead as one stack. */
@@ -99,7 +97,6 @@ html.dark
   }
 }
 
->>>>>>> 71cc17f2fea078420f46e7f53ee3b633ae0e9eda
 /* Remove the legacy decorative underline from public hero headings.
    Hero emphasis is now carried by the Ocean Teal typography gradient only. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page)
