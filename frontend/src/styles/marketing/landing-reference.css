@@ -791,3 +791,88 @@
     margin-top: 2rem;
   }
 }
+
+
+/* Hero action buttons: align the primary CTA with the header's solid teal
+   treatment and replace pill-shaped controls with a restrained radius. */
+.ep-business-landing #top [data-hero="cta"] a[data-dashboard-entry] {
+  min-height: 2.9rem !important;
+  border: 1px solid #087e8b !important;
+  border-radius: 0.7rem !important;
+  background: #087e8b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 8px 20px -11px rgba(8, 126, 139, 0.68) !important;
+}
+
+.ep-business-landing #top [data-hero="cta"] a[data-dashboard-entry] .ep-hero-book-demo-arrow {
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+}
+
+.ep-business-landing #top [data-hero="cta"] a.ep-hero-explore-platform {
+  min-height: 2.9rem !important;
+  border: 1px solid #cbd5df !important;
+  border-radius: 0.7rem !important;
+  background: #ffffff !important;
+  color: #173b46 !important;
+  -webkit-text-fill-color: #173b46 !important;
+  box-shadow: 0 3px 10px -7px rgba(15, 23, 42, 0.28) !important;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ep-business-landing #top [data-hero="cta"] a[data-dashboard-entry]:hover {
+    border-color: #066874 !important;
+    background: #066874 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  .ep-business-landing #top [data-hero="cta"] a.ep-hero-explore-platform:hover {
+    border-color: #087e8b !important;
+    background: #f0f9f8 !important;
+    color: #066874 !important;
+    -webkit-text-fill-color: #066874 !important;
+  }
+}
+
+html.dark .ep-business-landing #top [data-hero="cta"] a[data-dashboard-entry] {
+  border-color: #45c5b3 !important;
+  background: #45c5b3 !important;
+  color: #092b31 !important;
+  -webkit-text-fill-color: #092b31 !important;
+  box-shadow: 0 8px 20px -11px rgba(69, 197, 179, 0.6) !important;
+}
+
+html.dark .ep-business-landing #top [data-hero="cta"] a[data-dashboard-entry] .ep-hero-book-demo-arrow {
+  background: rgba(9, 43, 49, 0.12);
+  color: #092b31 !important;
+}
+
+html.dark .ep-business-landing #top [data-hero="cta"] a.ep-hero-explore-platform {
+  border-color: #42616a !important;
+  background: #102328 !important;
+  color: #e8f4f2 !important;
+  -webkit-text-fill-color: #e8f4f2 !important;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.dark .ep-business-landing #top [data-hero="cta"] a[data-dashboard-entry]:hover {
+    border-color: #70d7c8 !important;
+    background: #70d7c8 !important;
+    color: #092b31 !important;
+    -webkit-text-fill-color: #092b31 !important;
+  }
+
+  html.dark .ep-business-landing #top [data-hero="cta"] a.ep-hero-explore-platform:hover {
+    border-color: #70d7c8 !important;
+    background: #153a3e !important;
+    color: #a7eee2 !important;
+    -webkit-text-fill-color: #a7eee2 !important;
+  }
+}
