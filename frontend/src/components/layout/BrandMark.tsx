@@ -13,7 +13,7 @@ export function BrandMark({ size = 30, className = "", logoColor, logoTextColor,
   return (
     <span
       role="img"
-      aria-label="EcoPrawn"
+      aria-label="Ecoprawn"
       className={`ep-logo inline-flex items-center whitespace-nowrap ${className}`}
       style={{
         gap: size * 0.18,
@@ -35,7 +35,7 @@ export function BrandMark({ size = 30, className = "", logoColor, logoTextColor,
           className="ep-logo-wordmark ep-font-display font-semibold leading-none tracking-normal"
           style={{ fontSize: size * 0.8, letterSpacing: "0", paddingRight: size * 0.1, overflow: "visible" }}
         >
-          EcoPrawn
+          Ecoprawn
         </span>
       )}
     </span>

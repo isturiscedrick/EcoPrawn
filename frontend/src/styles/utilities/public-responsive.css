@@ -34,7 +34,7 @@
     column-gap: 0.35rem;
     padding-inline: 0.55rem;
   }
-  #site-header > div > a[aria-label="EcoPrawn home"] .ep-logo {
+  #site-header > div > a[aria-label="Ecoprawn home"] .ep-logo {
     max-width: 128px;
   }
   #site-header button[aria-controls="mobile-nav-panel"] {

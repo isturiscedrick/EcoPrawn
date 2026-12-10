@@ -208,47 +208,17 @@ html.dark .ep-about-page .ep-about-journey-card {
 }
 
 .ep-contact-page [data-contact-card],
-.ep-contact-page [data-contact-form] > form,
 .ep-contact-page [data-contact-form] > div[role="status"] {
   box-shadow:
     var(--ep-public-shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.66);
 }
 .ep-contact-page [data-contact-card] {
-  background: linear-gradient(
-    120deg,
-    color-mix(in srgb, var(--ep-accent) 4%, var(--ep-surface)),
-    var(--ep-surface)
-  ) !important;
-}
-.ep-contact-page [data-contact-form] > form {
-  position: relative;
-  border-color: color-mix(in srgb, var(--ep-accent) 22%, var(--ep-line));
-  background:
-    radial-gradient(
-      ellipse at 100% 0%,
-      color-mix(in srgb, var(--ep-accent) 7%, transparent),
-      transparent 42%
-    ),
-    var(--ep-surface) !important;
-}
-.ep-contact-page [data-contact-form] > form::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    var(--ep-accent),
-    color-mix(in srgb, var(--ep-public-warm) 64%, var(--ep-accent)),
-    transparent 92%
-  );
-  opacity: 0.72;
-  pointer-events: none;
+  border-color: var(--ep-line);
+  background: var(--ep-surface) !important;
+  transition: none;
 }
 html.dark .ep-contact-page [data-contact-card],
-html.dark .ep-contact-page [data-contact-form] > form,
 html.dark .ep-contact-page [data-contact-form] > div[role="status"] {
   box-shadow:
     var(--ep-public-shadow),
@@ -260,15 +230,6 @@ html.dark .ep-contact-page [data-contact-card] {
     color-mix(in srgb, var(--ep-accent) 8%, #102328),
     #102328
   ) !important;
-}
-html.dark .ep-contact-page [data-contact-form] > form {
-  background:
-    radial-gradient(
-      ellipse at 100% 0%,
-      color-mix(in srgb, var(--ep-accent) 10%, transparent),
-      transparent 44%
-    ),
-    #102328 !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .ep-business-landing .ep-cloudnexus-metric,

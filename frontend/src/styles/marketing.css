@@ -41,6 +41,36 @@
 
 /* Public brand rules extracted from the dashboard palette. */
 /* Landing, About, and Contact use Ocean Teal for links, calls to action and accents. */
+:is(.ep-business-landing) {
+  --ep-bg: #f8fafc;
+  --ep-surface: #ffffff;
+  --ep-tint: #f1f5f9;
+  --ep-line: #e2e8f0;
+  --ep-text: #111827;
+  --ep-text-muted: #475569;
+}
+.ep-business-landing .ep-business-capabilities {
+  background: #173b46 !important;
+  background-image: none !important;
+  color: #e8f4f2;
+}
+.ep-business-landing .ep-business-capabilities [data-reveal] h2,
+.ep-business-landing .ep-business-capabilities [data-reveal] > p {
+  color: #e8f4f2 !important;
+}
+.ep-business-landing .ep-business-capabilities [data-reveal] > div:first-child {
+  color: #45c5b3 !important;
+}
+.ep-business-landing .ep-business-capabilities [data-business-card] {
+  --ep-text: #111827;
+  --ep-text-muted: #475569;
+  --ep-accent: #087e8b;
+  background: #ffffff !important;
+}
+:is(.ep-business-landing) :is(#platform-signals, #faq, .ep-reference-final-cta) {
+  background-color: #f8fafc;
+}
+
 :is(.ep-landing, .ep-about-page, .ep-contact-page) {
   --ep-accent: #087e8b;
   --ep-accent-hover: #066874;

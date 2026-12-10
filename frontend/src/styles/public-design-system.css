@@ -136,7 +136,7 @@
 }
 
 :is(.ep-about-page, .ep-contact-page, .ep-business-landing)
-  :is([data-business-card], [data-contact-card], .ep-about-journey-card, .ep-reading-card, .ep-reference-farm-data, [data-contact-form] > form) {
+  :is([data-business-card], [data-contact-card], .ep-about-journey-card, .ep-reading-card, .ep-reference-farm-data) {
   border-color: var(--ep-public-line);
   border-radius: var(--ep-public-radius-card);
   box-shadow: var(--ep-public-shadow-card);

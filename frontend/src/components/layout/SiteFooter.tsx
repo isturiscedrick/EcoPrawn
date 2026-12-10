@@ -22,7 +22,7 @@ export function SiteFooter() {
                 to="/"
                 resetScroll
                 className="inline-flex rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]"
-                aria-label="EcoPrawn home"
+                aria-label="Ecoprawn home"
                 activeOptions={{ exact: true }}
               >
                 <BrandMark size={38} />
@@ -63,7 +63,7 @@ export function SiteFooter() {
             <div className="ep-footer-account min-w-0 border-0 bg-transparent p-0 shadow-none ring-0">
               <h2 className={headingClass}>Get started</h2>
               <p className="mt-3 max-w-[15rem] text-sm leading-6 text-[var(--ep-text-muted)]">
-                Explore EcoPrawn’s monitoring and feeding tools.
+                Explore Ecoprawn’s monitoring and feeding tools.
               </p>
               <nav
                 className="mt-2 flex flex-col items-start gap-0 text-[var(--ep-primary)]"
@@ -81,7 +81,7 @@ export function SiteFooter() {
             <p>
               University of Caloocan City · Computer Studies Department · CS 118
             </p>
-            <p>© {new Date().getFullYear()} EcoPrawn. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Ecoprawn. All rights reserved.</p>
           </div>
         </div>
       </footer>

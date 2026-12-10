@@ -386,17 +386,6 @@
     border-color 0.35s ease,
     box-shadow 0.35s ease;
 }
-.ep-business-landing [data-business-card]::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, var(--ep-accent), #45c5b3, transparent 88%);
-  opacity: 0.75;
-}
-.ep-business-landing [data-business-card] > span:first-child {
-  box-shadow: 0 10px 24px -16px var(--ep-accent);
-}
 .ep-business-landing #dashboard-preview .ep-dashboard-preview-window {
   border-radius: 1.5rem;
   box-shadow:

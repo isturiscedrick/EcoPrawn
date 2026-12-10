@@ -4,22 +4,27 @@ import "./BookDemoLink.css";
 
 interface BookDemoLinkProps {
   className?: string;
+  label?: string;
+  showArrow?: boolean;
+  diagonalArrow?: boolean;
 }
 
 /** Shared Book a demo action used by the site header and landing hero. */
-export function BookDemoLink({ className = "" }: BookDemoLinkProps) {
+export function BookDemoLink({ className = "", label = "Get started with", showArrow = true, diagonalArrow = false }: BookDemoLinkProps) {
   return (
     <Link
       to="/contact"
       hash="contact-form"
-      aria-label="Book a demo"
-      title="Book a demo"
+      aria-label={label}
+      title={label}
       className={`ep-book-demo-link ${className}`.trim()}
     >
-      <span className="ep-book-demo-label">Book a demo</span>
-      <span aria-hidden="true" className="ep-book-demo-arrow">
-        <Icon name="arrow-right" size={15} />
-      </span>
+      <span className="ep-book-demo-label">{label}</span>
+      {showArrow && (
+        <span aria-hidden="true" className="ep-book-demo-arrow">
+          <Icon name="arrow-right" size={15} className={diagonalArrow ? "ep-book-demo-arrow-diagonal" : undefined} />
+        </span>
+      )}
     </Link>
   );
 }

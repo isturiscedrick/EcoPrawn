@@ -153,7 +153,7 @@ export function SiteHeader() {
           <Link
             to="/"
             resetScroll
-            aria-label="EcoPrawn home"
+            aria-label="Ecoprawn home"
             activeOptions={{ exact: true }}
             className={`flex shrink-0 items-center justify-self-center rounded-xl transition-transform duration-200 hover:scale-[1.025] active:scale-[.99] ${focusRing} lg:justify-self-start`}
           >
@@ -173,7 +173,7 @@ export function SiteHeader() {
                 >
                   Log in
                 </AuthLink>
-                <BookDemoLink />
+                <BookDemoLink label="Contact us" diagonalArrow />
             </div>
 
 
@@ -220,7 +220,7 @@ export function SiteHeader() {
             <div className="relative flex shrink-0 items-center justify-between border-b border-[var(--ep-line)] px-5 py-4">
               <div className="flex min-w-0 flex-col gap-1">
                 <BrandMark size={32} logoColor="#066874" logoTextColor="var(--ep-secondary)" />
-                <span className="ep-mobile-drawer-caption pl-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ep-text-muted)]">Explore EcoPrawn</span>
+                <span className="ep-mobile-drawer-caption pl-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ep-text-muted)]">Explore Ecoprawn</span>
               </div>
               <button
                 ref={closeButtonRef}

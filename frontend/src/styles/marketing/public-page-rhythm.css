@@ -74,11 +74,6 @@
 .ep-contact-page main > section {
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
 }
-.ep-contact-page [data-contact-details],
-.ep-contact-page [data-contact-form] > form {
-  height: 100%;
-}
-
 /* The header and footer remain neutral; blue is reserved for interaction. */
 :is(.ep-landing, .ep-about-page, .ep-contact-page) #site-header {
   border-color: color-mix(in srgb, var(--ep-line) 72%, transparent);
@@ -120,8 +115,7 @@
   .ep-contact-page main > section > div > div {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ep-contact-page [data-contact-details],
-  .ep-contact-page [data-contact-form] > form {
+  .ep-contact-page [data-contact-details] {
     border-radius: 1.2rem;
   }
 }

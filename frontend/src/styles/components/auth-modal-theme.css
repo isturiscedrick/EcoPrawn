@@ -465,3 +465,63 @@ html.dark .ep-auth-overlay .ep-auth-modal.ep-auth-panel[data-theme="light"] :is(
   color: #066874 !important;
   -webkit-text-fill-color: #066874 !important;
 }
+
+/* Minimal, premium dialog: quiet neutrals with Ocean Teal reserved for actions. */
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel {
+  width: min(100%, 480px);
+  padding: 24px 32px;
+  border-radius: 18px;
+  border-color: #e2e8f0 !important;
+  background: #fbfbfc !important;
+  box-shadow: 0 26px 72px rgba(13, 21, 28, 0.22) !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel::after {
+  display: none;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel::before {
+  display: none;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel .ep-auth-brand {
+  min-height: 42px;
+  margin-bottom: 14px;
+  padding-bottom: 0;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel h1 {
+  color: #0d151c !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel h1 + p {
+  color: #525d64 !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel .ep-auth-brand::after {
+  display: none;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel [data-auth-form-card] {
+  margin-top: 18px;
+  gap: 16px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel [role="group"][aria-label="Account access"] {
+  border-color: #e2e8f0 !important;
+  background: #e9f0f0 !important;
+  box-shadow: none !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel [role="group"][aria-label="Account access"] button[aria-pressed="false"] {
+  background: #fff !important;
+  color: #374852 !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel input {
+  border-color: #dbe2ea !important;
+  background: #fbfbfc !important;
+  box-shadow: none !important;
+}
+.ep-auth-overlay .ep-auth-modal.ep-auth-panel input:focus {
+  border-color: #087e8b !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.12) !important;
+}

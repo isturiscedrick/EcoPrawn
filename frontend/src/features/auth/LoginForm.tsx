@@ -289,7 +289,7 @@ export function LoginForm({ initialMode = "signin" }: { initialMode?: AuthMode }
           : "Sign in with your username or mobile number and password."}
       </p>
 
-      <div className="ep-public-card mt-8 flex flex-col gap-5 rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_18px_45px_-28px_color-mix(in_srgb,var(--ep-accent)_35%,transparent)] sm:p-7">
+    <div data-auth-form-card="" className="mt-5 flex flex-col gap-4">
         {(step === "signin" || step === "signup") && (
           <div
             role="group"

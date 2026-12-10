@@ -73,26 +73,6 @@
   border-radius: 1.35rem;
   padding: clamp(1.4rem, 2.2vw, 2rem);
 }
-.ep-business-landing .ep-business-capabilities [data-business-card]::after {
-  content: "";
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  right: -72px;
-  bottom: -82px;
-  border: 1px solid rgba(8, 126, 139, 0.14);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 18px rgba(8, 126, 139, 0.035),
-    0 0 0 38px rgba(8, 126, 139, 0.025);
-  pointer-events: none;
-}
-html.dark .ep-business-landing .ep-business-capabilities [data-business-card]::after {
-  border-color: rgba(69, 197, 179, 0.22);
-  box-shadow:
-    0 0 0 18px rgba(69, 197, 179, 0.05),
-    0 0 0 38px rgba(69, 197, 179, 0.025);
-}
 .ep-business-landing #process [data-process-track] > li {
   position: relative;
   overflow: hidden;
@@ -218,15 +198,10 @@ html.dark .ep-contact-page main > section {
   background: var(--ep-surface);
   box-shadow: 0 14px 30px -26px rgba(15, 23, 42, 0.32);
 }
-.ep-contact-page [data-contact-form] > form,
 .ep-contact-page [data-contact-form] > [role="status"] {
   border-radius: 1.5rem;
   padding: clamp(1.35rem, 3vw, 2.5rem);
   box-shadow: 0 26px 70px -48px rgba(15, 23, 42, 0.42);
-}
-.ep-contact-page [data-contact-form] form > div:first-child {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--ep-line);
 }
 .ep-contact-page [data-contact-form] form h2 {
   font-size: clamp(1.5rem, 2.4vw, 2rem);
@@ -238,7 +213,7 @@ html.dark .ep-contact-page main > section {
   min-height: 3.1rem;
 }
 .ep-contact-page [data-contact-form] textarea {
-  min-height: 9rem;
+  min-height: 7.5rem;
 }
 .ep-contact-page [data-contact-form] button[type="submit"] {
   min-width: 12rem;

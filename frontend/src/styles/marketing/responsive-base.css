@@ -21,7 +21,7 @@
     min-height: 44px !important;
     border-radius: 14px;
   }
-  #site-header > div > a[aria-label="EcoPrawn home"] {
+  #site-header > div > a[aria-label="Ecoprawn home"] {
     justify-self: center;
     max-width: 100%;
   }
@@ -222,9 +222,6 @@
   .ep-contact-page [data-contact-card] {
     border-radius: 1rem;
     padding: 1rem;
-  }
-  .ep-contact-page [data-contact-form] form {
-    border-radius: 1.15rem;
   }
   .ep-contact-page :is(input, select, textarea) {
     min-height: 48px;

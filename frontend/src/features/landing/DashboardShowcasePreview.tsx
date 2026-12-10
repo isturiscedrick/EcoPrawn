@@ -131,14 +131,14 @@ export function DashboardShowcasePreview() {
       data-dashboard-showcase
       className="ep-cloudnexus-dashboard overflow-hidden"
       data-hero="monitor-panel"
-      aria-label="EcoPrawn dashboard preview with example data"
+      aria-label="Ecoprawn dashboard preview with example data"
     >
       <div className="ep-cloudnexus-windowbar">
         <div className="flex items-center gap-2">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--ep-accent)] text-[var(--ep-on-accent)]">
               <Icon data-showcase-icon name="waves" size={15} />
           </span>
-          <span className="text-xs font-bold tracking-tight text-[var(--ep-text)]">EcoPrawn</span>
+          <span className="text-xs font-bold tracking-tight text-[var(--ep-text)]">Ecoprawn</span>
           <span className="ml-2 hidden text-[10px] text-[var(--ep-text-muted)] sm:inline">
             / Facility overview
           </span>

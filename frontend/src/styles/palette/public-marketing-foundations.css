@@ -67,13 +67,6 @@ html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-pag
     0 0 0 12px var(--ep-accent-tint),
     0 0 34px var(--ep-accent-tint) !important;
 }
-.ep-contact-page [data-contact-card] {
-  border-top: 2px solid color-mix(in srgb, var(--ep-accent) 55%, var(--ep-page-border));
-}
-.ep-contact-page [data-contact-form] > form {
-  border-top: 3px solid var(--ep-accent);
-}
-
 /* Explicitly tagged secondary actions use the requested hover pair. Main CTAs
    and selected controls remain Ocean Teal to preserve hierarchy. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page) .ep-secondary-action {

@@ -397,9 +397,6 @@
   .ep-contact-page [data-contact-card] {
     min-height: 0;
   }
-  .ep-contact-page [data-contact-form] form {
-    padding: 1rem;
-  }
   .ep-contact-page [data-contact-form] form button {
     width: 100%;
   }

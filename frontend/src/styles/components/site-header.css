@@ -29,7 +29,7 @@
     padding-right: max(12px, env(safe-area-inset-right));
   }
 
-  #site-header > div > a[aria-label="EcoPrawn home"] {
+  #site-header > div > a[aria-label="Ecoprawn home"] {
     min-width: 0;
     overflow: hidden;
   }
@@ -96,7 +96,7 @@
     min-height: 66px;
   }
 
-  #site-header > div > a[aria-label="EcoPrawn home"] {
+  #site-header > div > a[aria-label="Ecoprawn home"] {
     justify-self: center;
     max-width: 100%;
   }
@@ -201,7 +201,7 @@
     align-items: center !important;
     justify-content: center !important;
   }
-  #site-header > div > a[aria-label="EcoPrawn home"] {
+  #site-header > div > a[aria-label="Ecoprawn home"] {
     grid-column: 2;
     grid-row: 1;
     justify-self: center !important;
