@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 interface PageHeroProps {
-  kicker: string;
+  kicker?: string;
   title: ReactNode;
   lead: string;
   actions?: ReactNode;
@@ -29,10 +29,12 @@ export function PageHero({ kicker, title, lead, actions, visual }: PageHeroProps
 
       <div className="ep-public-page-hero-inner relative z-10 mx-auto grid w-full">
         <div data-page-hero-copy="">
-          <p data-page-kicker="">
-            <span aria-hidden="true" className="ep-pulse-dot h-2 w-2 rounded-full bg-[var(--ep-accent)]" />
-            {kicker}
-          </p>
+          {kicker && (
+            <p data-page-kicker="">
+              <span aria-hidden="true" className="ep-pulse-dot h-2 w-2 rounded-full bg-[var(--ep-accent)]" />
+              {kicker}
+            </p>
+          )}
           <h1 data-page-hero-headline="" className="ep-font-display">
             {title}
           </h1>

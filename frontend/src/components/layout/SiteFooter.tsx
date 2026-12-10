@@ -28,7 +28,7 @@ export function SiteFooter() {
                 <BrandMark size={38} />
               </Link>
               <p className="mt-4 max-w-[25rem] text-sm leading-6 text-[var(--ep-text-muted)]">
-                Connected water monitoring and farm insights for indoor shrimp operations.
+                AIoT monitoring and precision feeding for indoor shrimp farms.
               </p>
             </div>
 
@@ -53,17 +53,17 @@ export function SiteFooter() {
             <div className="ep-footer-platform min-w-0 border-0 bg-transparent p-0 shadow-none ring-0">
               <h2 className={headingClass}>Platform</h2>
               <ul className="mt-3 flex flex-col gap-3 text-sm leading-5 text-[var(--ep-text-muted)]">
-                <li>Water quality</li>
-                <li>Feeding management</li>
-                <li>Growth tracking</li>
-                <li>Tank monitoring</li>
+                <li>Five water parameters</li>
+                <li>Camera assessment</li>
+                <li>Precision feeding</li>
+                <li>Contained effluent routing</li>
               </ul>
             </div>
 
             <div className="ep-footer-account min-w-0 border-0 bg-transparent p-0 shadow-none ring-0">
               <h2 className={headingClass}>Get started</h2>
               <p className="mt-3 max-w-[15rem] text-sm leading-6 text-[var(--ep-text-muted)]">
-                Explore the tools for a clearer view of your farm.
+                Explore EcoPrawn’s monitoring and feeding tools.
               </p>
               <nav
                 className="mt-2 flex flex-col items-start gap-0 text-[var(--ep-primary)]"

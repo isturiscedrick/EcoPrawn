@@ -46,15 +46,14 @@ export function AboutPage() {
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <PageHero
-          kicker="How it works"
           title={
             <>
               <span>One platform.</span>
               <br className="hidden sm:block" />
-              <span data-page-hero-accent="">Five connected systems.</span>
+              <span data-page-hero-accent="">Five systems.</span>
             </>
           }
-          lead="How the project modules fit together."
+          lead="AIoT tools for indoor white shrimp farming."
           actions={
             <>
               <a href="#systems">
@@ -91,7 +90,7 @@ export function AboutPage() {
             <PublicSectionHeading
               eyebrow="Why EcoPrawn"
               title="A connected view of everyday shrimp farming."
-              description="The project brings monitoring, growth, feeding, and water treatment into one farm workflow."
+              description="Water sensors, camera estimates, feeding controls, and contained water routing in one system."
               className="mb-8 max-w-[48rem] sm:mb-10"
             />
             <div>
@@ -101,7 +100,7 @@ export function AboutPage() {
                 </div>
 
                 <p className="ep-font-display max-w-[52rem] text-xl font-medium leading-relaxed sm:text-2xl">
-                  &quot;An AIoT-enabled system for water monitoring, precision feeding, and healthier indoor shrimp farming.&quot;
+                  AIoT monitoring and feeding tools for indoor white shrimp farms.
                 </p>
               </div>
             </div>
@@ -161,7 +160,7 @@ export function AboutPage() {
                 </h2>
 
                 <p className="mt-3 max-w-[36rem] text-lg leading-relaxed text-[var(--ep-on-deep-muted)]">
-                  What each module contributes.
+                  Five parts of one farm workflow.
                 </p>
               </div>
             </div>
@@ -216,16 +215,16 @@ export function AboutPage() {
                   Operational flow
                 </div>
                 <h2 id="ep-about-journey-title" className={heading}>How the modules work together.</h2>
-                <p className={lead}>Four stages, from observation to management.</p>
+                <p className={lead}>Monitor, assess, respond, and route.</p>
               </div>
             </div>
             <AquacultureIllustration variant="about" className="ep-about-workflow-illustration" />
             <ol className="ep-about-journey-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { step: "01", title: "Observe", body: "Capture water-quality readings.", icon: "activity" as const },
-                { step: "02", title: "Interpret", body: "Review readings alongside growth observations.", icon: "eye" as const },
-                { step: "03", title: "Coordinate", body: "Guide aeration and feeding decisions.", icon: "sliders-horizontal" as const },
-                { step: "04", title: "Manage", body: "Manage biofloc treatment and effluent routing.", icon: "leaf" as const },
+                { step: "01", title: "Monitor", body: "Track five water parameters against thresholds.", icon: "activity" as const },
+                { step: "02", title: "Assess", body: "Review qualified camera estimates; biomass needs an approved count.", icon: "eye" as const },
+                { step: "03", title: "Respond", body: "Low measured DO can trigger backup aeration; forecasts advise only.", icon: "sliders-horizontal" as const },
+                { step: "04", title: "Route", body: "Send exchange water to holding or irrigation. Wetland trials are deferred.", icon: "leaf" as const },
               ].map((item) => (
                 <li key={item.step} className="ep-public-card ep-about-journey-card rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-5 sm:p-6">
                   <div className="mb-8 flex items-center justify-between">
@@ -237,6 +236,50 @@ export function AboutPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className={`w-full box-border ${SECTION_PAD}`} aria-labelledby="ep-about-feasibility-title">
+          <div className="ep-about-content-frame mx-auto w-full max-w-[1200px]">
+            <PublicSectionHeading
+              eyebrow="Feasibility snapshot"
+              title="Planning figures, with assumptions in view."
+              description="Feasibility-study projections, not measured farm results."
+              className="mb-8 max-w-[48rem] sm:mb-10"
+            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  label: "Initial setup",
+                  value: "₱27,550–₱34,650",
+                  detail: "Includes ₱500 deployment. Aerator, enclosures, wiring, and SMS are not priced.",
+                },
+                {
+                  label: "Annual pond operating cost",
+                  value: "₱17,436",
+                  detail: "One localized 20 m² pond · three cycles per year.",
+                },
+                {
+                  label: "Single-pond scenario",
+                  value: "₱13,284–₱20,964 / year",
+                  detail: "Projected net · 20 m² · 3 cycles · 80% survival · 32 kg/cycle · ₱320–₱400/kg.",
+                },
+                {
+                  label: "Five-pond scenario",
+                  value: "₱66,420–₱104,820 / year",
+                  detail: "Projected net across five 20 m² ponds, one controller. Payback estimate: 1–1.5 cycles.",
+                },
+              ].map((item) => (
+                <article key={item.label} className="ep-public-card rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-5 sm:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ep-text-muted)]">{item.label}</p>
+                  <p className="mt-3 break-words text-xl font-semibold leading-tight text-[var(--ep-accent)]">{item.value}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--ep-text-muted)]">{item.detail}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-[var(--ep-text-muted)]">
+              Estimates depend on these assumptions; EcoPrawn production results have not been measured.
+            </p>
           </div>
         </section>
 

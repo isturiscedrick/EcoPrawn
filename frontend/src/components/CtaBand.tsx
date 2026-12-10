@@ -25,8 +25,7 @@ export function CtaBand({ secondaryHref, secondaryLabel }: CtaBandProps) {
             A clearer view. A smarter routine.
           </h2>
           <p className="mt-3 max-w-[34rem] text-lg leading-relaxed text-[var(--ep-on-deep-muted,#cbd5e1)]">
-            Bring water quality, feeding, and shrimp growth together in one
-            connected farm workspace.
+            See water readings, feeding records, and camera assessments together.
           </p>
         </div>
 

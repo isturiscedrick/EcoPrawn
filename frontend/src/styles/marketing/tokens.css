@@ -23,7 +23,7 @@
   --ep-on-deep: #ffffff;
   --ep-on-deep-muted: #cbd5e1;
   --ep-zone: var(--ep-color-brand-primary);
-  --ep-marker: #45c5b3;
+  --ep-marker: var(--ep-color-brand-primary);
   --ep-ok: var(--ep-color-status-success);
   --ep-warn-text: var(--ep-color-status-warning);
   --ep-danger: var(--ep-color-status-critical);
@@ -102,8 +102,8 @@ html:has(.ep-landing) {
   -webkit-text-fill-color: #111827 !important;
 }
 .ep-landing #top [data-hero="headline"] > .ep-hero-headline-secondary {
-  color: #066874 !important;
-  -webkit-text-fill-color: #066874 !important;
+  color: var(--ep-color-brand-primary) !important;
+  -webkit-text-fill-color: var(--ep-color-brand-primary) !important;
 }
 html.dark .ep-landing #top [data-hero="headline"] > .ep-hero-headline-primary {
   color: #f8fafc !important;

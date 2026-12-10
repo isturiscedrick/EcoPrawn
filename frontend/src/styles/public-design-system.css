@@ -1,28 +1,43 @@
 /* One shared visual system for marketing pages and account entry. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal) {
-  --ep-public-ink: #0d151c;
-  --ep-public-navy: #18314a;
-  --ep-public-muted: #52616b;
-  --ep-public-sage: #84a267;
-  --ep-public-sage-soft: #edf2e8;
-  --ep-public-canvas: #fbfbfc;
-  --ep-public-card: #ffffff;
-  --ep-public-line: #e2e7e9;
+  color-scheme: light;
+  --ep-public-ink: var(--ep-color-text);
+  --ep-public-navy: var(--ep-color-structure);
+  --ep-public-muted: var(--ep-color-text-secondary);
+  --ep-public-sage: var(--ep-color-brand-primary);
+  --ep-public-sage-soft: var(--ep-color-seafoam);
+  --ep-public-canvas: var(--ep-color-background);
+  --ep-public-card: var(--ep-color-surface);
+  --ep-public-line: var(--ep-color-border);
   --ep-public-radius-card: 1.125rem;
   --ep-public-radius-control: 0.75rem;
   --ep-public-shadow-card: 0 18px 42px -36px rgba(24, 49, 74, 0.4);
 }
 
-html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal) {
-  --ep-public-ink: #e8f4f2;
-  --ep-public-navy: #183a40;
-  --ep-public-muted: #a7c2c1;
-  --ep-public-sage: #a2bd83;
-  --ep-public-sage-soft: rgba(132, 162, 103, 0.13);
-  --ep-public-canvas: #0b171b;
-  --ep-public-card: #102328;
-  --ep-public-line: #285158;
-  --ep-public-shadow-card: 0 20px 48px -38px rgba(0, 0, 0, 0.7);
+/* Auth is a public entry point and always uses the light brand palette. */
+.ep-auth-modal {
+  --ep-color-brand-primary: #087e8b;
+  --ep-color-brand-hover: #066874;
+  --ep-color-background: #f8fafc;
+  --ep-color-surface: #ffffff;
+  --ep-color-surface-secondary: #f1f5f9;
+  --ep-color-border: #e2e8f0;
+  --ep-color-text: #111827;
+  --ep-color-text-secondary: #475569;
+  --ep-color-structure: #173b46;
+  --ep-color-on-structure: #e8f4f2;
+  --ep-color-header-text: #31535c;
+  --ep-color-on-accent: #ffffff;
+  --ep-color-status-success: #16a34a;
+  --ep-color-status-warning: #d97706;
+  --ep-color-status-critical: #dc2626;
+  --ep-color-status-info: #2563eb;
+  --ep-color-status-neutral: #64748b;
+  --ep-color-status-success-bg: #dcfce7;
+  --ep-color-status-warning-bg: #fef3c7;
+  --ep-color-status-critical-bg: #fee2e2;
+  --ep-color-status-info-bg: #dbeafe;
+  --ep-color-status-neutral-bg: #f1f5f9;
 }
 
 /* Shared section heading used by Landing, About, and Contact. */
@@ -81,8 +96,8 @@ html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-pag
 
 :is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
   :is([data-hero="cta"] a[data-dashboard-entry], [data-page-hero-actions] a:first-child, [data-contact-form] button[type="submit"], [data-band] a.ep-cta-primary, button[type="submit"], [role="group"][aria-label="Account access"] button[aria-pressed="true"]) {
-  background-color: #087e8b !important;
-  border-color: #087e8b !important;
+  background-color: var(--ep-color-brand-primary) !important;
+  border-color: var(--ep-color-brand-primary) !important;
   color: #ffffff !important;
 }
 
@@ -95,7 +110,7 @@ html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-pag
 
 :is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
   :is([data-hero="cta"] a[data-dashboard-entry], [data-page-hero-actions] a, [data-contact-form] button[type="submit"], [data-band] a, button[type="submit"]):focus-visible {
-  outline: 3px solid color-mix(in srgb, #087e8b 55%, white) !important;
+  outline: 3px solid color-mix(in srgb, var(--ep-color-brand-primary) 55%, white) !important;
   outline-offset: 3px;
 }
 
@@ -163,11 +178,6 @@ html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-pag
   border-radius: var(--ep-public-radius-card) !important;
   background: var(--ep-public-card) !important;
   box-shadow: var(--ep-public-shadow-card) !important;
-}
-
-html.dark :is(.ep-business-landing, .ep-about-page, .ep-contact-page) .ep-public-section-title,
-html.dark :is(.ep-business-landing, .ep-about-page, .ep-contact-page) .ep-public-section-heading {
-  color: var(--ep-public-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

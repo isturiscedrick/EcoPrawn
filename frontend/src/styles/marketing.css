@@ -42,43 +42,47 @@
 /* Public brand rules extracted from the dashboard palette. */
 /* Landing, About, and Contact use Ocean Teal for links, calls to action and accents. */
 :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: #066874;
-  --ep-accent-hover: #05545e;
+  --ep-accent: #087e8b;
+  --ep-accent-hover: #066874;
   --ep-on-accent: #ffffff;
-  --ep-zone: #066874;
-  --ep-marker: #05545e;
+  --ep-zone: #087e8b;
+  --ep-marker: #066874;
   --ep-status-info: var(--ep-color-status-info);
   --ep-status-info-bg: var(--ep-color-status-info-bg);
 }
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) {
-  --ep-accent: #066874;
-  --ep-accent-hover: #05545e;
+  --ep-accent: #087e8b;
+  --ep-accent-hover: #066874;
   --ep-on-accent: #ffffff;
-  --ep-zone: #066874;
-  --ep-marker: #05545e;
+  --ep-zone: #087e8b;
+  --ep-marker: #066874;
   --ep-status-info: var(--ep-color-status-info);
   --ep-status-info-bg: var(--ep-color-status-info-bg);
 }
 :is(.ep-landing, .ep-about-page, .ep-contact-page) :is(a, button, [role="button"]):focus-visible {
-  outline: 2px solid #066874 !important;
+  outline: 2px solid #087e8b !important;
   outline-offset: 3px;
 }
 html.dark
   :is(.ep-landing, .ep-about-page, .ep-contact-page)
   :is(a, button, [role="button"]):focus-visible {
-  outline-color: #45c5b3 !important;
+  outline-color: #087e8b !important;
 }
 .ep-landing #top [data-hero="headline"] > .ep-hero-headline-secondary,
 .ep-about-page [data-page-hero-headline] > span:last-child,
 .ep-contact-page [data-page-hero-headline] > span:last-child {
-  color: #066874 !important;
-  -webkit-text-fill-color: #066874 !important;
+  color: #087e8b !important;
+  -webkit-text-fill-color: #087e8b !important;
+}
+.ep-contact-page [data-page-hero-headline] > [data-page-hero-accent] {
+  display: inline !important;
+  margin-top: 0 !important;
 }
 html.dark .ep-landing #top [data-hero="headline"] > .ep-hero-headline-secondary,
 html.dark .ep-about-page [data-page-hero-headline] > span:last-child,
 html.dark .ep-contact-page [data-page-hero-headline] > span:last-child {
-  color: #45c5b3 !important;
-  -webkit-text-fill-color: #45c5b3 !important;
+  color: #087e8b !important;
+  -webkit-text-fill-color: #087e8b !important;
 }
 footer[data-site-footer] nav a:hover,
 :is(.ep-landing, .ep-about-page, .ep-contact-page) a:hover {
@@ -86,5 +90,145 @@ footer[data-site-footer] nav a:hover,
 }
 html.dark footer[data-site-footer] nav a:hover,
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) a:hover {
-  color: #70d7c8;
+  color: #066874;
+}
+
+/* Desktop and laptop default viewport: align the hero copy to the same
+   centered content column as the sections below, leaving the right side open. */
+@media (min-width: 768px) {
+  .ep-business-landing #top.ep-reference-hero {
+    min-height: clamp(36rem, 42vw, 46rem);
+    align-items: stretch;
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-hero-inner {
+    box-sizing: border-box;
+    display: grid;
+    width: min(calc(100% - 4rem), 1440px);
+    min-height: inherit;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: start !important;
+    gap: 0;
+    padding: 6.5rem 0 2.5rem;
+  }
+
+  .ep-business-landing #top.ep-reference-hero [data-hero="text"] {
+    width: 100%;
+    max-width: 38rem;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    justify-self: start !important;
+  }
+
+  .ep-business-landing #top.ep-reference-hero [data-hero="lead"] {
+    max-width: 26rem;
+  }
+
+  .ep-business-landing #platform-signals > div {
+    width: 100%;
+    max-width: 1440px;
+  }
+
+  .ep-business-landing #readings > div:not([aria-hidden="true"]) {
+    width: min(calc(100% - 4rem), 1440px);
+    max-width: 1440px;
+    padding-inline: 0;
+  }
+
+  .ep-business-landing #capabilities > div:not([aria-hidden="true"]),
+  .ep-business-landing #process > div:not([aria-hidden="true"]),
+  .ep-business-landing #farm-environment > div,
+  .ep-business-landing #faq > div {
+    width: 100%;
+    max-width: 1440px;
+  }
+
+  .ep-business-landing #dashboard-preview > div {
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: 0;
+  }
+
+  .ep-business-landing #dashboard-preview > div > div:last-child {
+    max-width: 1440px;
+    margin-inline: 0 !important;
+  }
+
+  .ep-business-landing [data-band] {
+    width: 100%;
+    max-width: 1440px;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) main > section:not([data-page-hero]) {
+    padding-inline: 2rem !important;
+  }
+
+  :is(.ep-about-page, .ep-contact-page) .ep-public-page-hero-inner {
+    width: min(calc(100% - 4rem), 1440px) !important;
+    max-width: 1440px;
+    padding-inline: 0 !important;
+    margin-inline: auto !important;
+  }
+
+  .ep-about-page main > section > .ep-about-content-frame,
+  .ep-about-page .ep-about-journey > div {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 1440px !important;
+  }
+
+  .ep-about-page nav[aria-label="On this page"] > div {
+    box-sizing: border-box;
+    width: min(calc(100% - 4rem), 1440px);
+    max-width: 1440px;
+    padding-inline: 0;
+  }
+
+  .ep-contact-page .ep-contact-details-section > div {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+  }
+
+  footer[data-site-footer] .ep-footer-inner {
+    max-width: 1440px;
+  }
+
+  #site-header > div {
+    padding-inline: 2rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Match the specificity of the older decorative hero sizing rule above. */
+  html:not(.dark) .ep-business-landing #top.ep-reference-hero {
+    min-height: clamp(36rem, 42vw, 46rem);
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-hero-inner {
+    padding: 6.5rem 0 2.5rem;
+  }
+
+  .ep-business-landing #top.ep-reference-hero [data-hero="headline"] {
+    font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+    line-height: 1;
+  }
+}
+
+@media (min-width: 1536px) {
+  #site-header > div {
+    padding-inline: 0 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ep-business-landing #top.ep-reference-hero {
+    min-height: clamp(34rem, 46vw, 42rem);
+  }
+
+  .ep-business-landing #top.ep-reference-hero .ep-cloudnexus-hero-inner {
+    width: min(calc(100% - 6.5rem), 1440px);
+    padding: 5rem 0 3rem;
+  }
 }

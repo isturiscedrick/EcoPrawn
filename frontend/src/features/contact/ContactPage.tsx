@@ -31,14 +31,13 @@ export function ContactPage() {
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <PageHero
-          kicker="Get in touch"
           title={
             <>
               <span>Contact</span>
               <span data-page-hero-accent="">{" "}us.</span>
             </>
           }
-          lead="Project questions and collaboration."
+          lead="Questions about the project or collaboration?"
           actions={
             <>
               <a href="#contact-form">
@@ -66,8 +65,8 @@ export function ContactPage() {
           <div className="mx-auto max-w-[1200px]">
             <PublicSectionHeading
               eyebrow="Start a conversation"
-              title="Connect with the project team."
-              description="Find the project context on the left, then use the form to draft a question about EcoPrawn."
+              title="Connect with the EcoPrawn project team."
+              description="Ask about sensors, camera assessment, feeding, or water routing."
               className="mb-8 max-w-[36rem] sm:mb-10"
             />
             <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8">

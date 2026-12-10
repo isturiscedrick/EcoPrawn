@@ -19,10 +19,10 @@ const metrics: {
   },
   {
     icon: "package",
-    label: "Total biomass",
-    value: "842.6",
+    label: "Biomass estimate",
+    value: "—",
     unit: "kg",
-    detail: "68,400 prawns stocked",
+    detail: "Requires approved stock count",
     tone: "ok",
   },
   {
@@ -63,7 +63,7 @@ const tanks = [
     temperature: "28.1°",
     salinity: "16 ppt",
     level: "98%",
-    biomass: "148.2 kg",
+    biomass: "—",
   },
   {
     name: "Tank A2",
@@ -75,7 +75,7 @@ const tanks = [
     temperature: "28.4°",
     salinity: "15 ppt",
     level: "96%",
-    biomass: "142.7 kg",
+    biomass: "—",
   },
   {
     name: "Tank B1",
@@ -87,13 +87,13 @@ const tanks = [
     temperature: "29.0°",
     salinity: "17 ppt",
     level: "91%",
-    biomass: "136.4 kg",
+    biomass: "—",
   },
 ];
 
 const activities = [
   { icon: "waves" as const, title: "Water reading · Tank A1", detail: "Oxygen recorded at 6.8 mg/L", time: "Today, 10:42 AM" },
-  { icon: "camera" as const, title: "Growth scan · Tank A2", detail: "Sample scan added to growth history", time: "Today, 9:18 AM" },
+  { icon: "camera" as const, title: "Camera capture · Tank A2", detail: "Example capture added to assessment history", time: "Today, 9:18 AM" },
 ];
 
 function MetricCard({ metric }: { metric: (typeof metrics)[number] }) {
@@ -178,7 +178,7 @@ export function DashboardShowcasePreview() {
                 Dashboard
               </h2>
               <p className="mt-0.5 text-[10px] text-[var(--ep-text-muted)] sm:text-xs">
-                Live facility status and tank performance
+                Illustrative facility status and tank records
               </p>
             </div>
             <span className="rounded-full border border-[var(--ep-line)] bg-[var(--ep-surface)] px-2.5 py-1 text-[9px] font-semibold text-[var(--ep-text-muted)]">
@@ -197,7 +197,7 @@ export function DashboardShowcasePreview() {
                   Tank snapshot
                 </h3>
                 <p className="mt-0.5 text-[9px] text-[var(--ep-text-muted)]">
-                  Water parameters and biomass by tank
+                  Water parameters and camera estimates by tank
                 </p>
               </div>
               <span className="hidden rounded-full bg-[var(--ep-tint)] px-2.5 py-1 text-[9px] font-semibold text-[var(--ep-accent)] sm:inline-flex">
@@ -216,7 +216,7 @@ export function DashboardShowcasePreview() {
                     <th className="px-2 py-2">Temp</th>
                     <th className="px-2 py-2">Salinity</th>
                     <th className="px-2 py-2">Level</th>
-                    <th className="px-3 py-2 text-right">Biomass</th>
+                    <th className="px-3 py-2 text-right">Weight*</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--ep-line)] text-[var(--ep-text)]">
@@ -244,7 +244,7 @@ export function DashboardShowcasePreview() {
               </table>
             </div>
             <div className="border-t border-[var(--ep-line)] px-3 py-2 text-[9px] text-[var(--ep-text-muted)]">
-              Showing 3 of 6 example tanks
+              Example data · *weight needs a qualified capture; biomass needs an approved stock count.
             </div>
           </section>
 

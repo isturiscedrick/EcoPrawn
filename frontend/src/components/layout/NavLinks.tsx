@@ -65,7 +65,6 @@ export function NavLinks({ variant, activeHref, onLinkClick, monochrome = false,
             <Link
               key={item.label}
               to={item.to}
-              {...("hash" in item ? { hash: item.hash } : {})}
               activeOptions={{ exact: true, includeHash: true }}
               className={`inline-flex min-h-9 items-center whitespace-nowrap px-0 py-2 text-xs font-medium leading-none text-white/85 transition-colors duration-200 hover:text-white ${focusRing}`}
             >

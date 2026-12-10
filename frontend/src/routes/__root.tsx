@@ -33,6 +33,18 @@ function HomeScrollReset() {
   });
 
   useEffect(() => {
+    const lightModeOnlyPaths = new Set(["/", "/about", "/contact", "/login"]);
+    let savedTheme = "light";
+    try {
+      savedTheme = window.localStorage.getItem("ep-dashboard-theme") ?? "light";
+    } catch {
+      savedTheme = "light";
+    }
+    document.documentElement.classList.toggle(
+      "dark",
+      !lightModeOnlyPaths.has(pathname) && savedTheme === "dark",
+    );
+
     if (pathname !== "/") return;
 
     // TanStack scroll restoration can restore the previous position for the

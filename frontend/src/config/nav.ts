@@ -7,7 +7,7 @@ export const LANDING_NAV_LINKS: [string, string][] = [
 ];
 
 export const PUBLIC_HEADER_LINKS = [
-  { label: "Platform", to: "/", hash: "capabilities" },
+  { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ] as const;

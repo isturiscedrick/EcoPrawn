@@ -1,82 +1,82 @@
 export const objectives = [
   {
     num: "01",
-    title: "Integrated Facility Controls",
-    body: "Connect sensors, equipment, and software in one operating system.",
+    title: "Indoor farm management",
+    body: "Connect monitoring, equipment, and feeding records.",
   },
   {
     num: "02",
     title: "Water Quality Oversight",
-    body: "Track five core parameters against configured ranges.",
+    body: "Track five water parameters against configured thresholds.",
   },
   {
     num: "03",
     title: "Precision Feeding",
-    body: "Align feeding schedules with available biomass.",
+    body: "Use approved schedules, daily caps, and a manual pause.",
   },
   {
     num: "04",
-    title: "Non-invasive Growth Assessment",
-    body: "Estimate shrimp growth and biomass from camera observations.",
+    title: "Camera assessment",
+    body: "Qualified captures estimate size and weight; biomass needs an approved count.",
   },
   {
     num: "05",
     title: "Coordinated Production Management",
-    body: "Bring monitoring, feeding, and water treatment into one workflow.",
+    body: "Bring readings, alerts, feeding, and water routing into one workflow.",
   },
 ];
 
 export const features = [
   {
     index: "01",
-    title: "Hardware Setup",
+    title: "Hardware",
     points: [
-      { bold: "Indoor tank installation —", body: "a circular water recirculation pump, aerator, automated feeder, and a central gateway hub run as one connected physical system." },
+      { bold: "Prototype setup —", body: "an ESP32 connects selected sensors, relays, feeder, and aeration equipment." },
     ],
   },
   {
     index: "02",
-    title: "Sensor Network",
+    title: "Water sensors",
     points: [
-      { bold: "Full water-quality coverage —", body: "dissolved oxygen, pH, temperature, salinity, and water level sensors stream telemetry to an on-site server and cloud database around the clock." },
+      { bold: "Five parameters —", body: "DO, pH, temperature, salinity, and water level support threshold alerts." },
     ],
   },
   {
     index: "03",
-    title: "AI & Computer Vision System",
+    title: "Camera assessment",
     points: [
-      { bold: "Growth & biomass assessment —", body: "trained machine learning models estimate shrimp growth and biomass density directly from camera feeds, with no physical handling required." },
-      { bold: "Parameter-triggered control —", body: "devices such as aerators activate automatically the instant a monitored parameter, like dissolved oxygen, crosses its threshold." },
+      { bold: "Qualified captures —", body: "an overhead camera estimates size and weight from a scale-marked tray. Biomass needs an approved count." },
+      { bold: "Measured response —", body: "low measured DO can trigger backup aeration and an operator alert; forecasts advise only." },
     ],
   },
   {
     index: "04",
-    title: "Biofloc and Effluent Management",
+    title: "Precision feeding",
     points: [
-      { bold: "Biofloc-based treatment —", body: "a biological water management process runs continuously alongside discharge plumbing for controlled routing of bio-rich wastewater." },
+      { bold: "Controlled schedules —", body: "daily caps, dispensing records, and a manual pause support feeding. Waste savings are unproven." },
     ],
   },
   {
     index: "05",
-    title: "Effluent Routing",
+    title: "Water routing",
     points: [
-      { bold: "Mangrove / wetland outlet —", body: "discharge plumbing routes bio-rich wastewater to the surrounding mangrove and wetland vegetation as part of normal operation." },
+      { bold: "Exchange discharge —", body: "scheduled valves route water to holding or irrigation. Wetland trials are deferred; safety must be tested." },
     ],
   },
 ];
 
 export const inScope = [
-  { title: "Hardware Setup", body: "Indoor tank, recirculation pump, aerator, feeder, and gateway hub." },
-  { title: "Sensor Network", body: "Five sensors send water readings to the on-site server and cloud database." },
-  { title: "AI & Computer Vision System", body: "Camera-based growth and biomass estimates, plus threshold-triggered device control." },
-  { title: "Biofloc and Effluent Management", body: "Biofloc treatment with controlled wastewater discharge." },
-  { title: "Effluent Routing", body: "Routes treated wastewater to designated mangrove and wetland areas." },
+  { title: "Water monitoring", body: "Five sensor types track water conditions against configured thresholds." },
+  { title: "Camera assessment", body: "Qualified captures estimate size and weight; biomass needs an approved count." },
+  { title: "Precision feeding", body: "Schedules, daily caps, dispensing records, and a manual pause guide feed delivery." },
+  { title: "Measured aeration response", body: "Low measured DO can trigger backup aeration and an operator alert." },
+  { title: "Contained water routing", body: "Route exchange water to holding or irrigation; wetland trials are deferred." },
 ];
 
 export const outOfScope = [
-  { title: "Offshore / Open-Ocean Farming", body: "The system is engineered exclusively for controlled indoor facilities and does not support open-sea cages or unlined outdoor earthen ponds." },
-  { title: "Full Hatchery / Breeding Operations", body: "The system covers the grow-out phase, from post-larvae to market size, and does not include broodstock genetics or spawning management." },
-  { title: "Off-Grid Energy Independence", body: "The system is not designed to operate independently of the electrical grid; backup power or grid connectivity remains necessary during periods of insufficient solar availability." },
-  { title: "Fully Autonomous Harvesting", body: "Harvesting, sorting, and post-harvest packaging remain outside the system's automation scope and still require manual labor or conventional sorting equipment." },
+  { title: "Disease diagnosis", body: "The system does not diagnose or prevent shrimp disease." },
+  { title: "Forecast control", body: "Forecasts are advisory; they do not control feeding or aeration." },
+  { title: "Unverified biomass", body: "Biomass needs an approved stock count; weight needs a qualified capture." },
+  { title: "Wetland discharge", body: "Wetland and mangrove trials are deferred. Discharge safety must be tested." },
 ];
 
