@@ -37,6 +37,7 @@
 @import "./palette/public-header.css";
 @import "./marketing/landing-reference.css";
 @import "./marketing/public-page-hero.css";
+@import "./public-design-system.css";
 
 /* Public brand rules extracted from the dashboard palette. */
 /* Landing, About, and Contact use Ocean Teal for links, calls to action and accents. */

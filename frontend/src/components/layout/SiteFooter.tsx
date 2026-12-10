@@ -70,9 +70,9 @@ export function SiteFooter() {
                 aria-label="Account"
               >
                 <AuthLink className={linkClass}>Sign in</AuthLink>
-                <AuthLink mode="signup" className={linkClass}>
-                  Create account
-                </AuthLink>
+                <Link to="/contact" hash="contact-form" className={linkClass}>
+                  Book a demo
+                </Link>
               </nav>
             </div>
           </div>

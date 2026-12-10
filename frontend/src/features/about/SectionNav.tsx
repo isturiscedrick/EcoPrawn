@@ -50,10 +50,10 @@ export function SectionNav() {
               key={id}
               href={`#${id}`}
               aria-current={isActive ? "location" : undefined}
-              className={`inline-flex min-h-10 shrink-0 items-center justify-center rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:px-5 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)] ${
+              className={`ep-cta-control inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:px-5 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)] ${
                 isActive
-                  ? "border-[#05545e] bg-[#05545e] text-white shadow-[0_6px_16px_-10px_rgba(5,84,94,0.8)]"
-                  : "border-[#526f78] bg-[#e4f0f2] text-[#12323a] hover:border-[#05545e] hover:bg-[#05545e] hover:!text-white"
+                  ? "ep-cta-primary border-[var(--ep-accent)] bg-[var(--ep-accent)] text-[var(--ep-on-accent)]"
+                  : "ep-cta-secondary border-[var(--ep-line)] bg-[var(--ep-surface)] text-[var(--ep-text)] hover:border-[var(--ep-accent)] hover:bg-[var(--ep-tint)]"
               }`}
             >
               {label}

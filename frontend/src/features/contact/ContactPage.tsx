@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
+import { PublicSectionHeading } from "@/components/layout/PublicSectionHeading";
 import { Icon, IconChip, type IconName } from "@/components/ui/Icon";
 import { ContactForm } from "./ContactForm";
 import { AquacultureIllustration } from "@/components/illustrations/AquacultureIllustration";
@@ -63,10 +64,12 @@ export function ContactPage() {
 
         <section className={`ep-contact-details-section ${SECTION_PAD}`}>
           <div className="mx-auto max-w-[1200px]">
-            <div className="mb-8 max-w-[36rem] sm:mb-10">
-              <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">Contact details</p>
-              <h2 className="ep-font-display mt-2 text-2xl font-semibold tracking-tight text-[var(--ep-text)] sm:text-3xl">Project team</h2>
-            </div>
+            <PublicSectionHeading
+              eyebrow="Start a conversation"
+              title="Connect with the project team."
+              description="Find the project context on the left, then use the form to draft a question about EcoPrawn."
+              className="mb-8 max-w-[36rem] sm:mb-10"
+            />
             <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8">
               <div>
                 <dl data-contact-details="" className="flex flex-col gap-4">
@@ -74,7 +77,7 @@ export function ContactPage() {
                     <div
                       key={item.label}
                       data-contact-card=""
-                      className="flex min-w-0 items-start gap-4 rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-4 shadow-[0_12px_28px_-24px_rgba(11,46,51,0.45)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--ep-accent)] hover:shadow-[0_18px_32px_-24px_rgba(11,46,51,0.6)]"
+                      className="ep-public-card flex min-w-0 items-start gap-4 rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-4 shadow-[0_12px_28px_-24px_rgba(11,46,51,0.45)] transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--ep-accent)] hover:shadow-[0_18px_32px_-24px_rgba(11,46,51,0.6)]"
                     >
                       <IconChip name={item.icon} tone="brand" size={20} />
                       <div className="min-w-0">

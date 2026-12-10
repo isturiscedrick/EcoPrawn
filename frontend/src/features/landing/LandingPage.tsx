@@ -1,9 +1,10 @@
 import "@/styles/marketing.css";
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { BookDemoLink } from "@/components/layout/BookDemoLink";
+import { PublicSectionHeading } from "@/components/layout/PublicSectionHeading";
 import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/ui/Icon";
 import { heroReadoutUnits } from "@/config/sensors";
@@ -64,77 +65,36 @@ export function LandingPage() {
                 Monitor water quality, track growth, and coordinate everyday farm operations from one connected workspace.
               </p>
               <div data-hero="cta" className="mt-7 flex w-full flex-col items-start justify-start gap-3 sm:w-auto sm:flex-row">
-                <AuthLink
-                  mode="signin"
-                  aria-label="Open EcoPrawn dashboard sign in"
-                  aria-haspopup="dialog"
-                  title="Open EcoPrawn dashboard sign in"
-                  data-dashboard-entry=""
-                  className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--ep-accent)] bg-[var(--ep-accent)] px-6 py-3 text-sm font-semibold text-[var(--ep-on-accent)] shadow-[0_9px_24px_-12px_rgba(8,126,139,.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--ep-accent-hover)] hover:shadow-[0_14px_30px_-12px_rgba(8,126,139,.42)] active:translate-y-0 sm:w-auto ${focusRing}`}
-                >
-                  <span className="ep-hero-book-demo-label">Book a demo</span>
-                  <span aria-hidden="true" className="ep-hero-book-demo-arrow">
-                    <Icon name="arrow-right" size={16} />
-                  </span>
-                </AuthLink>
+                <BookDemoLink className={`ep-book-demo-link-hero w-full sm:w-auto ${focusRing}`} />
                 <a href="#platform-signals" className={`ep-hero-explore-platform inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 sm:w-auto ${focusRing}`}>
                   Explore the platform <Icon name="arrow-right" size={15} />
                 </a>
               </div>
             </div>
 
-            <div className="ep-cloudnexus-preview-wrap ep-reference-dashboard mx-auto mt-10 w-full max-w-[1240px] sm:mt-12 lg:mt-14">
-              <DashboardShowcasePreview />
-              <p className="mt-3 text-center text-[10px] text-[var(--ep-text-muted)]">
-                Dashboard preview · All figures and activity shown are example data
-              </p>
-            </div>
           </div>
         </section>
 
-        {/* PLATFORM SIGNALS */}
-        <section id="platform-signals" aria-label="Connected EcoPrawn capabilities" className="ep-platform-ribbon border-y border-[var(--ep-line)] bg-[var(--ep-surface)] px-5 py-5 sm:px-8">
-          <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-0">
+        {/* CONTENT GUIDE: direct paths into the main product story */}
+        <nav id="platform-signals" aria-label="Explore EcoPrawn" className="ep-platform-ribbon border-y border-[var(--ep-line)] bg-[var(--ep-surface)] px-5 py-4 sm:px-8">
+          <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-0">
             {[
-              { number: "01", label: "Water", detail: "Quality monitoring" },
-              { number: "02", label: "Growth", detail: "Biomass and scans" },
-              { number: "03", label: "Feeding", detail: "Daily farm routines" },
+              { number: "01", label: "Water quality", detail: "Read farm signals", href: "#readings" },
+              { number: "02", label: "Farm tools", detail: "Explore six modules", href: "#capabilities" },
+              { number: "03", label: "Dashboard", detail: "See a sample view", href: "#dashboard-preview" },
+              { number: "04", label: "Water loop", detail: "Follow the process", href: "#process" },
             ].map((item, index) => (
-              <div key={item.number} className="ep-platform-ribbon-item flex items-center gap-4 px-2 py-2 sm:px-6">
+              <a key={item.number} href={item.href} className="ep-platform-ribbon-item group flex items-center gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-[var(--ep-tint)] sm:px-4">
                 <span className="ep-platform-ribbon-number">{item.number}</span>
                 <span className="min-w-0">
-                  <strong className="block text-sm font-semibold text-[var(--ep-text)]">{item.label}</strong>
+                  <strong className="block text-sm font-semibold text-[var(--ep-text)] group-hover:text-[var(--ep-accent)]">{item.label}</strong>
                   <span className="mt-0.5 block text-xs text-[var(--ep-text-muted)]">{item.detail}</span>
                 </span>
-                {index !== 2 && <span aria-hidden="true" className="ep-platform-ribbon-divider hidden sm:block" />}
-              </div>
+                {index !== 3 && <span aria-hidden="true" className="ep-platform-ribbon-divider hidden sm:block" />}
+              </a>
             ))}
           </div>
-        </section>
-
-        <section aria-label="Monitor, respond, and plan ahead" className="ep-illustration-strip ep-reference-pillars border-b border-[var(--ep-line)] bg-[var(--ep-tint)] px-5 py-5 sm:px-8">
-          <div className="mx-auto max-w-[1180px]">
-            <div className="ep-reference-pillars-heading mb-6">
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">Farm clarity, every day</p>
-              <h2 className="ep-font-display text-2xl font-semibold tracking-tight text-[var(--ep-text)]">Monitor. Respond. Plan ahead.</h2>
-            </div>
-            <div className="ep-reference-pillar-grid grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0">
-              {[
-                { icon: "waves" as const, label: "Monitor", detail: "Water conditions at a glance." },
-                { icon: "bell-ring" as const, label: "Respond", detail: "Catch changes and act sooner." },
-                { icon: "chart-bars-trend" as const, label: "Plan ahead", detail: "Make the next decision with confidence." },
-              ].map((item) => (
-                <div key={item.label} className="ep-reference-pillar flex items-center gap-3 px-2 py-2 sm:px-6">
-                  <Icon name={item.icon} size={17} />
-                  <span>
-                    <strong className="block text-sm font-semibold text-[var(--ep-text)]">{item.label}</strong>
-                    <span className="mt-0.5 block text-xs text-[var(--ep-text-muted)]">{item.detail}</span>
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        </nav>
         {/* WATER QUALITY */}
         <section
           id="readings"
@@ -152,21 +112,16 @@ export function LandingPage() {
           />
 
           <div className="mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-24">
-            <div data-reveal="" className="ep-readings-intro max-w-[40rem]">
-              <div className={`${eyebrow} ep-readings-kicker`}>
-                <span aria-hidden="true" className="h-2 w-2 bg-[var(--ep-zone)]" />
-                FARM VISIBILITY
-              </div>
-              <h2
-                id="readings-title"
-                className="ep-readings-title ep-font-display text-[clamp(28px,3.6vw,42px)] font-semibold leading-[1.12] tracking-tight"
-              >
-                Monitor. Respond. Plan ahead.
-              </h2>
-              <p className="ep-readings-description mt-3 text-lg leading-relaxed">
-                Keep the vital signs of your farm visible, so your next move is never a guess.
-              </p>
-            </div>
+            <PublicSectionHeading
+              eyebrow="Farm visibility"
+              title="Monitor. Respond. Plan ahead."
+              description="Keep the vital signs of your farm visible, so your next move is never a guess."
+              className="ep-readings-intro max-w-[40rem]"
+              eyebrowClassName="ep-readings-kicker"
+              titleClassName="ep-readings-title"
+              descriptionClassName="ep-readings-description"
+              id="readings-title"
+            />
 
             <dl className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
               {heroReadouts.map((r) => {
@@ -186,7 +141,7 @@ export function LandingPage() {
                     key={r.label}
                     data-reading=""
                     data-hover-lift=""
-                    className="ep-reading-card h-full rounded-2xl border p-5 transition-colors duration-200"
+                    className="ep-public-card ep-reading-card h-full rounded-2xl border p-5 transition-colors duration-200"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <dt className="text-base font-semibold">{r.label}</dt>
@@ -289,7 +244,7 @@ export function LandingPage() {
                 <article
                   key={capability.title}
                   data-business-card=""
-                  className="flex min-h-[290px] flex-col rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6"
+                  className="ep-public-card flex min-h-[290px] flex-col rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6"
                 >
                   <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--ep-tint)] text-[var(--ep-secondary)]">
                     <Icon name={capability.icon} size={23} />
@@ -323,7 +278,27 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="dashboard-preview" aria-labelledby="farm-view-title" className="ep-reference-farm-view bg-[var(--ep-bg)] px-5 py-20 sm:px-8 sm:py-24">
+        <section id="dashboard-preview" aria-labelledby="dashboard-preview-title" className="ep-dashboard-demo-section bg-[var(--ep-tint)] px-5 py-20 sm:px-8 sm:py-24">
+          <div className="mx-auto w-full max-w-[1440px]">
+            <div className="mb-10 grid items-end gap-5 lg:mb-12 lg:grid-cols-[1fr_auto]">
+              <PublicSectionHeading
+                eyebrow="Inside the workspace"
+                title="Your whole farm, in one view."
+                description="Keep water conditions, tank status, growth, and daily activity together in a clear dashboard."
+                className="max-w-[48rem]"
+                id="dashboard-preview-title"
+              />
+              <p className="pb-1 text-sm text-[var(--ep-text-muted)] lg:text-right">
+                Sample dashboard · Example data
+              </p>
+            </div>
+            <div className="mx-auto w-full max-w-[1180px]">
+              <DashboardShowcasePreview />
+            </div>
+          </div>
+        </section>
+
+        <section id="farm-environment" aria-labelledby="farm-view-title" className="ep-reference-farm-view bg-[var(--ep-bg)] px-5 py-20 sm:px-8 sm:py-24">
           <div className="mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-[.16em] text-[var(--ep-accent)]">A connected farm</p>

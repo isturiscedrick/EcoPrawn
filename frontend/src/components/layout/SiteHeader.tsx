@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { BrandMark } from "./BrandMark";
+import { BookDemoLink } from "./BookDemoLink";
 import { NavLinks } from "./NavLinks";
 import { AuthLink } from "@/features/auth/AuthModalProvider";
 import { Icon } from "@/components/ui/Icon";
-import "./SiteHeader.css";
 
 const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
@@ -173,18 +173,7 @@ export function SiteHeader() {
                 >
                   Log in
                 </AuthLink>
-                <Link
-                  to="/contact"
-                  hash="contact-form"
-                  aria-label="Book a demo"
-                  title="Book a demo"
-                  className="ep-header-demo-link"
-                >
-                  <span>Book a demo</span>
-                  <span aria-hidden="true" className="ep-header-demo-arrow">
-                    <Icon name="arrow-up-right" size={13} />
-                  </span>
-                </Link>
+                <BookDemoLink />
             </div>
 
 

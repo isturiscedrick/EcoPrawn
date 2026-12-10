@@ -1,0 +1,181 @@
+/* One shared visual system for marketing pages and account entry. */
+:is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal) {
+  --ep-public-ink: #0d151c;
+  --ep-public-navy: #18314a;
+  --ep-public-muted: #52616b;
+  --ep-public-sage: #84a267;
+  --ep-public-sage-soft: #edf2e8;
+  --ep-public-canvas: #fbfbfc;
+  --ep-public-card: #ffffff;
+  --ep-public-line: #e2e7e9;
+  --ep-public-radius-card: 1.125rem;
+  --ep-public-radius-control: 0.75rem;
+  --ep-public-shadow-card: 0 18px 42px -36px rgba(24, 49, 74, 0.4);
+}
+
+html.dark :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal) {
+  --ep-public-ink: #e8f4f2;
+  --ep-public-navy: #183a40;
+  --ep-public-muted: #a7c2c1;
+  --ep-public-sage: #a2bd83;
+  --ep-public-sage-soft: rgba(132, 162, 103, 0.13);
+  --ep-public-canvas: #0b171b;
+  --ep-public-card: #102328;
+  --ep-public-line: #285158;
+  --ep-public-shadow-card: 0 20px 48px -38px rgba(0, 0, 0, 0.7);
+}
+
+/* Shared section heading used by Landing, About, and Contact. */
+.ep-public-section-heading {
+  color: var(--ep-public-ink);
+}
+
+.ep-public-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.75rem;
+  color: var(--ep-public-sage);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ep-public-eyebrow::before {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.ep-public-section-title {
+  margin: 0;
+  color: var(--ep-public-ink);
+  font-size: clamp(1.8rem, 3.6vw, 2.65rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ep-public-section-description {
+  max-width: 38rem;
+  margin: 0.85rem 0 0;
+  color: var(--ep-public-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* Shared action shape and interaction across page actions and auth controls. */
+:is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
+  :is([data-hero="cta"] a, [data-page-hero-actions] a, [data-contact-form] button[type="submit"], [data-band] a, button[type="submit"], [role="group"][aria-label="Account access"] button) {
+  border-radius: var(--ep-public-radius-control) !important;
+  font-weight: 650;
+  transition: transform 180ms ease, color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+:is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
+  :is([data-hero="cta"] a[data-dashboard-entry], [data-page-hero-actions] a:first-child, [data-contact-form] button[type="submit"], [data-band] a.ep-cta-primary, button[type="submit"], [role="group"][aria-label="Account access"] button[aria-pressed="true"]) {
+  background-color: #087e8b !important;
+  border-color: #087e8b !important;
+  color: #ffffff !important;
+}
+
+:is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
+  :is([data-hero="cta"] a.ep-hero-explore-platform, [data-page-hero-actions] a:last-child, [data-band] a.ep-cta-secondary, [role="group"][aria-label="Account access"] button[aria-pressed="false"]) {
+  border-color: var(--ep-public-line) !important;
+  background-color: var(--ep-public-card) !important;
+  color: var(--ep-public-navy) !important;
+}
+
+:is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
+  :is([data-hero="cta"] a[data-dashboard-entry], [data-page-hero-actions] a, [data-contact-form] button[type="submit"], [data-band] a, button[type="submit"]):focus-visible {
+  outline: 3px solid color-mix(in srgb, #087e8b 55%, white) !important;
+  outline-offset: 3px;
+}
+
+/* Cards and fields keep the same border, surface, and corner language. */
+.ep-public-card {
+  border-color: var(--ep-public-line) !important;
+  border-radius: var(--ep-public-radius-card) !important;
+  background-color: var(--ep-public-card);
+  box-shadow: var(--ep-public-shadow-card);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.ep-about-page #systems .ep-public-card {
+  background-color: color-mix(in srgb, var(--ep-public-card) 8%, var(--ep-deep));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal) .ep-public-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--ep-accent) 55%, var(--ep-public-line)) !important;
+    box-shadow: 0 24px 48px -34px color-mix(in srgb, var(--ep-accent) 42%, transparent);
+  }
+}
+
+:is(.ep-about-page, .ep-contact-page, .ep-business-landing)
+  :is([data-business-card], [data-contact-card], .ep-about-journey-card, .ep-reading-card, .ep-reference-farm-data, [data-contact-form] > form) {
+  border-color: var(--ep-public-line);
+  border-radius: var(--ep-public-radius-card);
+  box-shadow: var(--ep-public-shadow-card);
+}
+
+.ep-contact-page [data-contact-form] input,
+.ep-contact-page [data-contact-form] textarea,
+.ep-auth-modal input {
+  border-radius: var(--ep-public-radius-control) !important;
+}
+
+.ep-auth-modal {
+  color: var(--ep-public-ink);
+}
+
+.ep-auth-modal :is(h1, h2) {
+  color: var(--ep-public-ink) !important;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.ep-auth-modal :is(p, small, [data-muted]) {
+  color: var(--ep-public-muted);
+}
+
+.ep-auth-modal .ep-auth-brand {
+  border-color: var(--ep-public-line) !important;
+}
+
+.ep-auth-modal [role="group"][aria-label="Account access"] {
+  border-color: var(--ep-public-line) !important;
+  border-radius: var(--ep-public-radius-control) !important;
+  background: var(--ep-public-sage-soft) !important;
+}
+
+.ep-auth-modal div:has(> form) {
+  border-color: var(--ep-public-line) !important;
+  border-radius: var(--ep-public-radius-card) !important;
+  background: var(--ep-public-card) !important;
+  box-shadow: var(--ep-public-shadow-card) !important;
+}
+
+html.dark :is(.ep-business-landing, .ep-about-page, .ep-contact-page) .ep-public-section-title,
+html.dark :is(.ep-business-landing, .ep-about-page, .ep-contact-page) .ep-public-section-heading {
+  color: var(--ep-public-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
+    :is([data-hero="cta"] a, [data-page-hero-actions] a, [data-contact-form] button, [data-band] a, .ep-auth-modal button) {
+    transition: none !important;
+  }
+  .ep-public-card {
+    transition: none !important;
+  }
+}

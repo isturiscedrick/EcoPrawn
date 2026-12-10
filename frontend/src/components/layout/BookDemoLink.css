@@ -1,0 +1,107 @@
+.ep-book-demo-link {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.375rem 0.5rem 0.375rem 1rem;
+  border: 1px solid #087e8b;
+  border-radius: 0.75rem;
+  background: #087e8b;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -13px rgba(8, 126, 139, 0.74);
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.ep-book-demo-link,
+.ep-book-demo-link :is(.ep-book-demo-label, .ep-book-demo-arrow, svg, svg *) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.ep-book-demo-link svg,
+.ep-book-demo-link svg * {
+  stroke: currentColor !important;
+}
+
+.ep-book-demo-label {
+  display: block;
+  line-height: 1;
+}
+
+.ep-book-demo-link > span {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.ep-book-demo-arrow {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 1.75rem;
+  place-items: center;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: inherit;
+}
+
+.ep-book-demo-arrow svg {
+  display: block;
+}
+
+.ep-book-demo-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, #087e8b 55%, white);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ep-book-demo-link:hover {
+    transform: translateY(-1px);
+    border-color: #066874;
+    background: #066874;
+    color: #fff;
+    box-shadow: 0 11px 24px -13px rgba(8, 126, 139, 0.78);
+  }
+
+  .ep-book-demo-link:hover .ep-book-demo-arrow svg {
+    transform: translateX(1px);
+  }
+}
+
+html.dark .ep-book-demo-link {
+  border-color: #45c5b3;
+  background: #45c5b3;
+  color: #092b31;
+  box-shadow: 0 8px 20px -13px rgba(69, 197, 179, 0.7);
+}
+
+html.dark .ep-book-demo-link,
+html.dark .ep-book-demo-link :is(.ep-book-demo-label, .ep-book-demo-arrow, svg, svg *) {
+  color: #092b31 !important;
+  -webkit-text-fill-color: #092b31 !important;
+}
+
+html.dark .ep-book-demo-arrow {
+  background: transparent;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.dark .ep-book-demo-link:hover {
+    border-color: #70d7c8;
+    background: #70d7c8;
+    color: #092b31;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-book-demo-link,
+  .ep-book-demo-arrow svg {
+    transition: none;
+  }
+}

@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
+import { PublicSectionHeading } from "@/components/layout/PublicSectionHeading";
 import { Icon, IconChip, type IconName } from "@/components/ui/Icon";
 import { SectionNav } from "./SectionNav";
 import { AquacultureIllustration } from "@/components/illustrations/AquacultureIllustration";
@@ -87,8 +88,14 @@ export function AboutPage() {
         ========================================================= */}
         <section id="objectives" className={`w-full box-border scroll-mt-[140px] md:scroll-mt-[150px] ${SECTION_PAD}`}>
           <div className="ep-about-content-frame mx-auto w-full max-w-[1200px]">
+            <PublicSectionHeading
+              eyebrow="Why EcoPrawn"
+              title="A connected view of everyday shrimp farming."
+              description="The project brings monitoring, growth, feeding, and water treatment into one farm workflow."
+              className="mb-8 max-w-[48rem] sm:mb-10"
+            />
             <div>
-              <div className="ep-about-objective mb-6 rounded-3xl border border-l-4 border-[var(--ep-line)] border-l-[var(--ep-accent)] bg-[var(--ep-surface)] px-6 py-8 shadow-[0_16px_30px_-28px_rgba(15,23,42,0.18)] sm:px-10 sm:py-10">
+              <div className="ep-public-card ep-about-objective mb-6 rounded-3xl border border-l-4 border-[var(--ep-line)] border-l-[var(--ep-accent)] bg-[var(--ep-surface)] px-6 py-8 shadow-[0_16px_30px_-28px_rgba(15,23,42,0.18)] sm:px-10 sm:py-10">
                 <div className="mb-3 text-sm font-semibold text-[var(--ep-text-muted)]">
                   General objective
                 </div>
@@ -102,7 +109,7 @@ export function AboutPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {objectives.map((objective) => (
                 <div key={objective.num} className="h-full">
-                  <article className="group h-full rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--ep-accent)] hover:shadow-[0_18px_32px_-24px_rgba(15,23,42,0.22)]">
+                  <article className="ep-public-card group h-full rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.16)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--ep-accent)] hover:shadow-[0_18px_32px_-24px_rgba(15,23,42,0.22)]">
                     <IconChip
                       name={OBJECTIVE_ICONS[objective.num] ?? "layers"}
                       tone="brand"
@@ -162,7 +169,7 @@ export function AboutPage() {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {features.map((feature, i) => (
                 <div key={feature.index} className="h-full">
-                  <article className="group h-full rounded-2xl border border-white/20 bg-white/[0.06] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--ep-marker)] hover:bg-white/[0.09]">
+                  <article className="ep-public-card group h-full rounded-2xl border border-white/20 bg-white/[0.06] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--ep-marker)] hover:bg-white/[0.09]">
                     <div className="mb-5 flex items-center gap-4">
                       <span
                         aria-hidden="true"
@@ -220,7 +227,7 @@ export function AboutPage() {
                 { step: "03", title: "Coordinate", body: "Guide aeration and feeding decisions.", icon: "sliders-horizontal" as const },
                 { step: "04", title: "Manage", body: "Manage biofloc treatment and effluent routing.", icon: "leaf" as const },
               ].map((item) => (
-                <li key={item.step} className="ep-about-journey-card rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-5 sm:p-6">
+                <li key={item.step} className="ep-public-card ep-about-journey-card rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-5 sm:p-6">
                   <div className="mb-8 flex items-center justify-between">
                     <span className="text-xs font-bold tracking-[.16em] text-[var(--ep-accent)]">{item.step}</span>
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--ep-tint)] text-[var(--ep-accent)]"><Icon name={item.icon} size={21} /></span>
@@ -257,7 +264,7 @@ export function AboutPage() {
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {/* In scope: solid outline */}
               <div className="h-full">
-                <article className="h-full rounded-2xl border-2 border-[var(--ep-primary)] bg-[var(--ep-surface)] p-6 sm:p-8">
+                <article className="ep-public-card h-full rounded-2xl border-2 border-[var(--ep-primary)] bg-[var(--ep-surface)] p-6 sm:p-8">
                   <div className="mb-6 flex items-center justify-between gap-3">
                     <h3 className="ep-font-display flex items-center gap-3 text-2xl font-semibold">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--ep-accent)] text-[var(--ep-on-status)]">
@@ -297,7 +304,7 @@ export function AboutPage() {
 
               {/* Out of scope: dashed outline, a second signal beyond colour */}
               <div className="h-full">
-                <article className="ep-about-outscope h-full rounded-2xl border border-dashed border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.16)] sm:p-8">
+                <article className="ep-public-card ep-about-outscope h-full rounded-2xl border border-dashed border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-[0_12px_28px_-24px_rgba(15,23,42,0.16)] sm:p-8">
                   <div className="mb-6 flex items-center justify-between gap-3">
                     <h3 className="ep-font-display flex items-center gap-3 text-2xl font-semibold">
                       <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--ep-accent)] text-[var(--ep-on-status)]">
