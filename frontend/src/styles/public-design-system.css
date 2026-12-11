@@ -1,6 +1,11 @@
 /* One shared visual system for marketing pages and account entry. */
 :is(.ep-business-landing, .ep-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal) {
   color-scheme: light;
+  --ep-type-page-title: clamp(2.75rem, 6vw, 4.75rem);
+  --ep-type-section-title: clamp(1.9rem, 3.4vw, 2.75rem);
+  --ep-type-card-title: clamp(1.125rem, 1.45vw, 1.3rem);
+  --ep-type-body: 1rem;
+  --ep-type-label: 0.8125rem;
   --ep-public-ink: var(--ep-color-text);
   --ep-public-navy: var(--ep-color-structure);
   --ep-public-muted: var(--ep-color-text-secondary);
@@ -45,13 +50,22 @@
   color: var(--ep-public-ink);
 }
 
+.ep-business-landing #top [data-hero="headline"],
+:is(.ep-about-page, .ep-contact-page) [data-page-hero-headline] {
+  font-size: var(--ep-type-page-title) !important;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
 .ep-public-eyebrow {
   display: flex;
   align-items: center;
   gap: 0.65rem;
   margin: 0 0 0.75rem;
   color: var(--ep-public-sage);
-  font-size: 0.68rem;
+  font-size: var(--ep-type-label);
   font-weight: 750;
   letter-spacing: 0.16em;
   line-height: 1.4;
@@ -70,7 +84,7 @@
 .ep-public-section-title {
   margin: 0;
   color: var(--ep-public-ink);
-  font-size: clamp(1.8rem, 3.6vw, 2.65rem);
+  font-size: var(--ep-type-section-title);
   font-weight: 650;
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -81,9 +95,48 @@
   max-width: 38rem;
   margin: 0.85rem 0 0;
   color: var(--ep-public-muted);
-  font-size: 1rem;
+  font-size: var(--ep-type-body);
   line-height: 1.7;
   text-wrap: pretty;
+}
+
+:is(.ep-business-landing, .ep-about-page) main h3 {
+  font-size: var(--ep-type-card-title);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+:is(.ep-business-landing, .ep-about-page, .ep-contact-page)
+  :is([data-page-lead], [data-hero="lead"], .ep-public-section-description) {
+  color: var(--ep-public-muted);
+  font-size: var(--ep-type-body);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.ep-auth-modal h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.ep-auth-modal h1 + p {
+  max-width: 34rem;
+  margin-inline: auto;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.ep-auth-modal form label,
+.ep-contact-page [data-contact-form] label {
+  font-size: var(--ep-type-label);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 /* Shared action shape and interaction across page actions and auth controls. */
