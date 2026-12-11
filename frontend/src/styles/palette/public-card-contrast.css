@@ -154,6 +154,6 @@ html.dark .ep-about-page #systems article:focus-within h3 {
 }
 html:not(.dark) .ep-about-page #systems article:hover h3,
 html:not(.dark) .ep-about-page #systems article:focus-within h3 {
-  color: #70d7c8 !important;
-  -webkit-text-fill-color: #70d7c8 !important;
+  color: #066874 !important;
+  -webkit-text-fill-color: #066874 !important;
 }

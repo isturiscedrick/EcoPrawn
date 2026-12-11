@@ -4,6 +4,11 @@
    ========================================================================== */
 
 .ep-logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 1;
   --ep-logo-wait: 0s;
   --ep-logo-color: #111827;
   --ep-logo-text: #000000;
@@ -80,6 +85,12 @@ html.ep-nav-seen header .ep-logo-shape {
 
 /* Wordmark typography & fade-in */
 .ep-logo-wordmark {
+  display: block;
+  flex: 0 0 auto;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
   color: var(--ep-logo-text);
   animation: ep-wordmark-in 0.7s ease-out calc(var(--ep-logo-wait) + 0.9s) both;
 }
@@ -187,21 +198,22 @@ html.dark header .ep-logo .ep-logo-wordmark {
 }
 
 
-/* Uploaded official shrimp mark. The SVG is used as a mask so the brand stays
-   crisp at every size and follows the active logo color in both themes. */
+/* The shrimp mark uses the primary brand color; the wordmark keeps its own text color. */
 .ep-logo-shrimp-image {
   display: inline-block;
   flex: 0 0 auto;
-  background-color: var(--ep-logo-text, var(--ep-logo-color, #111827));
+  aspect-ratio: 100 / 91;
+  object-fit: contain;
+  background-color: var(--ep-color-brand-primary, #087e8b);
   -webkit-mask: url("/assets/ecoprawn-shrimp-mark.svg") center / contain no-repeat;
   mask: url("/assets/ecoprawn-shrimp-mark.svg") center / contain no-repeat;
   transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 html:not(.dark) .ep-logo-shrimp-image {
-  background-color: var(--ep-logo-text, var(--ep-logo-color, #111827));
+  background-color: var(--ep-color-brand-primary, #087e8b);
 }
 html.dark .ep-logo-shrimp-image {
-  background-color: var(--ep-logo-text, var(--ep-logo-color, #f8fafc));
+  background-color: var(--ep-color-brand-primary, #087e8b);
 }
 @media (prefers-reduced-motion: reduce) {
   .ep-logo-shrimp-image {

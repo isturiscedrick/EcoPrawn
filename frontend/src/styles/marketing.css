@@ -80,6 +80,14 @@
   --ep-status-info: var(--ep-color-status-info);
   --ep-status-info-bg: var(--ep-color-status-info-bg);
 }
+html:not(.dark) :is(.ep-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal) .ep-logo .ep-logo-wordmark {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+html:not(.dark) :is(.ep-landing, .ep-about-page, .ep-contact-page) #site-header .ep-logo .ep-logo-wordmark {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
 html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) {
   --ep-accent: #087e8b;
   --ep-accent-hover: #066874;

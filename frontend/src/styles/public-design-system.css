@@ -87,6 +87,18 @@
 }
 
 /* Shared action shape and interaction across page actions and auth controls. */
+:is(.ep-business-landing, .ep-about-page, .ep-contact-page)
+  [data-hero="cta"] > a {
+  box-sizing: border-box;
+  min-height: 44px !important;
+  padding-block: 0 !important;
+  padding-inline: 1rem !important;
+  border-radius: 0.7rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 650 !important;
+  line-height: 1 !important;
+}
+
 :is(.ep-business-landing, .ep-about-page, .ep-contact-page, .ep-auth-modal)
   :is([data-hero="cta"] a, [data-page-hero-actions] a, [data-contact-form] button[type="submit"], [data-band] a, button[type="submit"], [role="group"][aria-label="Account access"] button) {
   border-radius: var(--ep-public-radius-control) !important;
