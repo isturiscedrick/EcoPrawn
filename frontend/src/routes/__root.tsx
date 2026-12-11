@@ -22,7 +22,8 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: stylesheet },
-      { rel: "icon", href: "/icon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
     ],
   }),
   component: Root,
