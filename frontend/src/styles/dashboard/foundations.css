@@ -23,24 +23,6 @@
   overflow-x: clip;
 }
 
-html.dark .dashboard-shell {
-  --ep-brand-primary: var(--ep-color-brand-primary);
-  --ep-status-success: var(--ep-color-status-success);
-  --ep-status-success-bg: var(--ep-color-status-success-bg);
-  --ep-status-warning: var(--ep-color-status-warning);
-  --ep-status-warning-bg: var(--ep-color-status-warning-bg);
-  --ep-status-danger: var(--ep-color-status-critical);
-  --ep-status-danger-bg: var(--ep-color-status-critical-bg);
-  --ep-status-info: var(--ep-color-status-info);
-  --ep-status-info-bg: var(--ep-color-status-info-bg);
-  --ep-status-neutral: var(--ep-color-status-neutral);
-  --ep-status-neutral-bg: var(--ep-color-status-neutral-bg);
-  --ep-accent: var(--ep-brand-primary);
-  --ep-accent-hover: var(--ep-color-brand-hover);
-  --ep-accent-tint: rgba(69, 197, 179, 0.14);
-  --ep-accent-tint-soft: rgba(69, 197, 179, 0.08);
-}
-
 .dashboard-shell .dashboard-nav-active-dot {
   background-color: var(--ep-brand-primary);
 }

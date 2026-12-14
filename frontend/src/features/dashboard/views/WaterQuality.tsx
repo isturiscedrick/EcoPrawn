@@ -220,7 +220,7 @@ export function WaterQuality() {
                       </div>
                       <div
                         className={`text-[10px] font-semibold ${
-                          t.status === "ok" ? "text-emerald-600 dark:text-emerald-400" : t.status === "warn" ? "text-amber-600 dark:text-amber-400" : "text-[var(--ep-text-muted)]"
+                          t.status === "ok" ? "text-emerald-600 " : t.status === "warn" ? "text-amber-600 " : "text-[var(--ep-text-muted)]"
                         }`}
                       >
                         {t.status === "ok" ? "In range" : t.status === "warn" ? "Watch" : "No reading"}

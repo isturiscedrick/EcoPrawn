@@ -29,7 +29,7 @@ export function ConfigurationView() {
           <Link to="/dashboard/settings" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-primary)] hover:bg-[var(--ep-tint)]">
             <Icon name="arrow-left" size={14} /> Back to Settings
           </Link>
-          <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold ${status === "connected" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : status === "connecting" ? "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300" : "border-[var(--ep-line)] bg-[var(--ep-surface)] text-[var(--ep-text-muted)]"}`}>
+          <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold ${status === "connected" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 " : status === "connecting" ? "border-amber-500/30 bg-amber-500/10 text-amber-700 " : "border-[var(--ep-line)] bg-[var(--ep-surface)] text-[var(--ep-text-muted)]"}`}>
             <span className={`h-2 w-2 rounded-full ${status === "connected" ? "bg-emerald-500" : status === "connecting" ? "bg-amber-500" : "bg-[var(--ep-text-muted)]"}`} />
             ESP32 {status === "connected" ? "Connected" : status === "connecting" ? "Connecting" : "Disconnected"}
           </span>
@@ -46,7 +46,7 @@ export function ConfigurationView() {
             </div>
           </div>
 
-          {error && <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">{error}</p>}
+          {error && <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-700 ">{error}</p>}
 
           {tanks.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[var(--ep-line)] px-5 py-10 text-center">

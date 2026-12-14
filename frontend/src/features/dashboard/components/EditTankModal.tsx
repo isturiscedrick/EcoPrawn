@@ -336,7 +336,7 @@ export function EditTankModal({ tank, onClose, onSave }: EditTankModalProps) {
             ))}
 
             {error && (
-              <p role="alert" className="sm:col-span-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs font-medium text-rose-600 dark:text-rose-300">
+              <p role="alert" className="sm:col-span-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs font-medium text-rose-600 ">
                 {error}
               </p>
             )}

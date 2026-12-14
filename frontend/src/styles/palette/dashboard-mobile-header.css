@@ -76,10 +76,3 @@
     outline-offset: 3px !important;
   }
 }
-html.dark #site-header .ep-mobile-menu-toggle,
-html.dark .dashboard-shell .ep-dashboard-mobile-menu-toggle {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}

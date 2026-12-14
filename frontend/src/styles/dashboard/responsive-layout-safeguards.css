@@ -144,7 +144,7 @@
   color: var(--ep-status-info) !important;
 }
 
-/* Logout is a destructive account action: use the danger palette in both themes. */
+/* Logout remains visually distinct as a destructive account action. */
 .dashboard-shell .dashboard-logout-button {
   color: #b91c1c;
   background: transparent;
@@ -159,16 +159,6 @@
   outline: 2px solid #dc2626;
   outline-offset: 2px;
 }
-html.dark .dashboard-shell .dashboard-logout-button {
-  color: #fda4af;
-  background: transparent;
-  border-color: transparent;
-}
-html.dark .dashboard-shell .dashboard-logout-button:hover {
-  color: #fecdd3;
-  background: rgba(248, 113, 113, 0.14);
-  border-color: rgba(248, 113, 113, 0.28);
-}
 .dashboard-shell .dashboard-logout-confirm {
   color: #ffffff;
   background: #dc2626;
@@ -178,14 +168,4 @@ html.dark .dashboard-shell .dashboard-logout-button:hover {
   color: #ffffff;
   background: #b91c1c;
   border-color: #991b1b;
-}
-html.dark .dashboard-shell .dashboard-logout-confirm {
-  color: #ffffff;
-  background: #dc2626;
-  border: 1px solid #ef4444;
-}
-html.dark .dashboard-shell .dashboard-logout-confirm:hover:not(:disabled) {
-  color: #ffffff;
-  background: #b91c1c;
-  border-color: #f87171;
 }

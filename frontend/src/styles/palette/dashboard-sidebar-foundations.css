@@ -79,54 +79,6 @@ html:not(.dark)
 
 /* Refined public header in dark mode: make the whole chrome read as one
    intentional dark surface instead of leaving the nav/actions on light pills. */
-html.dark #site-header {
-  background: rgba(13, 35, 40, 0.94) !important;
-  background-color: #102328 !important;
-  border-bottom: 1px solid #285158 !important;
-  box-shadow: 0 8px 24px -20px rgba(0, 0, 0, 0.8) !important;
-}
-html.dark #site-header nav[aria-label="Primary navigation"] {
-  background: #142d33 !important;
-  border: 1px solid #285158 !important;
-  box-shadow: 0 8px 22px -18px rgba(0, 0, 0, 0.85) !important;
-}
-html.dark #site-header nav[aria-label="Primary navigation"] a {
-  color: #e8f4f2 !important;
-  -webkit-text-fill-color: #e8f4f2 !important;
-}
-html.dark #site-header nav[aria-label="Primary navigation"] a[aria-current="page"],
-html.dark #site-header nav[aria-label="Primary navigation"] a[aria-current="page"]:hover {
-  background: #45c5b3 !important;
-  border-color: #45c5b3 !important;
-  color: #092b31 !important;
-  -webkit-text-fill-color: #092b31 !important;
-  box-shadow: 0 4px 12px rgba(69, 197, 179, 0.24) !important;
-}
-html.dark #site-header nav[aria-label="Primary navigation"] a[aria-current="page"] :is(span, svg) {
-  color: #092b31 !important;
-  -webkit-text-fill-color: #092b31 !important;
-  stroke: #092b31 !important;
-  stroke-width: 2 !important;
-  filter: none;
-}
-html.dark #site-header .ep-cta-secondary {
-  background: #142d33 !important;
-  border-color: #36565c !important;
-  color: #f8fafc !important;
-}
-html.dark #site-header .ep-cta-secondary svg {
-  color: #f8fafc !important;
-  stroke: currentColor !important;
-}
-html.dark #site-header .ep-cta-primary {
-  background: #45c5b3 !important;
-  border-color: #45c5b3 !important;
-  color: #092b31 !important;
-}
-html.dark #site-header .ep-cta-primary svg {
-  color: #092b31 !important;
-  stroke: currentColor !important;
-}
 
 /* Dashboard sidebar refinement: clear grouping, softer profile tile and
    compact navigation rhythm. The selected item is a tinted row, not a solid
@@ -214,19 +166,6 @@ html:not(.dark)
   > span {
   background: rgba(8, 126, 139, 0.12) !important;
   color: #087e8b !important;
-}
-html.dark .dashboard-shell aside#dashboard-sidebar nav a[aria-current="page"] > span,
-html.dark .dashboard-shell aside#dashboard-sidebar nav a > span.dashboard-nav-active {
-  background: color-mix(in srgb, #45c5b3 14%, #102328) !important;
-  background-color: color-mix(in srgb, #45c5b3 14%, #102328) !important;
-  border: 1px solid rgba(69, 197, 179, 0.34) !important;
-  border-left: 3px solid #45c5b3 !important;
-  color: #e8f4f2 !important;
-}
-html.dark .dashboard-shell aside#dashboard-sidebar nav a[aria-current="page"] > span *,
-html.dark .dashboard-shell aside#dashboard-sidebar nav a > span.dashboard-nav-active * {
-  color: #e8f4f2 !important;
-  -webkit-text-fill-color: #e8f4f2 !important;
 }
 .dashboard-shell aside#dashboard-sidebar > div:last-child a,
 .dashboard-shell aside#dashboard-sidebar > div:last-child button {
@@ -411,49 +350,4 @@ html.dark .dashboard-shell aside#dashboard-sidebar nav a > span.dashboard-nav-ac
       transform 0.18s ease,
       box-shadow 0.18s ease;
   }
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar {
-  background: #102328 !important;
-  border-right-color: #294c53 !important;
-  box-shadow: 10px 0 34px -28px rgba(0, 0, 0, 0.78);
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar > div:first-child button:hover {
-  border-color: #31535a;
-  background: #173239 !important;
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar > div:nth-child(2) a {
-  background: #132a30 !important;
-  border-color: #294c53 !important;
-  box-shadow: none;
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar > div:nth-child(2) a:hover {
-  background: #173239 !important;
-  border-color: #365e65 !important;
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar nav > a:not([aria-current="page"]):hover > span {
-  background: #173239 !important;
-  border-color: #294c53 !important;
-  color: #70d7c8 !important;
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar > div:last-child {
-  background: #0c1d22 !important;
-  border-top-color: #294c53 !important;
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar .dashboard-logout-button {
-  background: transparent !important;
-  border-color: transparent !important;
-  color: #fda4af !important;
-}
-
-html.dark .dashboard-shell aside#dashboard-sidebar .dashboard-logout-button:hover {
-  border-color: rgba(248, 113, 113, 0.28) !important;
-  background: rgba(248, 113, 113, 0.14) !important;
-  color: #fecdd3 !important;
 }

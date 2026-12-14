@@ -34,17 +34,22 @@ function HomeScrollReset() {
   });
 
   useEffect(() => {
-    const lightModeOnlyPaths = new Set(["/", "/about", "/contact", "/login"]);
-    let savedTheme = "light";
-    try {
-      savedTheme = window.localStorage.getItem("ep-dashboard-theme") ?? "light";
-    } catch {
-      savedTheme = "light";
+    const isDashboardPath = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+    if (isDashboardPath) {
+      document.documentElement.classList.remove("dark");
+    } else {
+      const lightModeOnlyPaths = new Set(["/", "/about", "/contact", "/login"]);
+      let savedTheme = "light";
+      try {
+        savedTheme = window.localStorage.getItem("ep-dashboard-theme") ?? "light";
+      } catch {
+        savedTheme = "light";
+      }
+      document.documentElement.classList.toggle(
+        "dark",
+        !lightModeOnlyPaths.has(pathname) && savedTheme === "dark",
+      );
     }
-    document.documentElement.classList.toggle(
-      "dark",
-      !lightModeOnlyPaths.has(pathname) && savedTheme === "dark",
-    );
 
     if (pathname !== "/") return;
 
@@ -70,6 +75,13 @@ function Root() {
           dangerouslySetInnerHTML={{
             __html: `
               (function () {
+                var pathname = window.location.pathname;
+                var isDashboardPath =
+                  pathname === "/dashboard" || pathname.indexOf("/dashboard/") === 0;
+                if (isDashboardPath) {
+                  document.documentElement.classList.remove("dark");
+                  return;
+                }
                 try {
                   var migrationKey = "ep-light-mode-default-v1";
                   if (localStorage.getItem(migrationKey) !== "done") {
@@ -79,7 +91,7 @@ function Root() {
                   var saved = localStorage.getItem("ep-dashboard-theme");
                   var lightModeOnlyPaths = ["/", "/about", "/contact", "/login"];
                   var isLightModeOnlyPage =
-                    lightModeOnlyPaths.indexOf(window.location.pathname) !== -1;
+                    lightModeOnlyPaths.indexOf(pathname) !== -1;
                   document.documentElement.classList.toggle(
                     "dark",
                     !isLightModeOnlyPage && saved === "dark"

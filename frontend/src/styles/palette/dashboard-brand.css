@@ -15,19 +15,6 @@
   --ep-on-accent: var(--ep-color-on-accent);
   --ep-brand-primary: var(--ep-color-brand-primary);
 }
-html.dark {
-  --primary: var(--ep-color-brand-primary);
-  --primary-foreground: var(--ep-color-on-accent);
-  --accent: var(--ep-color-brand-primary);
-  --accent-foreground: var(--ep-color-on-accent);
-  --ring: var(--ep-color-brand-primary);
-  --sidebar-primary: var(--ep-color-brand-primary);
-  --sidebar-ring: var(--ep-color-brand-primary);
-  --ep-accent: var(--ep-color-brand-primary);
-  --ep-accent-hover: var(--ep-color-brand-hover);
-  --ep-on-accent: var(--ep-color-on-accent);
-  --ep-brand-primary: var(--ep-color-brand-primary);
-}
 
 /* Dashboard pages share the same brand tokens and active navigation treatment. */
 .dashboard-shell {
@@ -38,15 +25,6 @@ html.dark {
   --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 12%, transparent);
   --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 7%, transparent);
   --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 22%, transparent);
-}
-html.dark .dashboard-shell {
-  --ep-brand-primary: var(--ep-color-brand-primary);
-  --ep-accent: var(--ep-color-brand-primary);
-  --ep-accent-hover: var(--ep-color-brand-hover);
-  --ep-on-accent: var(--ep-color-on-accent);
-  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 15%, transparent);
-  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 8%, transparent);
-  --ep-brand-glow: color-mix(in srgb, var(--ep-color-brand-primary) 20%, transparent);
 }
 .dashboard-shell :is(button, a, [role="button"]):focus-visible {
   outline: 2px solid var(--ep-accent) !important;
@@ -91,10 +69,4 @@ html.dark .dashboard-shell {
   --ep-accent-hover: var(--ep-color-brand-hover) !important;
   --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 14%, transparent) !important;
   --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 8%, transparent) !important;
-}
-html.dark .dashboard-shell {
-  --ep-accent: var(--ep-color-brand-primary) !important;
-  --ep-accent-hover: var(--ep-color-brand-hover) !important;
-  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 16%, transparent) !important;
-  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 9%, transparent) !important;
 }

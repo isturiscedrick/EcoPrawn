@@ -98,10 +98,6 @@
 .dashboard-shell .dashboard-trend-chart {
   background-color: var(--ep-tint);
 }
-html.dark .dashboard-shell .dashboard-panel,
-html.dark .dashboard-shell .dashboard-kpi {
-  box-shadow: 0 16px 38px -30px rgba(0, 0, 0, 0.62);
-}
 @media (max-width: 767px) {
   .dashboard-shell .dashboard-panel,
   .dashboard-shell .dashboard-kpi,

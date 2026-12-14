@@ -88,7 +88,7 @@ export function ProfileEditForm() {
               </button>
             )}
           </div>
-          {imageError && <p className="w-full text-sm text-rose-600 dark:text-rose-300" role="alert">{imageError}</p>}
+          {imageError && <p className="w-full text-sm text-rose-600 " role="alert">{imageError}</p>}
         </div>
         <label className="text-sm font-semibold">
           <span className="mb-1.5 block">Display name</span>

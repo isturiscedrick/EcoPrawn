@@ -56,7 +56,7 @@ function NavTooltip({
             <span
               className={`rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
                 badgeVariant === "ai"
-                  ? "bg-gradient-to-r from-teal-500/20 to-emerald-500/20 text-teal-600 dark:text-teal-300 border border-teal-500/35"
+                  ? "bg-gradient-to-r from-teal-500/20 to-emerald-500/20 text-teal-600  border border-teal-500/35"
                   : badgeVariant === "alert"
                   ? "bg-rose-500 text-white"
                   : "bg-[var(--ep-tint)] text-[var(--ep-primary)]"
@@ -152,7 +152,7 @@ export function SidebarNavItem({
                 routeActive
                   ? "bg-[var(--ep-accent-tint)] text-[var(--ep-primary)] shadow-2xs"
                   : isAi
-                  ? "bg-gradient-to-br from-teal-500/20 to-emerald-500/20 text-teal-600 dark:text-teal-400 group-hover:scale-105"
+                  ? "bg-gradient-to-br from-teal-500/20 to-emerald-500/20 text-teal-600  group-hover:scale-105"
                   : "group-hover:scale-105"
               }`}
             >
@@ -216,7 +216,7 @@ export function SidebarNavItem({
                 <span
                   className={`ml-auto flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-tight transition-all ${
                     badgeVariant === "ai"
-                      ? "border border-teal-500/35 bg-gradient-to-r from-teal-500/15 to-emerald-500/15 text-teal-600 dark:text-teal-300 shadow-2xs"
+                      ? "border border-teal-500/35 bg-gradient-to-r from-teal-500/15 to-emerald-500/15 text-teal-600  shadow-2xs"
                       : badgeVariant === "alert"
                       ? "bg-rose-500 text-white font-bold leading-none px-1.5 py-0.5 rounded-full shadow-2xs"
                       : "bg-[var(--ep-tint)] text-[var(--ep-text-muted)] group-hover:text-[var(--ep-primary)]"

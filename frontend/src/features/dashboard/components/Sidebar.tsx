@@ -319,7 +319,7 @@ export function Sidebar({
           aria-hidden="true"
           data-state={mobileOpen ? "open" : "closed"}
           onClick={closeDrawer}
-          className={`fixed inset-0 z-[80] bg-[rgba(8,30,34,0.55)] backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none dark:bg-[rgba(0,0,0,0.72)] ${
+          className={`fixed inset-0 z-[80] bg-[rgba(8,30,34,0.55)] backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none  ${
             mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         />

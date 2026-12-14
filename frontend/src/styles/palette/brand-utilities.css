@@ -260,49 +260,17 @@ html.dark .ep-logo .ep-logo-text {
   background: var(--ep-color-background) !important;
   color: var(--ep-color-text);
 }
-html.dark .dashboard-shell {
-  --ep-brand-primary: var(--ep-color-brand-primary);
-  --ep-accent: var(--ep-color-brand-primary);
-  --ep-accent-hover: var(--ep-color-brand-hover);
-  --ep-primary: var(--ep-color-text);
-  --ep-primary-soft: var(--ep-color-text-secondary);
-  --ep-secondary: var(--ep-color-text-secondary);
-  --ep-text: var(--ep-color-text);
-  --ep-text-muted: var(--ep-color-text-secondary);
-  --ep-on-accent: #092b31;
-  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 14%, transparent);
-  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 8%, transparent);
-  --ep-bg: var(--ep-color-background);
-  --ep-surface: var(--ep-color-surface);
-  --ep-tint: var(--ep-color-surface-secondary);
-  --ep-line: var(--ep-color-border);
-  --ep-status-success: var(--ep-color-status-success);
-  --ep-status-warning: var(--ep-color-status-warning);
-  --ep-status-danger: var(--ep-color-status-critical);
-  background: var(--ep-color-background) !important;
-  color: var(--ep-color-text);
-}
 .dashboard-shell aside,
 html:not(.dark) .dashboard-shell aside {
   background: #ffffff !important;
   color: #173b46 !important;
   border-color: #dbe2ea !important;
 }
-html.dark .dashboard-shell aside {
-  background: #102328 !important;
-  color: #e8f4f2 !important;
-  border-color: #285158 !important;
-}
 .dashboard-shell .dashboard-nav-active,
 html:not(.dark) .dashboard-shell .dashboard-nav-active {
   background: #087e8b !important;
   border-color: #087e8b !important;
   color: #ffffff !important;
-}
-html.dark .dashboard-shell .dashboard-nav-active {
-  background: #45c5b3 !important;
-  border-color: #45c5b3 !important;
-  color: #092b31 !important;
 }
 .dashboard-shell .dashboard-panel,
 .dashboard-shell .dashboard-kpi,

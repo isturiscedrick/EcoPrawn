@@ -88,26 +88,6 @@ html.dark .ep-auth-modal button:has(> svg[viewBox="0 0 48 48"]):hover {
   --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 7%, transparent) !important;
   --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 9%, transparent) !important;
 }
-html.dark .dashboard-shell {
-  --ep-brand-primary: var(--ep-color-brand-primary) !important;
-  --ep-primary: var(--ep-color-text);
-  --ep-primary-soft: var(--ep-color-text-secondary);
-  --ep-secondary: var(--ep-color-brand-hover) !important;
-  --ep-accent: var(--ep-color-brand-primary) !important;
-  --ep-accent-hover: var(--ep-color-brand-hover) !important;
-  --ep-on-accent: var(--ep-color-on-accent) !important;
-  --ep-accent-tint-soft: color-mix(in srgb, var(--ep-color-brand-primary) 8%, transparent) !important;
-  --ep-accent-tint: color-mix(in srgb, var(--ep-color-brand-primary) 10%, transparent) !important;
-}
-html.dark .dashboard-shell aside,
-html.dark .dashboard-shell aside#dashboard-sidebar {
-  background: #102328 !important;
-  border-color: #285158 !important;
-  color: #e8f4f2 !important;
-}
-html.dark .dashboard-shell aside .bg-\[var\(--ep-bg\)\] {
-  background-color: #0b171b !important;
-}
 .dashboard-shell
   :is([class*="text-blue-"], [class*="text-indigo-"], [class*="text-sky-"], [class*="text-cyan-"]) {
   color: var(--ep-accent) !important;
@@ -124,11 +104,6 @@ html.dark .dashboard-shell aside .bg-\[var\(--ep-bg\)\] {
 .dashboard-shell
   :is([class*="bg-blue-"], [class*="bg-indigo-"], [class*="bg-sky-"], [class*="bg-cyan-"]) {
   background-color: color-mix(in srgb, var(--ep-accent) 10%, var(--ep-surface)) !important;
-}
-html.dark
-  .dashboard-shell
-  :is([class*="bg-blue-"], [class*="bg-indigo-"], [class*="bg-sky-"], [class*="bg-cyan-"]) {
-  background-color: color-mix(in srgb, var(--ep-accent) 16%, var(--ep-surface)) !important;
 }
 .dashboard-shell .bg-\[\#4b8db8\] {
   background-color: var(--ep-accent) !important;

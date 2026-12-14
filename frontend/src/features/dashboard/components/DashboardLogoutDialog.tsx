@@ -30,11 +30,11 @@ export function DashboardLogoutDialog({
         <div
           aria-hidden="true"
           onClick={onCancel}
-          className="absolute inset-0 bg-slate-950/60 backdrop-blur-md dark:bg-black/80"
+          className="absolute inset-0 bg-slate-950/60 backdrop-blur-md "
         />
         <div ref={dialogRef} tabIndex={-1} className="dashboard-confirm-panel ep-pop-in relative z-10 w-full max-w-[390px] rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 text-[var(--ep-text)] shadow-2xl outline-none">
           <div className="mb-4 flex items-center gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-500/25 bg-red-500/10 text-red-600 dark:text-red-400">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-500/25 bg-red-500/10 text-red-600 ">
               <LogoutIcon className="h-5 w-5" />
             </span>
             <h2
@@ -48,7 +48,7 @@ export function DashboardLogoutDialog({
             You will need to sign in again with your credentials to access the facility dashboard.
           </p>
           {error && (
-            <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs font-medium text-red-700 dark:text-red-300">
+            <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs font-medium text-red-700 ">
               {error}
             </p>
           )}

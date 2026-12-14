@@ -79,11 +79,11 @@ function Field({
         {...inputProps}
       />
       {error ? (
-        <p id={errorId} role="alert" className="mt-1 text-[11px] font-medium leading-tight text-rose-600 dark:text-rose-400">
+        <p id={errorId} role="alert" className="mt-1 text-[11px] font-medium leading-tight text-rose-600 ">
           {error}
         </p>
       ) : hint ? (
-        <p className={`mt-1 text-[11px] leading-tight ${warn ? "font-medium text-amber-600 dark:text-amber-400" : "text-[var(--ep-text-muted)]"}`}>
+        <p className={`mt-1 text-[11px] leading-tight ${warn ? "font-medium text-amber-600 " : "text-[var(--ep-text-muted)]"}`}>
           {hint}
         </p>
       ) : null}
@@ -274,7 +274,7 @@ export function AddTankModal({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="absolute inset-0 bg-slate-950/60 backdrop-blur-md dark:bg-black/80"
+        className="absolute inset-0 bg-slate-950/60 backdrop-blur-md "
       />
 
       <div
@@ -317,7 +317,7 @@ export function AddTankModal({
         <form onSubmit={handleSubmit} onInput={() => setFormError(null)} noValidate className="flex min-h-0 flex-1 flex-col">
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-3.5 sm:space-y-4 sm:px-7 sm:py-5">
             {formError && (
-              <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300">
+              <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-700 ">
                 {formError}
               </p>
             )}
@@ -422,8 +422,8 @@ export function AddTankModal({
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                     anyWaterWarn
-                      ? "border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                      : "border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                      ? "border border-amber-500/30 bg-amber-500/10 text-amber-700 "
+                      : "border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 "
                   }`}
                 >
                   <span className={`h-1.5 w-1.5 rounded-full ${anyWaterWarn ? "bg-amber-500" : "bg-emerald-500"}`} />

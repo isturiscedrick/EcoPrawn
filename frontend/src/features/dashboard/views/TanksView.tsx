@@ -91,7 +91,7 @@ export function TanksView() {
       </section>
 
       {(error || actionError) && (
-        <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-700 dark:text-rose-300">
+        <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-sm text-rose-700 ">
           {actionError || error}
         </p>
       )}
@@ -196,7 +196,7 @@ export function TanksView() {
                           </div>
                         </th>
                         <td className="px-4 py-4">
-                          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${tank.status === "ok" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/10 text-amber-700 dark:text-amber-300"}`}>
+                          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${tank.status === "ok" ? "bg-emerald-500/10 text-emerald-700 " : "bg-amber-500/10 text-amber-700 "}`}>
                             <span className={`h-1.5 w-1.5 rounded-full ${tank.status === "ok" ? "bg-emerald-500" : "bg-amber-500"}`} />
                             {tank.status === "ok" ? "Healthy" : "Attention"}
                           </span>
@@ -207,7 +207,7 @@ export function TanksView() {
                           {tank.hasWaterReadings ? `${tank.temperature.toFixed(1)} °C · pH ${tank.ph.toFixed(1)}` : "—"}
                         </td>
                         <td className="px-4 py-4">
-                          <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${isConnected ? "text-emerald-700 dark:text-emerald-300" : "text-[var(--ep-text-muted)]"}`}>
+                          <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${isConnected ? "text-emerald-700 " : "text-[var(--ep-text-muted)]"}`}>
                             <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? "bg-emerald-500" : "bg-slate-400"}`} />
                             {isConnected ? "Connected" : "Offline"}
                           </span>

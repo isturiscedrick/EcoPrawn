@@ -83,7 +83,7 @@ function ActivityPage() {
           <div className="divide-y divide-[var(--ep-line)]">
             {visibleItems.map(item => (
               <div key={item.key} className="flex flex-col gap-2 py-4 first:pt-0 sm:flex-row sm:items-start sm:gap-4">
-                <span className={`inline-flex w-fit shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${item.entity === "User" ? "bg-sky-500/10 text-sky-600 dark:text-sky-300" : "bg-[var(--ep-tint)] text-[var(--ep-text-muted)]"}`}>{item.entity}</span>
+                <span className={`inline-flex w-fit shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${item.entity === "User" ? "bg-sky-500/10 text-sky-600 " : "bg-[var(--ep-tint)] text-[var(--ep-text-muted)]"}`}>{item.entity}</span>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-semibold text-[var(--ep-text)]">{item.action}</div>
                   <div className="mt-0.5 text-xs font-medium text-[var(--ep-text-muted)]">{item.target}</div>

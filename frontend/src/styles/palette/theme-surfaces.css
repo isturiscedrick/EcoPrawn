@@ -83,7 +83,6 @@ html.dark body,
 html.dark body.ecoprawn-root,
 html.dark #root,
 html.dark .ecoprawn-root,
-html.dark .dashboard-shell,
 html.dark .ep-landing,
 html.dark .ep-about-page,
 html.dark .ep-contact-page {
@@ -106,13 +105,6 @@ html.dark .ep-contact-page {
 .ep-about-page :is([data-surface], .ep-content-card),
 .ep-contact-page :is([data-surface], .ep-content-card) {
   border-color: var(--ep-page-border);
-}
-html.dark
-  .dashboard-shell
-  :is(.dashboard-panel, .dashboard-kpi, .dashboard-tank-snapshot, .dashboard-hover),
-html.dark .dashboard-shell main :is(.rounded-xl.border, .rounded-2xl.border) {
-  background-color: var(--ep-page-surface) !important;
-  border-color: var(--ep-page-border) !important;
 }
 
 /* Public and authenticated headers share the same tinted, translucent surface. */
@@ -153,10 +145,6 @@ html.dark #site-header {
 .dashboard-shell aside nav a:not(.dashboard-nav-active):hover {
   background: color-mix(in srgb, var(--ep-accent) 8%, var(--ep-sidebar-bg)) !important;
   color: var(--ep-accent-hover) !important;
-}
-html.dark .dashboard-shell aside nav a:not(.dashboard-nav-active):hover {
-  background: color-mix(in srgb, var(--ep-accent) 12%, var(--ep-sidebar-bg)) !important;
-  color: #70d7c8 !important;
 }
 .ep-mobile-dashboard-drawer,
 .ep-mobile-site-drawer {
@@ -227,12 +215,6 @@ html.dark footer[data-site-footer] nav a:hover {
 }
 .dashboard-shell .dashboard-nav-active .dashboard-nav-active-dot {
   background: var(--ep-accent) !important;
-}
-html.dark .dashboard-shell .dashboard-nav-active,
-html.dark .dashboard-shell .dashboard-nav-active:hover {
-  background: color-mix(in srgb, var(--ep-accent) 16%, var(--ep-sidebar-bg)) !important;
-  border-color: color-mix(in srgb, var(--ep-accent) 42%, var(--ep-page-border)) !important;
-  color: var(--ep-page-text) !important;
 }
 
 /* Last-mile polish: map remaining legacy utility accents to the same Ocean Teal system. */

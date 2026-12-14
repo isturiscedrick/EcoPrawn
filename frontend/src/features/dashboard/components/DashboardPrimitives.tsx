@@ -140,7 +140,7 @@ export function DashboardModalShell({
   dialogRef,
   layerClassName = "z-[110]",
   panelClassName = "p-6 sm:p-8",
-  backdropClassName = "bg-slate-950/60 backdrop-blur-md dark:bg-black/75",
+  backdropClassName = "bg-slate-950/60 backdrop-blur-md ",
   backdropLabel = "Close dialog",
   backdropTabIndex,
   backdropDisabled = false,

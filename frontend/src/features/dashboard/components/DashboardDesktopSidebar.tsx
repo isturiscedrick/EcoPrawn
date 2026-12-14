@@ -308,7 +308,7 @@ export function DashboardDesktopSidebar({
 
         {collapsed && hoveredLogout && (
           <SidebarTooltip targetRef={logoutRef}>
-            <span className="font-semibold text-red-600 dark:text-red-400">Log out</span>
+            <span className="font-semibold text-red-600 ">Log out</span>
           </SidebarTooltip>
         )}
 
