@@ -26,20 +26,6 @@
     font-size: 9px;
     line-height: 1.35;
   }
-  .ep-business-landing .ep-illustration-strip {
-    min-height: 0;
-    padding: 0.85rem 1rem;
-  }
-  .ep-business-landing .ep-illustration-strip > div {
-    gap: 0.15rem;
-  }
-  .ep-business-landing .ep-illustration-strip > div > div:first-child {
-    max-width: 24rem;
-  }
-  .ep-business-landing .ep-illustration-strip > div > :last-child {
-    width: min(100%, 15rem);
-    max-height: 7rem;
-  }
   .ep-business-landing .ep-stats-panel {
     gap: 0.5rem;
     padding: 0.6rem;
@@ -102,10 +88,6 @@
   .ep-about-page .ep-about-journey > div {
     min-width: 0;
   }
-  .ep-about-page .ep-about-workflow-illustration {
-    max-width: 100%;
-    margin-block: 0.5rem 1rem;
-  }
   .ep-about-page #scope article {
     padding: 1.15rem;
     border-radius: 1.1rem;
@@ -150,11 +132,6 @@
   }
   .ep-contact-page [data-contact-form] form button {
     min-height: 3rem;
-  }
-  .ep-contact-page .ep-contact-visuals {
-    min-height: 6.5rem;
-    max-height: 8rem;
-    overflow: hidden;
   }
 
   /* Prevent anchored section headings from hiding behind the sticky chrome. */

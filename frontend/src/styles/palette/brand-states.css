@@ -102,18 +102,6 @@ footer[data-site-footer] nav a:hover,
 
 /* Hero sections, animated accents, progress fills, charts and decorative rings. */
 :is(.ep-landing, .ep-about-page, .ep-contact-page, .dashboard-shell)
-  :is(
-    [data-hero-accent],
-    [data-brand-accent],
-    .ep-hero-accent,
-    .ep-pulse-dot,
-    .ep-probe-pulse,
-    .ep-about-orbit-c,
-    .ep-contact-signal-ring-three
-  ) {
-  border-color: var(--ep-accent);
-}
-:is(.ep-landing, .ep-about-page, .ep-contact-page, .dashboard-shell)
   :is([data-hero-accent], [data-brand-accent], .ep-hero-accent) {
   color: var(--ep-accent);
 }

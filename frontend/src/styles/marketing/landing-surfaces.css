@@ -73,18 +73,6 @@ html.dark .ep-business-landing {
 .ep-business-landing #readings [data-reading] {
   border-radius: var(--ep-card-radius);
 }
-.ep-business-landing #dashboard-preview .ep-dashboard-preview-window {
-  border: 1px solid var(--ep-card-border);
-  border-radius: 1.5rem;
-  box-shadow:
-    0 30px 76px -46px rgba(15, 23, 42, 0.42),
-    0 0 0 1px color-mix(in srgb, var(--ep-accent) 5%, transparent);
-}
-html.dark .ep-business-landing #dashboard-preview .ep-dashboard-preview-window {
-  box-shadow:
-    0 34px 84px -48px rgba(0, 0, 0, 0.82),
-    0 0 0 1px color-mix(in srgb, var(--ep-accent) 12%, transparent);
-}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .ep-business-landing .ep-business-capabilities [data-business-card]:hover,
   .ep-business-landing #process [data-process-track] > li:hover,

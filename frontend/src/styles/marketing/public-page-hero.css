@@ -536,14 +536,6 @@ html:not(.dark) :is(.ep-business-landing, .ep-about-page, .ep-contact-page)
     min-height: 280px;
     max-height: 340px;
   }
-
-  .ep-about-page .ep-about-orbit-visual {
-    max-width: 380px;
-  }
-
-  .ep-contact-page .ep-contact-visuals {
-    max-width: 560px;
-  }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {

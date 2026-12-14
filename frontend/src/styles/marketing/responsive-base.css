@@ -123,9 +123,6 @@
   .ep-business-landing #dashboard-preview > div {
     gap: 1.75rem;
   }
-  .ep-business-landing .ep-dashboard-preview-window {
-    border-radius: 1.1rem;
-  }
   .ep-business-landing .ep-preview-tab-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -172,11 +169,6 @@
   }
 
   /* About: keep objective panels phone-native. */
-  .ep-about-page .ep-about-orbit-visual {
-    transform: scale(0.86);
-    transform-origin: center;
-    margin-block: -1.5rem;
-  }
   .ep-about-page section#objectives,
   .ep-about-page section#systems,
   .ep-about-page section#scope {
@@ -204,13 +196,6 @@
   }
 
   /* Contact: keep the illustration supportive and put the form in the flow. */
-  .ep-contact-page .ep-contact-visuals {
-    min-height: 8rem;
-    justify-content: center;
-  }
-  .ep-contact-page .ep-contact-visuals .ep-page-illustration {
-    width: min(65%, 12rem);
-  }
   .ep-contact-page main > section:last-child {
     padding-block: 3.25rem;
   }

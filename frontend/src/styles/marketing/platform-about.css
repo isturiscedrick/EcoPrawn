@@ -13,19 +13,6 @@
 .ep-business-landing .ep-inside-platform [data-reveal] > div:first-child {
   color: var(--ep-text-muted) !important;
 }
-.ep-business-landing .ep-inside-platform .ep-dashboard-preview-window {
-  border-color: var(--ep-line) !important;
-  background: var(--ep-surface) !important;
-}
-.ep-business-landing .ep-inside-platform .ep-dashboard-preview-window :is(p, strong, span) {
-  color: inherit;
-}
-.ep-business-landing
-  .ep-inside-platform
-  .ep-dashboard-preview-window
-  :is(.text-xs, .text-\[10px\]) {
-  color: var(--ep-text-muted);
-}
 html:not(.dark) .ep-business-landing #readings.ep-readings-section .ep-readings-title {
   color: #111827 !important;
   -webkit-text-fill-color: #111827 !important;

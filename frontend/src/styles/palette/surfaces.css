@@ -199,24 +199,6 @@ html.dark :is(.ep-landing, .ep-about-page, .ep-contact-page) [class*="bg-sky-"] 
 }
 
 /* Explicit section and card surfaces called out in the visual review. */
-.ep-business-landing .ep-illustration-strip {
-  background-image:
-    radial-gradient(
-      ellipse at 82% 50%,
-      color-mix(in srgb, var(--ep-accent) 10%, transparent),
-      transparent 36%
-    ),
-    linear-gradient(
-      105deg,
-      color-mix(in srgb, var(--ep-tint) 92%, var(--ep-surface)),
-      var(--ep-tint)
-    ) !important;
-}
-html.dark .ep-business-landing .ep-illustration-strip {
-  background-image:
-    radial-gradient(ellipse at 82% 50%, rgba(69, 197, 179, 0.13), transparent 36%),
-    linear-gradient(105deg, #153a3e, #0b2c34) !important;
-}
 .ep-business-landing .ep-hero-monitor-panel {
   background:
     radial-gradient(ellipse at 88% 0%, rgba(8, 126, 139, 0.2), transparent 48%),

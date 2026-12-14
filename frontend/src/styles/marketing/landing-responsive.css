@@ -78,11 +78,6 @@
     font-size: 1.4rem;
     line-height: 1.2;
   }
-  .ep-business-landing #dashboard-preview .ep-dashboard-preview-window {
-    width: 100%;
-    min-width: 0;
-    border-radius: 1rem;
-  }
   .ep-business-landing #dashboard-preview [data-preview-kpis] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
@@ -118,8 +113,7 @@
     padding: 1.1rem;
   }
   .ep-business-landing #process [data-process-track] > li,
-  .ep-business-landing .ep-business-capabilities [data-business-card],
-  .ep-business-landing #dashboard-preview .ep-dashboard-preview-window {
+  .ep-business-landing .ep-business-capabilities [data-business-card] {
     max-width: 100%;
   }
 }
@@ -132,10 +126,6 @@
   }
   .ep-business-landing #dashboard-preview [data-preview-kpis] {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .ep-business-landing #dashboard-preview .ep-dashboard-preview-window > div:first-child {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -210,14 +200,8 @@
   .ep-business-landing #dashboard-preview > div {
     gap: 2rem;
   }
-  .ep-business-landing #dashboard-preview .ep-dashboard-preview-window {
-    width: 100%;
-  }
 }
 @media (min-width: 640px) and (max-width: 899px) {
-  .ep-business-landing #dashboard-preview .ep-dashboard-preview-window > div:nth-child(3) {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (min-width: 1024px) {
   .ep-business-landing .ep-aquaculture-hero .ep-field-hero {

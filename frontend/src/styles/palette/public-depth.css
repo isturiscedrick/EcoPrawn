@@ -111,31 +111,6 @@ html.dark .ep-business-landing .ep-cloudnexus-metric {
     var(--ep-surface)
   ) !important;
 }
-.ep-business-landing .ep-illustration-strip {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(
-      ellipse at 84% 50%,
-      color-mix(in srgb, var(--ep-accent) 12%, transparent),
-      transparent 34%
-    ),
-    linear-gradient(105deg, var(--ep-tint), var(--ep-surface)) !important;
-}
-html.dark .ep-business-landing .ep-illustration-strip {
-  background:
-    radial-gradient(
-      ellipse at 84% 50%,
-      color-mix(in srgb, var(--ep-accent) 14%, transparent),
-      transparent 34%
-    ),
-    linear-gradient(105deg, #153a3e, #102328) !important;
-}
-
-
-.ep-about-page .ep-about-orbit-visual {
-  filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--ep-accent) 15%, transparent));
-}
 .ep-about-page #objectives article,
 .ep-about-page #scope article,
 .ep-about-page .ep-about-journey-card {
@@ -265,30 +240,6 @@ html.dark
 }
 
 /* Mission graphic: add a soft focal glow and clearer hierarchy to its labels. */
-.ep-about-page .ep-about-orbit-visual::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 62%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--ep-accent) 19%, transparent),
-    transparent 72%
-  );
-  filter: blur(12px);
-  pointer-events: none;
-}
-.ep-about-page .ep-about-orbit-c {
-  border-color: color-mix(in srgb, var(--ep-accent) 62%, white);
-  box-shadow:
-    0 0 28px color-mix(in srgb, var(--ep-accent) 18%, transparent),
-    inset 0 0 24px color-mix(in srgb, var(--ep-accent) 9%, transparent);
-}
-.ep-about-page .ep-about-orbit-core {
-  animation: ep-about-core-glow 4.2s ease-in-out infinite;
-}
 @keyframes ep-about-core-glow {
   0%,
   100% {
@@ -305,7 +256,4 @@ html.dark
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ep-about-page .ep-about-orbit-core {
-    animation: none !important;
-  }
 }
