@@ -38,3 +38,41 @@ export const features = [
     ],
   },
 ];
+
+export const inScope: { title: string; body: string }[] = [
+  {
+    title: "Water monitoring",
+    body: "Dissolved oxygen, pH, temperature, salinity, and water level are checked against configured thresholds.",
+  },
+  {
+    title: "Camera assessment",
+    body: "An overhead camera estimates shrimp size and weight from qualified captures on a scale-marked tray.",
+  },
+  {
+    title: "Precision feeding",
+    body: "Feeding uses approved schedules, daily caps, dispensing records, and a manual pause.",
+  },
+  {
+    title: "Controlled water exchange",
+    body: "Collected water is routed to holding or irrigation.",
+  },
+];
+
+export const outOfScope: { title: string; body: string }[] = [
+  {
+    title: "Biomass without a stock count",
+    body: "Biomass estimates require an approved stock count.",
+  },
+  {
+    title: "Wetland and mangrove trials",
+    body: "These trials are deferred, and discharge safety must be tested first.",
+  },
+  {
+    title: "Proven waste savings",
+    body: "Feed-waste savings remain unproven.",
+  },
+  {
+    title: "Forecast-driven control",
+    body: "Forecasts are advisory only; they do not control feeding or aeration.",
+  },
+];
