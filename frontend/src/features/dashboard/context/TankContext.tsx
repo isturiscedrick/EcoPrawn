@@ -3,6 +3,7 @@ import {
   useContext,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -10,7 +11,6 @@ import {
 import type { DashboardData } from "@/types/api";
 import { parseDashboardResponse, parseTankMutationResponse } from "../lib/validate-response";
 import {
-  computeTankStatus,
   isValidNewTank,
   isValidTankId,
   isValidTankPatch,
@@ -18,6 +18,19 @@ import {
   type NewTankInput,
   type Tank,
 } from "../lib/tank-model";
+import {
+  addOptimisticTankData,
+  appendTank,
+  buildOptimisticTank,
+  confirmTankData,
+  createTempTankId,
+  dropTankFromTrend,
+  removeTankById,
+  replaceTempTank,
+  restoreTankAt,
+  undoOptimisticTankData,
+  type CreatedScan,
+} from "../lib/tank-optimistic";
 
 export type { NewTankInput, Tank } from "../lib/tank-model";
 
@@ -31,6 +44,7 @@ const empty: DashboardData = {
   alertsLog: [],
   resolvedAlerts: 0,
 };
+
 interface TankContextValue extends DashboardData {
   tanks: Tank[];
   isDbConnected: boolean;
@@ -43,7 +57,15 @@ interface TankContextValue extends DashboardData {
   refreshTanks: () => Promise<void>;
   isRefreshing: boolean;
 }
+
+interface MutateOptions {
+  /** Applies the optimistic change and returns a function that undoes it. */
+  onOptimistic?: () => () => void;
+  onSuccess?: (payload: unknown) => void;
+}
+
 const TankContext = createContext<TankContextValue | null>(null);
+
 export function TankProvider({ children }: { children: ReactNode }) {
   const [tanks, setTanks] = useState<Tank[]>([]);
   const [data, setData] = useState(empty);
@@ -56,6 +78,7 @@ export function TankProvider({ children }: { children: ReactNode }) {
   const pendingMutations = useRef(0);
   const mounted = useRef(true);
   const controller = useRef<AbortController | null>(null);
+
   const refreshTanks = useCallback(async (force = false) => {
     if (pendingMutations.current > 0 && !force) return;
     if (refreshing.current) {
@@ -94,6 +117,7 @@ export function TankProvider({ children }: { children: ReactNode }) {
       if (mounted.current && !request.signal.aborted) setLoading(false);
     }
   }, []);
+
   useEffect(() => {
     mounted.current = true;
     void refreshTanks();
@@ -112,51 +136,53 @@ export function TankProvider({ children }: { children: ReactNode }) {
       refreshing.current = false;
     };
   }, [refreshTanks]);
-  async function mutate(
-    url: string,
-    method: string,
-    body?: unknown,
-    options?: {
-      onOptimistic?: () => () => void;
-      onSuccess?: (payload: unknown) => void;
-    },
-  ): Promise<boolean> {
-    controller.current?.abort();
-    refreshing.current = false;
-    pendingMutations.current += 1;
-    const rollback = mounted.current ? options?.onOptimistic?.() : undefined;
-    try {
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        ...(body ? { body: JSON.stringify(body) } : {}),
-      });
-      if (res.status === 401) {
-        rollback?.();
-        window.location.replace("/login?error=expired");
+
+  const mutate = useCallback(
+    async (
+      url: string,
+      method: string,
+      body?: unknown,
+      options?: MutateOptions,
+    ): Promise<boolean> => {
+      controller.current?.abort();
+      refreshing.current = false;
+      pendingMutations.current += 1;
+      const rollback = mounted.current ? options?.onOptimistic?.() : undefined;
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          ...(body ? { body: JSON.stringify(body) } : {}),
+        });
+        if (res.status === 401) {
+          rollback?.();
+          window.location.replace("/login?error=expired");
+          return false;
+        }
+        if (!res.ok)
+          throw new Error("Could not save the change. Please try again.");
+        const payload: unknown = await res.json().catch(() => null);
+        if (mounted.current) {
+          options?.onSuccess?.(payload);
+          setError(null);
+        }
+        return true;
+      } catch (e) {
+        if (mounted.current) {
+          rollback?.();
+          setError(e instanceof Error ? e.message : "Unable to save change");
+        }
         return false;
+      } finally {
+        pendingMutations.current = Math.max(0, pendingMutations.current - 1);
+        if (mounted.current && pendingMutations.current === 0) {
+          void refreshTanks(true);
+        }
       }
-      if (!res.ok)
-        throw new Error("Could not save the change. Please try again.");
-      const payload: unknown = await res.json().catch(() => null);
-      if (mounted.current) {
-        options?.onSuccess?.(payload);
-        setError(null);
-      }
-      return true;
-    } catch (e) {
-      if (mounted.current) {
-        rollback?.();
-        setError(e instanceof Error ? e.message : "Unable to save change");
-      }
-      return false;
-    } finally {
-      pendingMutations.current = Math.max(0, pendingMutations.current - 1);
-      if (mounted.current && pendingMutations.current === 0) {
-        void refreshTanks(true);
-      }
-    }
-  }
+    },
+    [refreshTanks],
+  );
+
   const refreshManually = useCallback(async () => {
     if (isRefreshing) return;
     setIsRefreshing(true);
@@ -166,136 +192,118 @@ export function TankProvider({ children }: { children: ReactNode }) {
       setIsRefreshing(false);
     }
   }, [isRefreshing, refreshTanks]);
-  const reject = (message: string) => { setError(message); return Promise.resolve(false); };
-  return (
-    <TankContext.Provider
-      value={{
-        ...data,
-        tanks,
-        isDbConnected,
-        lastUpdatedAt,
-        loading,
-        error,
-        refreshTanks: refreshManually,
-        isRefreshing,
-        addTank: (input) => {
-          if (!isValidNewTank(input)) return reject("Enter valid tank measurements before saving.");
-          const tempId = `temp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-          const tempScanId = `scan-${tempId}`;
-          const nowIso = new Date().toISOString();
-          const optimisticTank: Tank = {
-            id: tempId,
-            ...input,
-            hasWaterReadings: true,
-            status: computeTankStatus(input),
-          };
-          return mutate("/api/tanks", "POST", input, {
-            onOptimistic: () => {
-              setTanks((prev) => [...prev, optimisticTank]);
-              setData((prev) => ({
-                ...prev,
-                waterTrend: [...prev.waterTrend, { tankId: tempId, value: input.dissolvedOxygen }],
-                growthTrend: [...prev.growthTrend, input.bodyLength],
-                visionScanLog: [
-                  { id: tempScanId, time: nowIso, tank: input.name, note: "Scan recorded" },
-                  ...prev.visionScanLog,
-                ],
-              }));
-              return () => {
-                setTanks((prev) => prev.filter((t) => t.id !== tempId));
-                setData((prev) => ({
-                  ...prev,
-                  waterTrend: prev.waterTrend.filter((r) => r.tankId !== tempId),
-                  growthTrend: prev.growthTrend.slice(0, -1),
-                  visionScanLog: prev.visionScanLog.filter((s) => s.id !== tempScanId),
-                }));
-              };
-            },
-            onSuccess: (payload) => {
-              const created = parseTankMutationResponse(payload);
-              const mapped = mapTank(created);
-              const scan = created.visionScans[0] as { id?: string; recordedAt?: string; notes?: string | null } | undefined;
-              setTanks((prev) =>
-                prev.some((t) => t.id === tempId)
-                  ? prev.map((t) => (t.id === tempId ? mapped : t))
-                  : prev.some((t) => t.id === mapped.id)
-                    ? prev
-                    : [...prev, mapped],
-              );
-              setData((prev) => ({
-                ...prev,
-                waterTrend: prev.waterTrend.map((r) => (r.tankId === tempId ? { ...r, tankId: mapped.id } : r)),
-                visionScanLog: prev.visionScanLog.map((s) =>
-                  s.id === tempScanId
-                    ? {
-                        id: scan?.id ?? tempScanId,
-                        time: scan?.recordedAt ?? s.time,
-                        tank: mapped.name,
-                        note: scan?.notes || "Scan recorded",
-                      }
-                    : s,
-                ),
-              }));
-            },
-          });
-        },
-        removeTank: (id) => {
-          if (!isValidTankId(id)) return reject("Invalid tank ID.");
-          return mutate("/api/tanks/" + encodeURIComponent(id), "DELETE", undefined, {
-            onOptimistic: () => {
-              let removedTank: Tank | undefined;
-              let removedIndex = -1;
-              setTanks((prev) => {
-                removedIndex = prev.findIndex((t) => t.id === id);
-                removedTank = removedIndex >= 0 ? prev[removedIndex] : undefined;
-                return prev.filter((t) => t.id !== id);
-              });
-              return () => {
-                if (!removedTank) return;
-                const restored = removedTank;
-                setTanks((prev) => {
-                  if (prev.some((t) => t.id === restored.id)) return prev;
-                  const next = [...prev];
-                  next.splice(Math.min(Math.max(0, removedIndex), next.length), 0, restored);
-                  return next;
-                });
-              };
-            },
-            onSuccess: () => {
-              setData((prev) => ({
-                ...prev,
-                waterTrend: prev.waterTrend.filter((r) => r.tankId !== id),
-              }));
-            },
-          });
-        },
-        updateTank: (id, patch) => {
-          if (!isValidTankId(id) || !isValidTankPatch(patch)) return reject("Invalid tank change.");
-          return mutate("/api/tanks/" + encodeURIComponent(id), "PATCH", patch, {
-            onOptimistic: () => {
-              let previousTank: Tank | undefined;
-              setTanks((prev) =>
-                prev.map((t) => {
-                  if (t.id !== id) return t;
-                  previousTank = t;
-                  return { ...t, ...patch };
-                }),
-              );
-              return () => {
-                if (!previousTank) return;
-                const restored = previousTank;
-                setTanks((prev) => prev.map((t) => (t.id === id ? restored : t)));
-              };
-            },
 
-          });
+  const reject = useCallback((message: string) => {
+    setError(message);
+    return Promise.resolve(false);
+  }, []);
+
+  const addTank = useCallback(
+    (input: NewTankInput) => {
+      if (!isValidNewTank(input)) return reject("Enter valid tank measurements before saving.");
+      const tempId = createTempTankId();
+      const tempScanId = `scan-${tempId}`;
+      const nowIso = new Date().toISOString();
+      return mutate("/api/tanks", "POST", input, {
+        onOptimistic: () => {
+          setTanks(appendTank(buildOptimisticTank(tempId, input)));
+          setData(addOptimisticTankData(tempId, tempScanId, input, nowIso));
+          return () => {
+            setTanks(removeTankById(tempId));
+            setData(undoOptimisticTankData(tempId, tempScanId));
+          };
         },
-      }}
-    >
-      {children}
-    </TankContext.Provider>
+        onSuccess: (payload) => {
+          const created = parseTankMutationResponse(payload);
+          const mapped = mapTank(created);
+          const scan = created.visionScans[0] as CreatedScan | undefined;
+          setTanks(replaceTempTank(tempId, mapped));
+          setData(confirmTankData(tempId, tempScanId, mapped, scan));
+        },
+      });
+    },
+    [mutate, reject],
   );
+
+  const removeTank = useCallback(
+    (id: string) => {
+      if (!isValidTankId(id)) return reject("Invalid tank ID.");
+      return mutate("/api/tanks/" + encodeURIComponent(id), "DELETE", undefined, {
+        onOptimistic: () => {
+          let removedTank: Tank | undefined;
+          let removedIndex = -1;
+          setTanks((prev) => {
+            removedIndex = prev.findIndex((t) => t.id === id);
+            removedTank = removedIndex >= 0 ? prev[removedIndex] : undefined;
+            return prev.filter((t) => t.id !== id);
+          });
+          return () => {
+            if (!removedTank) return;
+            setTanks(restoreTankAt(removedTank, removedIndex));
+          };
+        },
+        onSuccess: () => setData(dropTankFromTrend(id)),
+      });
+    },
+    [mutate, reject],
+  );
+
+  const updateTank = useCallback(
+    (id: string, patch: Partial<Tank>) => {
+      if (!isValidTankId(id) || !isValidTankPatch(patch)) return reject("Invalid tank change.");
+      return mutate("/api/tanks/" + encodeURIComponent(id), "PATCH", patch, {
+        onOptimistic: () => {
+          let previousTank: Tank | undefined;
+          setTanks((prev) =>
+            prev.map((t) => {
+              if (t.id !== id) return t;
+              previousTank = t;
+              return { ...t, ...patch };
+            }),
+          );
+          return () => {
+            if (!previousTank) return;
+            const restored = previousTank;
+            setTanks((prev) => prev.map((t) => (t.id === id ? restored : t)));
+          };
+        },
+      });
+    },
+    [mutate, reject],
+  );
+
+  const value = useMemo<TankContextValue>(
+    () => ({
+      ...data,
+      tanks,
+      isDbConnected,
+      lastUpdatedAt,
+      loading,
+      error,
+      refreshTanks: refreshManually,
+      isRefreshing,
+      addTank,
+      removeTank,
+      updateTank,
+    }),
+    [
+      data,
+      tanks,
+      isDbConnected,
+      lastUpdatedAt,
+      loading,
+      error,
+      refreshManually,
+      isRefreshing,
+      addTank,
+      removeTank,
+      updateTank,
+    ],
+  );
+
+  return <TankContext.Provider value={value}>{children}</TankContext.Provider>;
 }
+
 export function useTanks() {
   const value = useContext(TankContext);
   if (!value) throw new Error("useTanks requires TankProvider");
