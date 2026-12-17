@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Icon } from "@/components/ui/Icon";
 import { AlertRow } from "@/features/dashboard/components/DashboardRows";
@@ -8,9 +8,17 @@ import { DonutChart } from "@/features/dashboard/components/AnalyticsCharts";
 import { useTanks } from "@/features/dashboard/context/TankContext";
 import { downloadCsv } from "@/utils/downloadCsv";
 import { deriveTankAlerts } from "@/features/dashboard/lib/alerts";
+import {
+  alertCsvRows,
+  alertFilterCounts,
+  alertIdentity,
+  buildAlertLogView,
+  groupAlertsByTank,
+  type AlertFilter,
+} from "@/features/dashboard/lib/alerts-view-model";
+import { useThresholdSettings } from "@/features/dashboard/hooks/useThresholdSettings";
 import { DashboardViewSkeleton, DashboardErrorState, DashboardEmptyState } from "@/features/dashboard/components/DashboardStates";
-
-type AlertFilter = "all" | "warning" | "info";
+import type { AlertItem } from "@/types";
 
 const filterOptions: { value: AlertFilter; label: string }[] = [
   { value: "all", label: "All events" },
@@ -18,12 +26,74 @@ const filterOptions: { value: AlertFilter; label: string }[] = [
   { value: "info", label: "Information" },
 ];
 
+const filterButtonClass = (active: boolean) =>
+  "min-h-10 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-primary)] " +
+  (active
+    ? "border-[var(--ep-primary)] bg-[var(--ep-accent-tint)] text-[var(--ep-primary)]"
+    : "border-[var(--ep-line)] bg-[var(--ep-surface)] text-[var(--ep-text-muted)] hover:text-[var(--ep-text)]");
+
+function EventGroup({
+  id,
+  title,
+  dotClass,
+  alerts,
+  keyPrefix,
+}: {
+  id: string;
+  title: string;
+  dotClass: string;
+  alerts: AlertItem[];
+  keyPrefix: string;
+}) {
+  if (alerts.length === 0) return null;
+  return (
+    <section aria-labelledby={id}>
+      <div className="mb-1 flex items-center gap-2">
+        <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+        <h2 id={id} className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ep-text)]">
+          {title}
+        </h2>
+        <span className="text-[11px] text-[var(--ep-text-muted)]">{alerts.length}</span>
+      </div>
+      {alerts.map((alert, index) => (
+        <AlertRow key={`${keyPrefix}-${alert.title}-${alert.detail}-${alert.time}-${index}`} {...alert} />
+      ))}
+    </section>
+  );
+}
+
 export function AlertsView() {
   const navigate = useNavigate();
   const { tanks, alertsLog, resolvedAlerts, loading, error } = useTanks();
+  // Subscribing re-runs the memo below when limits change on the Water Quality page.
+  const [thresholds] = useThresholdSettings();
   const [filter, setFilter] = useState<AlertFilter>("all");
   const [search, setSearch] = useState("");
   const [acknowledged, setAcknowledged] = useState<Set<string>>(() => new Set());
+
+  const liveAlerts = useMemo(() => deriveTankAlerts(tanks), [tanks, thresholds]);
+  const warningEvents = useMemo(() => alertsLog.filter((alert) => alert.icon === "warn"), [alertsLog]);
+  const infoEvents = useMemo(() => alertsLog.filter((alert) => alert.icon === "info"), [alertsLog]);
+  const affectedTanks = useMemo(() => groupAlertsByTank(liveAlerts, tanks), [liveAlerts, tanks]);
+  const counts = useMemo(
+    () => alertFilterCounts(liveAlerts, warningEvents, infoEvents, alertsLog.length),
+    [liveAlerts, warningEvents, infoEvents, alertsLog.length],
+  );
+  const logView = useMemo(
+    () => buildAlertLogView({ liveAlerts, warningEvents, infoEvents, filter, search, acknowledged }),
+    [liveAlerts, warningEvents, infoEvents, filter, search, acknowledged],
+  );
+
+  const markReviewed = useCallback((key: string) => {
+    setAcknowledged((current) => new Set(current).add(key));
+  }, []);
+  const undoReviewed = useCallback((key: string) => {
+    setAcknowledged((current) => {
+      const next = new Set(current);
+      next.delete(key);
+      return next;
+    });
+  }, []);
 
   if (loading) return <DashboardViewSkeleton variant="alerts" />;
 
@@ -36,48 +106,17 @@ export function AlertsView() {
     );
   }
 
-  const liveAlerts = deriveTankAlerts(tanks);
-  const warningEvents = alertsLog.filter((alert) => alert.icon === "warn");
-  const infoEvents = alertsLog.filter((alert) => alert.icon === "info");
-  const allAlerts = [...liveAlerts, ...alertsLog];
   const openCount = liveAlerts.length;
-  const tankAttention = liveAlerts.reduce((groups, alert) => {
-    if (!alert.tankId) return groups;
-    const existing = groups.get(alert.tankId);
-    if (existing) existing.alerts.push(alert);
-    else {
-      const tankIndex = tanks.findIndex(t => t.id === alert.tankId);
-      const tankNumber = tankIndex >= 0 ? `#${String(tankIndex + 1).padStart(2, "0")}` : "";
-      groups.set(alert.tankId, { tankId: alert.tankId, tankNumber, tankName: tanks.find(tank => tank.id === alert.tankId)?.name ?? "Tank", alerts: [alert] });
-    }
-    return groups;
-  }, new Map<string, { tankId: string; tankNumber: string; tankName: string; alerts: typeof liveAlerts }>());
-  const affectedTanks = [...tankAttention.values()].sort((a, b) => b.alerts.length - a.alerts.length || a.tankName.localeCompare(b.tankName));
-  const visibleLiveAlerts = filter === "info" ? [] : liveAlerts;
-  const visibleWarningEvents = filter === "info" ? [] : warningEvents;
-  const visibleInfoEvents = filter === "warning" ? [] : infoEvents;
-  const normalizedSearch = search.trim().toLowerCase();
-  const matchesSearch = (alert: { title?: string; detail?: string; tank?: string }) => !normalizedSearch || `${alert.title ?? ""} ${alert.detail ?? ""} ${alert.tank ?? ""}`.toLowerCase().includes(normalizedSearch);
-  const searchedLiveAlerts = visibleLiveAlerts.filter(matchesSearch);
-  const searchedWarningEvents = visibleWarningEvents.filter(matchesSearch);
-  const searchedInfoEvents = visibleInfoEvents.filter(matchesSearch);
-  const alertIdentity = (alert: { title?: string; detail?: string }) => `${alert.title ?? ""}::${alert.detail ?? ""}`;
+  const reviewedCount = liveAlerts.filter((alert) => acknowledged.has(alertIdentity(alert))).length;
+  const needsReviewCount = Math.max(0, liveAlerts.length - reviewedCount);
+  const normalizedSearch = search.trim();
+  const { pendingLive, reviewedLive, visibleCount } = logView;
+
   const openTank = (tankId?: string) => {
     if (!tankId) return;
     window.sessionStorage.setItem("ecoprawn.dashboard.selected-tank", tankId);
     void navigate({ to: "/dashboard/water" });
   };
-  const reviewedCount = liveAlerts.filter(alert => acknowledged.has(alertIdentity(alert))).length;
-  const needsReviewCount = Math.max(0, liveAlerts.length - reviewedCount);
-  const pendingLiveAlerts = searchedLiveAlerts.filter(alert => !acknowledged.has(alertIdentity(alert)));
-  const reviewedLiveAlerts = searchedLiveAlerts.filter(alert => acknowledged.has(alertIdentity(alert)));
-  const visibleCount = searchedLiveAlerts.length + searchedWarningEvents.length + searchedInfoEvents.length;
-
-  const filterButtonClass = (active: boolean) =>
-    "min-h-10 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-primary)] " +
-    (active
-      ? "border-[var(--ep-primary)] bg-[var(--ep-accent-tint)] text-[var(--ep-primary)]"
-      : "border-[var(--ep-line)] bg-[var(--ep-surface)] text-[var(--ep-text-muted)] hover:text-[var(--ep-text)]");
 
   return (
     <div className="dashboard-alerts-page">
@@ -95,11 +134,7 @@ export function AlertsView() {
         description="Active warnings and recent events."
         actions={<>
         <button type="button" onClick={() => {
-          const rows = [
-            ...liveAlerts.map(alert => ["Active warning", alert.title, alert.detail, alert.time]),
-            ...alertsLog.map(alert => [alert.icon === "warn" ? "Warning event" : "Information", alert.title, alert.detail, alert.time]),
-          ];
-          downloadCsv(`ecoprawn-alerts-${new Date().toISOString().slice(0, 10)}.csv`, ["Category", "Title", "Details", "Time"], rows);
+          downloadCsv(`ecoprawn-alerts-${new Date().toISOString().slice(0, 10)}.csv`, ["Category", "Title", "Details", "Time"], alertCsvRows(liveAlerts, alertsLog));
         }} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-primary)] transition-colors hover:bg-[var(--ep-tint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-primary)]">
           <span aria-hidden="true">↓</span> Export alerts
         </button>
@@ -163,11 +198,6 @@ export function AlertsView() {
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter alerts">
             {filterOptions.map((option) => {
               const selected = filter === option.value;
-              const count = option.value === "all"
-                ? allAlerts.length
-                : option.value === "warning"
-                  ? liveAlerts.length + warningEvents.length
-                  : infoEvents.length;
               return (
                 <button
                   key={option.value}
@@ -177,7 +207,7 @@ export function AlertsView() {
                   className={filterButtonClass(selected)}
                 >
                   {option.label}
-                  <span className="ml-1.5 tabular-nums opacity-75">{count}</span>
+                  <span className="ml-1.5 tabular-nums opacity-75">{counts[option.value]}</span>
                 </button>
               );
             })}
@@ -191,77 +221,58 @@ export function AlertsView() {
 
         {visibleCount > 0 ? (
           <div className="space-y-5">
-            {pendingLiveAlerts.length > 0 && (
+            {pendingLive.length > 0 && (
               <section aria-labelledby="active-alerts-heading">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[var(--ep-status-danger)]" />
                   <h2 id="active-alerts-heading" className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ep-text)]">
                     Needs review
                   </h2>
-                  <span className="text-[11px] text-[var(--ep-text-muted)]">{pendingLiveAlerts.length}</span>
+                  <span className="text-[11px] text-[var(--ep-text-muted)]">{pendingLive.length}</span>
                   <span className="text-[11px] text-[var(--ep-text-muted)]">Active sensor warnings</span>
                 </div>
                 <div className="space-y-2">
-                  {pendingLiveAlerts.map((alert, index) => {
+                  {pendingLive.map((alert, index) => {
                     const key = alertIdentity(alert);
-                    return <AlertRow key={`live-${key}-${index}`} {...alert} acknowledged={false} onViewTank={() => openTank(alert.tankId)} onAcknowledge={() => setAcknowledged(current => new Set(current).add(key))} />;
+                    return <AlertRow key={`live-${key}-${index}`} {...alert} acknowledged={false} onViewTank={() => openTank(alert.tankId)} onAcknowledge={() => markReviewed(key)} />;
                   })}
                 </div>
               </section>
             )}
 
-            {reviewedLiveAlerts.length > 0 && (
+            {reviewedLive.length > 0 && (
               <section aria-labelledby="reviewed-alerts-heading">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[var(--ep-text-muted)]" />
                   <h2 id="reviewed-alerts-heading" className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ep-text)]">
                     Reviewed · still active
                   </h2>
-                  <span className="text-[11px] text-[var(--ep-text-muted)]">{reviewedLiveAlerts.length}</span>
+                  <span className="text-[11px] text-[var(--ep-text-muted)]">{reviewedLive.length}</span>
                 </div>
                 <div className="space-y-2">
-                  {reviewedLiveAlerts.map((alert, index) => {
+                  {reviewedLive.map((alert, index) => {
                     const key = alertIdentity(alert);
-                    return <AlertRow key={`reviewed-${key}-${index}`} {...alert} acknowledged onViewTank={() => openTank(alert.tankId)} onAcknowledge={() => setAcknowledged(current => {
-                      const next = new Set(current);
-                      next.delete(key);
-                      return next;
-                    })} />;
+                    return <AlertRow key={`reviewed-${key}-${index}`} {...alert} acknowledged onViewTank={() => openTank(alert.tankId)} onAcknowledge={() => undoReviewed(key)} />;
                   })}
                 </div>
                 <p className="mt-2 text-[11px] text-[var(--ep-text-muted)]">Reviewing does not clear an alert. It stays active until readings return to range.</p>
               </section>
             )}
 
-            {searchedWarningEvents.length > 0 && (
-              <section aria-labelledby="warning-events-heading">
-                <div className="mb-1 flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[var(--ep-status-warning)]" />
-                  <h2 id="warning-events-heading" className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ep-text)]">
-                    Warning events
-                  </h2>
-                  <span className="text-[11px] text-[var(--ep-text-muted)]">{searchedWarningEvents.length}</span>
-                </div>
-                {searchedWarningEvents.map((alert, index) => (
-                  <AlertRow key={`warning-${alert.title}-${alert.detail}-${alert.time}-${index}`} {...alert} />
-                ))}
-              </section>
-            )}
-
-            {searchedInfoEvents.length > 0 && (
-              <section aria-labelledby="info-events-heading">
-                <div className="mb-1 flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[var(--ep-primary)]" />
-                  <h2 id="info-events-heading" className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--ep-text)]">
-                    Informational events
-                  </h2>
-                  <span className="text-[11px] text-[var(--ep-text-muted)]">{searchedInfoEvents.length}</span>
-                </div>
-                {searchedInfoEvents.map((alert, index) => (
-                  <AlertRow key={`info-${alert.title}-${alert.detail}-${alert.time}-${index}`} {...alert} />
-                ))}
-              </section>
-            )}
+            <EventGroup
+              id="warning-events-heading"
+              title="Warning events"
+              dotClass="bg-[var(--ep-status-warning)]"
+              alerts={logView.warningEvents}
+              keyPrefix="warning"
+            />
+            <EventGroup
+              id="info-events-heading"
+              title="Informational events"
+              dotClass="bg-[var(--ep-primary)]"
+              alerts={logView.infoEvents}
+              keyPrefix="info"
+            />
           </div>
         ) : (
           <DashboardEmptyState

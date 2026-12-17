@@ -1,16 +1,32 @@
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { Panel } from "@/features/dashboard/components/DashboardPrimitives";
 import { WaterHistoryChart } from "@/features/dashboard/components/AnalyticsCharts";
+import { ThresholdEditor } from "@/features/dashboard/components/ThresholdEditor";
 import { useTanks } from "@/features/dashboard/context/TankContext";
 import { downloadCsv } from "@/utils/downloadCsv";
 import { DashboardInlineEmptyState, DashboardViewSkeleton } from "@/features/dashboard/components/DashboardStates";
-import { saveThresholds, THRESHOLDS } from "@/features/dashboard/lib/thresholds";
+import { saveThresholds, type ThresholdSettings } from "@/features/dashboard/lib/thresholds";
+import {
+  buildThresholdRows,
+  isValidThresholds,
+  WATER_CSV_HEADERS,
+  waterCsvRows,
+  type ParameterStatus,
+} from "@/features/dashboard/lib/threshold-rows";
 import { useThresholdSettings } from "@/features/dashboard/hooks/useThresholdSettings";
 import { DashboardPageHeader } from "@/features/dashboard/components/DashboardPageHeader";
+
+const STATUS_STYLE: Record<ParameterStatus, { text: string; label: string }> = {
+  ok: { text: "text-emerald-600", label: "In range" },
+  warn: { text: "text-amber-600", label: "Watch" },
+  unavailable: { text: "text-[var(--ep-text-muted)]", label: "No reading" },
+};
+
 export function WaterQuality() {
   const { tanks, waterHistory = [], loading } = useTanks();
   const [selectedTankId, setSelectedTankId] = useState<string | null>(null);
-  const [thresholdSettings, setThresholdSettings] = useThresholdSettings();
+  // Saved limits only. The editor keeps its own draft until Save.
+  const [thresholdSettings] = useThresholdSettings();
   const [editingThresholds, setEditingThresholds] = useState(false);
   const [thresholdMessage, setThresholdMessage] = useState("");
 
@@ -25,12 +41,34 @@ export function WaterQuality() {
     }
   }, [tanks]);
 
-  if (loading) return <DashboardViewSkeleton variant="water" />;
-
   const tankCount = tanks.length;
-  const warnCount = tanks.filter((t) => t.status === "warn").length;
   const selectedTank = tanks.find((tank) => tank.id === selectedTankId) ?? tanks[0];
   const selectedTankIndex = tanks.findIndex((tank) => tank.id === selectedTank?.id);
+
+  const rows = useMemo(
+    () => (selectedTank ? buildThresholdRows(selectedTank, thresholdSettings) : []),
+    [selectedTank, thresholdSettings],
+  );
+
+  if (loading) return <DashboardViewSkeleton variant="water" />;
+
+  // Tanks with no readings have no range status, so they are not "out of range".
+  const warnCount = tanks.filter((t) => t.hasWaterReadings && t.status === "warn").length;
+  const hasAnyReadings = tanks.some((t) => t.hasWaterReadings);
+  const rowCount = (status: ParameterStatus) => rows.filter((row) => row.status === status).length;
+
+  // "Nominal" is only true when there is data that says so.
+  const pill =
+    tankCount === 0
+      ? { label: "No tanks yet", dot: "bg-slate-400" }
+      : !hasAnyReadings
+        ? { label: "Waiting for sensor data", dot: "bg-slate-400" }
+        : warnCount === 0
+          ? { label: "All parameters nominal", dot: "ep-pulse-dot bg-[var(--ep-accent)]" }
+          : {
+              label: `${warnCount} tank${warnCount !== 1 ? "s" : ""} out of range`,
+              dot: "bg-[var(--amber)]",
+            };
 
   function handleTankTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let nextIndex: number;
@@ -55,40 +93,15 @@ export function WaterQuality() {
     event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role='tab']")[nextIndex]?.focus();
   }
 
-  const thresholds = selectedTank
-    ? [
-        {
-          label: "Dissolved O₂",
-          range: `≥ ${thresholdSettings.dissolvedOxygen.min} mg/L`,
-          current: selectedTank.hasWaterReadings ? `${selectedTank.dissolvedOxygen.toFixed(1)} mg/L` : "—",
-          status: !selectedTank.hasWaterReadings ? "unavailable" : selectedTank.dissolvedOxygen >= thresholdSettings.dissolvedOxygen.min ? "ok" : "warn",
-        },
-        {
-          label: "pH",
-          range: `${thresholdSettings.ph.min} – ${thresholdSettings.ph.max}`,
-          current: selectedTank.hasWaterReadings ? selectedTank.ph.toFixed(1) : "—",
-          status: !selectedTank.hasWaterReadings ? "unavailable" : selectedTank.ph >= thresholdSettings.ph.min && selectedTank.ph <= thresholdSettings.ph.max ? "ok" : "warn",
-        },
-        {
-          label: "Temperature",
-          range: `${thresholdSettings.temperature.min} – ${thresholdSettings.temperature.max} °C`,
-          current: selectedTank.hasWaterReadings ? `${selectedTank.temperature.toFixed(1)} °C` : "—",
-          status: !selectedTank.hasWaterReadings ? "unavailable" : selectedTank.temperature >= thresholdSettings.temperature.min && selectedTank.temperature <= thresholdSettings.temperature.max ? "ok" : "warn",
-        },
-        {
-          label: "Salinity",
-          range: `${thresholdSettings.salinity.min} – ${thresholdSettings.salinity.max} ppt`,
-          current: selectedTank.hasWaterReadings ? `${selectedTank.salinity} ppt` : "—",
-          status: !selectedTank.hasWaterReadings ? "unavailable" : selectedTank.salinity >= thresholdSettings.salinity.min && selectedTank.salinity <= thresholdSettings.salinity.max ? "ok" : "warn",
-        },
-        {
-          label: "Water Level",
-          range: `≥ ${thresholdSettings.waterLevel.min}%`,
-          current: selectedTank.hasWaterReadings ? `${selectedTank.waterLevel}%` : "—",
-          status: !selectedTank.hasWaterReadings ? "unavailable" : selectedTank.waterLevel >= thresholdSettings.waterLevel.min ? "ok" : "warn",
-        },
-      ]
-    : [];
+  function handleSaveLimits(next: ThresholdSettings) {
+    if (!isValidThresholds(next)) {
+      setThresholdMessage("Fill in every limit and make sure each minimum is below its maximum.");
+      return;
+    }
+    saveThresholds(next);
+    setThresholdMessage("Limits saved on this device.");
+    setEditingThresholds(false);
+  }
 
   return (
     <div className="dashboard-water-quality-page">
@@ -98,23 +111,14 @@ export function WaterQuality() {
         description="Live readings, safe ranges, and sensor history."
       />
       <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
-        
         <button type="button" onClick={() => {
-          const rows = [
-            ...tanks.map(tank => [tank.name, "Current", "", tank.dissolvedOxygen, tank.ph, tank.temperature, tank.salinity, tank.waterLevel]),
-            ...waterHistory.map(point => [tanks.find(tank => tank.id === point.tankId)?.name ?? point.tankId, "Historical", point.recordedAt, point.dissolvedOxygen, point.ph, point.temperature, point.salinity, point.waterLevel]),
-          ];
-          downloadCsv(`ecoprawn-water-quality-${new Date().toISOString().slice(0, 10)}.csv`, ["Tank", "Record type", "Recorded at", "Dissolved oxygen (mg/L)", "pH", "Temperature (°C)", "Salinity (ppt)", "Water level (%)"], rows);
+          downloadCsv(`ecoprawn-water-quality-${new Date().toISOString().slice(0, 10)}.csv`, WATER_CSV_HEADERS, waterCsvRows(tanks, waterHistory));
         }} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-primary)] transition-colors hover:bg-[var(--ep-tint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-primary)] sm:w-auto">
           <span aria-hidden="true">↓</span> Export readings
         </button>
         <div className="inline-flex items-center gap-2 bg-[var(--ep-surface)] border border-[var(--ep-line)] px-4 py-[9px] rounded-full text-[12.5px] font-semibold text-[var(--water-deep)] shadow-[var(--shadow-pill)]">
-          <span
-            className={`w-[7px] h-[7px] rounded-full ${
-              warnCount === 0 ? "ep-pulse-dot bg-[var(--ep-accent)]" : "bg-[var(--amber)]"
-            }`}
-          />
-          {warnCount === 0 ? "All parameters nominal" : `${warnCount} tank${warnCount !== 1 ? "s" : ""} out of range`}
+          <span className={`w-[7px] h-[7px] rounded-full ${pill.dot}`} />
+          {pill.label}
         </div>
       </div>
       {tankCount > 0 ? (
@@ -158,72 +162,37 @@ export function WaterQuality() {
             <Panel title={`Water quality limits — #${String(selectedTankIndex + 1).padStart(2, "0")} ${selectedTank.name}`} badge="Sensor limits">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <button type="button" onClick={() => { setEditingThresholds(value => !value); setThresholdMessage(""); }} className="min-h-9 rounded-lg border border-[var(--ep-line)] px-3 text-xs font-semibold text-[var(--ep-primary)] hover:bg-[var(--ep-tint)]">{editingThresholds ? "Close settings" : "Customize limits"}</button>
+                  {thresholdMessage && <span role="status" className="text-xs text-[var(--ep-text-muted)]">{thresholdMessage}</span>}
               </div>
               {editingThresholds && (
-                <div className="mb-4 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-bg)] p-3">
-                  <p className="mb-3 text-xs font-semibold text-[var(--ep-text)]">Warning limits</p>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {([
-                      ["dissolvedOxygen", "Dissolved oxygen minimum", "min", "mg/L"],
-                      ["ph", "pH minimum", "min", ""], ["ph", "pH maximum", "max", ""],
-                      ["temperature", "Temperature minimum", "min", "°C"], ["temperature", "Temperature maximum", "max", "°C"],
-                      ["salinity", "Salinity minimum", "min", "ppt"], ["salinity", "Salinity maximum", "max", "ppt"],
-                      ["waterLevel", "Water level minimum", "min", "%"],
-                    ] as const).map(([key, label, bound, unit]) => (
-                      <label key={label} className="block text-xs font-medium text-[var(--ep-text-muted)]">
-                        {label} {unit && <span>({unit})</span>}
-                        <input type="number" step="0.1" value={(thresholdSettings[key] as { min: number; max?: number })[bound]} onChange={event => {
-                          const value = Number(event.target.value);
-                          setThresholdSettings(current => ({ ...current, [key]: { ...current[key], [bound]: value } }));
-                        }} className="mt-1 min-h-10 w-full rounded-lg border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-sm text-[var(--ep-text)] outline-none focus:border-[var(--ep-primary)]" />
-                      </label>
-                    ))}
-                  </div>
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <button type="button" onClick={() => {
-                      const s = thresholdSettings;
-                      const valid = Number.isFinite(s.dissolvedOxygen.min) && s.dissolvedOxygen.min >= 0 && s.dissolvedOxygen.min <= 20 &&
-                        s.ph.min >= 0 && s.ph.max <= 14 && s.ph.min < s.ph.max &&
-                        s.temperature.min >= -5 && s.temperature.max <= 60 && s.temperature.min < s.temperature.max &&
-                        s.salinity.min >= 0 && s.salinity.max <= 100 && s.salinity.min < s.salinity.max &&
-                        s.waterLevel.min >= 0 && s.waterLevel.min <= 100 &&
-                        [s.ph.min,s.ph.max,s.temperature.min,s.temperature.max,s.salinity.min,s.salinity.max,s.waterLevel.min].every(Number.isFinite);
-                      if (!valid) { setThresholdMessage("Check the values and ensure every minimum is below its maximum."); return; }
-                      saveThresholds(s);
-                      setThresholdMessage("Limits saved on this device.");
-                      setEditingThresholds(false);
-                    }} className="min-h-9 rounded-lg bg-[var(--ep-accent)] px-3 text-xs font-semibold text-[var(--ep-on-accent)] hover:opacity-90">Save limits</button>
-                    <button type="button" onClick={() => { setThresholdSettings(THRESHOLDS); setThresholdMessage("Default limits restored. Save to apply them."); }} className="min-h-9 rounded-lg border border-[var(--ep-line)] px-3 text-xs font-semibold text-[var(--ep-text)] hover:bg-[var(--ep-tint)]">Restore defaults</button>
-                    {thresholdMessage && <span role="status" className="text-xs text-[var(--ep-text-muted)]">{thresholdMessage}</span>}
-                  </div>
-                </div>
+                <ThresholdEditor
+                  settings={thresholdSettings}
+                  onSave={handleSaveLimits}
+                  onRestoreDefaults={() => setThresholdMessage("Default limits restored. Save to apply them.")}
+                />
               )}
               {!selectedTank.hasWaterReadings && <p role="status" className="mb-3 rounded-xl border border-slate-400/30 bg-slate-400/10 px-3 py-2 text-xs text-[var(--ep-text-muted)]">Waiting for sensor data; range status is unavailable.</p>}
               <div className="mb-3 grid grid-cols-3 gap-2" aria-label="Parameter status summary">
-                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3"><div className="text-[10px] text-[var(--ep-text-muted)]">In range</div><div className="mt-1 text-lg font-semibold tabular-nums text-emerald-600">{thresholds.filter(item => item.status === "ok").length}</div></div>
-                <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3"><div className="text-[10px] text-[var(--ep-text-muted)]">Watch</div><div className="mt-1 text-lg font-semibold tabular-nums text-amber-600">{thresholds.filter(item => item.status === "warn").length}</div></div>
-                <div className="rounded-xl border border-[var(--ep-line)] bg-[var(--ep-bg)] p-3"><div className="text-[10px] text-[var(--ep-text-muted)]">No reading</div><div className="mt-1 text-lg font-semibold tabular-nums text-[var(--ep-text-muted)]">{thresholds.filter(item => item.status === "unavailable").length}</div></div>
+                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3"><div className="text-[10px] text-[var(--ep-text-muted)]">In range</div><div className="mt-1 text-lg font-semibold tabular-nums text-emerald-600">{rowCount("ok")}</div></div>
+                <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3"><div className="text-[10px] text-[var(--ep-text-muted)]">Watch</div><div className="mt-1 text-lg font-semibold tabular-nums text-amber-600">{rowCount("warn")}</div></div>
+                <div className="rounded-xl border border-[var(--ep-line)] bg-[var(--ep-bg)] p-3"><div className="text-[10px] text-[var(--ep-text-muted)]">No reading</div><div className="mt-1 text-lg font-semibold tabular-nums text-[var(--ep-text-muted)]">{rowCount("unavailable")}</div></div>
               </div>
               <div className="flex flex-col gap-2.5">
-                {thresholds.map((t) => (
+                {rows.map((row) => (
                   <div
-                    key={t.label}
+                    key={row.label}
                     className="dashboard-hover flex items-center justify-between rounded-[10px] border border-[var(--ep-line)] p-3"
                   >
                     <div>
-                      <div className="text-[13px] font-semibold text-[var(--water-deep)]">{t.label}</div>
-                      <div className="ep-font-mono text-[11px] text-[var(--ep-text-muted)]">{t.range}</div>
+                      <div className="text-[13px] font-semibold text-[var(--water-deep)]">{row.label}</div>
+                      <div className="ep-font-mono text-[11px] text-[var(--ep-text-muted)]">{row.range}</div>
                     </div>
                     <div className="text-right">
                       <div className="ep-font-mono text-[12.5px] font-semibold text-[var(--water-deep)]">
-                        {t.current}
+                        {row.current}
                       </div>
-                      <div
-                        className={`text-[10px] font-semibold ${
-                          t.status === "ok" ? "text-emerald-600 " : t.status === "warn" ? "text-amber-600 " : "text-[var(--ep-text-muted)]"
-                        }`}
-                      >
-                        {t.status === "ok" ? "In range" : t.status === "warn" ? "Watch" : "No reading"}
+                      <div className={`text-[10px] font-semibold ${STATUS_STYLE[row.status].text}`}>
+                        {STATUS_STYLE[row.status].label}
                       </div>
                     </div>
                   </div>
