@@ -2,26 +2,85 @@ import type { ApiTank, DashboardData } from "@/types/api";
 import type { HardwareReading } from "../context/Esp32Context";
 
 type RecordValue = Record<string, unknown>;
+type Check = (value: unknown) => boolean;
+
+// ---- Primitive checks ----------------------------------------------------
+
 const record = (value: unknown): value is RecordValue =>
   value !== null && typeof value === "object" && !Array.isArray(value);
-const text = (value: unknown): value is string => typeof value === "string";
-const number = (value: unknown, min: number, max = Number.MAX_VALUE): value is number =>
-  typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
-const count = (value: unknown): value is number => Number.isInteger(value) && number(value, 0, 2147483647);
-const list = (value: unknown, check: (item: unknown) => boolean): boolean =>
-  Array.isArray(value) && value.every(check);
-const date = (value: unknown): value is string => text(value) && value.length > 0 && Number.isFinite(Date.parse(value));
-const tankId = (value: unknown): value is string =>
-  text(value) && value.length > 0 && value.length <= 128 && value.trim() === value && !/\s/.test(value);
-const nullable = (value: unknown, check: (item: unknown) => boolean) => value === null || check(value);
+const text: Check = (value) => typeof value === "string";
+const inRange =
+  (min: number, max = Number.MAX_VALUE): Check =>
+  (value) =>
+    typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+const count: Check = (value) => Number.isInteger(value) && inRange(0, 2147483647)(value);
+const date: Check = (value) =>
+  typeof value === "string" && value.length > 0 && Number.isFinite(Date.parse(value));
+const tankId: Check = (value) =>
+  typeof value === "string" &&
+  value.length > 0 &&
+  value.length <= 128 &&
+  value.trim() === value &&
+  !/\s/.test(value);
+
+// ---- Combinators ---------------------------------------------------------
+
+/** Passes when the value is an object and every listed field passes its check. */
+const shape =
+  (fields: Record<string, Check>): Check =>
+  (value) =>
+    record(value) && Object.entries(fields).every(([key, check]) => check(value[key]));
+const arrayOf =
+  (check: Check): Check =>
+  (value) =>
+    Array.isArray(value) && value.every(check);
+const nullable =
+  (check: Check): Check =>
+  (value) =>
+    value === null || check(value);
+const optional =
+  (check: Check): Check =>
+  (value) =>
+    value === undefined || check(value);
+const oneOf =
+  (...allowed: unknown[]): Check =>
+  (value) =>
+    allowed.includes(value);
+
+// ---- Shared schemas (each declared once) ---------------------------------
+
+const waterFields = {
+  dissolvedOxygen: inRange(0, 100),
+  ph: inRange(0, 14),
+  temperature: inRange(-55, 125),
+  salinity: inRange(0, 1000),
+  waterLevel: inRange(0, 100),
+};
+
+const scanFields = {
+  bodyLength: inRange(0),
+  weight: inRange(0),
+  population: count,
+  abnormalCount: count,
+};
+
+const hardwareShape = shape({
+  id: tankId,
+  tankId,
+  temperature: nullable(inRange(-55, 125)),
+  distanceCm: nullable(inRange(2, 400)),
+  waterLevel: nullable(inRange(0, 100)),
+  recordedAt: date,
+});
 
 export function isHardwareReading(value: unknown, expectedTankId?: string): value is HardwareReading {
-  return record(value) && tankId(value.id) && tankId(value.tankId) &&
+  return (
+    record(value) &&
+    hardwareShape(value) &&
     (expectedTankId === undefined || value.tankId === expectedTankId) &&
-    nullable(value.temperature, item => number(item, -55, 125)) &&
-    nullable(value.distanceCm, item => number(item, 2, 400)) &&
-    nullable(value.waterLevel, item => number(item, 0, 100)) &&
-    (value.waterLevel === null || value.distanceCm !== null) && date(value.recordedAt);
+    // A calibrated level needs the raw distance it was derived from.
+    (value.waterLevel === null || value.distanceCm !== null)
+  );
 }
 
 export function parseHardwareReadingResponse(value: unknown, expectedTankId: string): HardwareReading {
@@ -32,25 +91,35 @@ export function parseHardwareReadingResponse(value: unknown, expectedTankId: str
 }
 
 export function parseHardwareListResponse(value: unknown, expectedTankId: string): HardwareReading[] {
-  if (!record(value) || value.success !== true || !list(value.readings, item => isHardwareReading(item, expectedTankId))) {
+  if (
+    !record(value) ||
+    value.success !== true ||
+    !arrayOf((item) => isHardwareReading(item, expectedTankId))(value.readings)
+  ) {
     throw new Error("Invalid hardware readings response");
   }
   return value.readings as HardwareReading[];
 }
 
+const tankShape = shape({
+  id: tankId,
+  name: text,
+  pl: text,
+  biomass: inRange(0),
+  fcr: inRange(0),
+  targetToday: inRange(0),
+  dispensedToday: inRange(0),
+  telemetries: arrayOf(shape(waterFields)),
+  visionScans: arrayOf(shape(scanFields)),
+});
+
 export function isTank(value: unknown): value is ApiTank {
-  return record(value) && tankId(value.id) && text(value.name) && text(value.pl) &&
-    number(value.biomass, 0) && number(value.fcr, 0) &&
-    number(value.targetToday, 0) && number(value.dispensedToday, 0) &&
-    list(value.telemetries, item => record(item) &&
-      number(item.dissolvedOxygen, 0, 100) && number(item.ph, 0, 14) &&
-      number(item.temperature, -55, 125) && number(item.salinity, 0, 1000) &&
-      number(item.waterLevel, 0, 100)) &&
-    list(value.visionScans, item => record(item) &&
-      number(item.bodyLength, 0) && number(item.weight, 0) &&
-      count(item.population) && count(item.abnormalCount)) &&
-    (value.hardwareTelemetries === undefined ||
-      list(value.hardwareTelemetries, item => isHardwareReading(item, value.id as string)));
+  return (
+    record(value) &&
+    tankShape(value) &&
+    // tankShape already confirmed value.id is a valid string.
+    optional(arrayOf((item) => isHardwareReading(item, value.id as string)))(value.hardwareTelemetries)
+  );
 }
 
 export function parseTankMutationResponse(value: unknown): ApiTank {
@@ -60,26 +129,30 @@ export function parseTankMutationResponse(value: unknown): ApiTank {
   return value.tank;
 }
 
+const dashboardShape = shape({
+  tanks: arrayOf(isTank),
+  waterTrend: arrayOf(shape({ tankId, value: inRange(0, 100) })),
+  growthTrend: arrayOf(inRange(0)),
+  waterHistory: optional(arrayOf(shape({ tankId, recordedAt: date, ...waterFields }))),
+  growthHistory: optional(
+    arrayOf(shape({ tankId, tankName: text, recordedAt: date, ...scanFields })),
+  ),
+  visionScanLog: arrayOf(shape({ id: text, time: date, tank: text, note: text })),
+  feedSchedule: arrayOf(
+    shape({ id: text, time: text, amount: text, status: oneOf("done", "upcoming") }),
+  ),
+  bioflocMetrics: arrayOf(
+    shape({ label: text, value: text, unit: text, status: oneOf("ok", "warn") }),
+  ),
+  effluentLog: arrayOf(shape({ id: text, time: date, event: text, detail: text })),
+  alertsLog: arrayOf(
+    shape({ icon: oneOf("warn", "info"), title: text, detail: text, time: date }),
+  ),
+  resolvedAlerts: count,
+});
+
 export function parseDashboardResponse(value: unknown): DashboardData & { tanks: ApiTank[] } {
-  if (!record(value) || value.success !== true ||
-    !list(value.tanks, isTank) ||
-    !list(value.waterTrend, item => record(item) && tankId(item.tankId) && number(item.value, 0, 100)) ||
-    !list(value.growthTrend, item => number(item, 0)) ||
-    (value.waterHistory !== undefined && !list(value.waterHistory, item =>
-      record(item) && tankId(item.tankId) && date(item.recordedAt) &&
-      number(item.dissolvedOxygen, 0, 100) && number(item.ph, 0, 14) &&
-      number(item.temperature, -55, 125) && number(item.salinity, 0, 1000) &&
-      number(item.waterLevel, 0, 100))) ||
-    (value.growthHistory !== undefined && !list(value.growthHistory, item =>
-      record(item) && tankId(item.tankId) && text(item.tankName) && date(item.recordedAt) &&
-      number(item.bodyLength, 0) && number(item.weight, 0) &&
-      count(item.population) && count(item.abnormalCount))) ||
-    !list(value.visionScanLog, item => record(item) && text(item.id) && date(item.time) && text(item.tank) && text(item.note)) ||
-    !list(value.feedSchedule, item => record(item) && text(item.id) && text(item.time) && text(item.amount) && (item.status === "done" || item.status === "upcoming")) ||
-    !list(value.bioflocMetrics, item => record(item) && text(item.label) && text(item.value) && text(item.unit) && (item.status === "ok" || item.status === "warn")) ||
-    !list(value.effluentLog, item => record(item) && text(item.id) && date(item.time) && text(item.event) && text(item.detail)) ||
-    !list(value.alertsLog, item => record(item) && (item.icon === "warn" || item.icon === "info") && text(item.title) && text(item.detail) && date(item.time)) ||
-    !count(value.resolvedAlerts)) {
+  if (!record(value) || value.success !== true || !dashboardShape(value)) {
     throw new Error("Invalid dashboard response");
   }
   return value as unknown as DashboardData & { tanks: ApiTank[] };

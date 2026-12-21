@@ -59,24 +59,8 @@ export function buildThresholdRows(tank: WaterReadingTank, s: ThresholdSettings)
   ];
 }
 
-/** Same rules the Save button used inline. */
-export function isValidThresholds(s: ThresholdSettings): boolean {
-  const values = [
-    s.dissolvedOxygen.min,
-    s.ph.min, s.ph.max,
-    s.temperature.min, s.temperature.max,
-    s.salinity.min, s.salinity.max,
-    s.waterLevel.min,
-  ];
-  return (
-    values.every(Number.isFinite) &&
-    s.dissolvedOxygen.min >= 0 && s.dissolvedOxygen.min <= 20 &&
-    s.ph.min >= 0 && s.ph.max <= 14 && s.ph.min < s.ph.max &&
-    s.temperature.min >= -5 && s.temperature.max <= 60 && s.temperature.min < s.temperature.max &&
-    s.salinity.min >= 0 && s.salinity.max <= 100 && s.salinity.min < s.salinity.max &&
-    s.waterLevel.min >= 0 && s.waterLevel.min <= 100
-  );
-}
+// Defined in thresholds.ts so saving and loading share one rule set.
+export { isValidThresholds } from "./thresholds";
 
 export const WATER_CSV_HEADERS = [
   "Tank",

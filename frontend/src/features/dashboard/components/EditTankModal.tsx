@@ -1,11 +1,13 @@
 import { useEffect, useId, useState, type FormEvent, type InputHTMLAttributes } from "react";
 import type { Tank } from "@/features/dashboard/context/TankContext";
 import { TANK_LIMITS } from "@/features/dashboard/validateNewTank";
+import {
+  validateTankEdit,
+  type EditTankValues,
+  type TankPatch,
+} from "@/features/dashboard/validateEditTank";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { ImmutableStateModel } from "@/lib/frontend-oop";
 import { DashboardFormField, DashboardModalShell } from "./DashboardPrimitives";
-
-type TankPatch = Pick<Tank, "name" | "pl" | "biomass" | "targetToday" | "dispensedToday" | "fcr">;
 
 interface EditTankModalProps {
   tank: Tank | null;
@@ -13,226 +15,118 @@ interface EditTankModalProps {
   onSave: (id: string, patch: TankPatch) => Promise<boolean>;
 }
 
-interface EditTankModelValues {
-  name: string;
-  pl: string;
-  biomass: string;
-  targetToday: string;
-  dispensedToday: string;
-  fcr: string;
-}
-
 const fieldClass =
   "min-h-11 w-full rounded-xl border border-[var(--ep-line)] bg-[var(--ep-bg)] px-3 text-sm text-[var(--ep-text)] outline-none transition focus:border-[var(--ep-primary)] focus:ring-2 focus:ring-[var(--ep-primary)]/15";
 
-interface EditTankFormState {
-  values: EditTankModelValues;
-  error: string | null;
-  saving: boolean;
-  pendingChanges: TankPatch | null;
-}
+type FieldDef =
+  | { kind: "text"; id: string; key: keyof EditTankValues; label: string; icon: IconName; maxLength: number }
+  | { kind: "number"; id: string; key: keyof EditTankValues; label: string; icon: IconName; max: number };
 
-class EditTankFormModel extends ImmutableStateModel<EditTankFormState> {
-  constructor(tank: Tank | null = null, state?: EditTankFormState) {
-    super(
-      state ?? {
-        values: tank
-          ? {
-              name: tank.name,
-              pl: tank.pl,
-              biomass: String(tank.biomass),
-              targetToday: String(tank.targetToday),
-              dispensedToday: String(tank.dispensedToday),
-              fcr: String(tank.fcr),
-            }
-          : {
-              name: "",
-              pl: "",
-              biomass: "",
-              targetToday: "",
-              dispensedToday: "",
-              fcr: "",
-            },
-        error: null,
-        saving: false,
-        pendingChanges: null,
-      },
-    );
-  }
-
-  protected copy(state: EditTankFormState): EditTankFormModel {
-    return new EditTankFormModel(null, state);
-  }
-
-  private merge(changes: Partial<EditTankFormState>): EditTankFormModel {
-    return this.copy({ ...this.state, ...changes });
-  }
-
-  getValue(key: keyof EditTankModelValues): string {
-    return this.state.values[key];
-  }
-
-  getError(): string | null {
-    return this.state.error;
-  }
-
-  isSaving(): boolean {
-    return this.state.saving;
-  }
-
-  getPendingChanges(): TankPatch | null {
-    return this.state.pendingChanges;
-  }
-
-  reset(tank: Tank): EditTankFormModel {
-    return new EditTankFormModel(tank);
-  }
-
-  setField(key: keyof EditTankModelValues, value: string): EditTankFormModel {
-    return this.merge({ values: { ...this.state.values, [key]: value } });
-  }
-
-  setError(error: string | null): EditTankFormModel {
-    return this.merge({ error });
-  }
-
-  setSaving(saving: boolean): EditTankFormModel {
-    return this.merge({ saving });
-  }
-
-  reviewChanges(): EditTankFormModel {
-    return this.merge({ pendingChanges: null });
-  }
-
-  validate(): EditTankFormModel {
-    const name = this.state.values.name.trim();
-    const pl = this.state.values.pl.trim();
-    if (!name || name.length > TANK_LIMITS.nameMaxLength || !pl || pl.length > TANK_LIMITS.plMaxLength) {
-      return this.merge({
-        error: `Enter a tank name and PL batch (up to ${TANK_LIMITS.nameMaxLength} characters each).`,
-      });
-    }
-
-    const numericFields = [
-      { label: "Biomass", raw: this.state.values.biomass, min: TANK_LIMITS.biomass.min, max: TANK_LIMITS.biomass.max, unit: " kg" },
-      { label: "Feed target", raw: this.state.values.targetToday, min: TANK_LIMITS.targetToday.min, max: TANK_LIMITS.targetToday.max, unit: " kg" },
-      { label: "Feed dispensed", raw: this.state.values.dispensedToday, min: TANK_LIMITS.dispensedToday.min, max: TANK_LIMITS.dispensedToday.max, unit: " kg" },
-      { label: "FCR", raw: this.state.values.fcr, min: TANK_LIMITS.fcr.min, max: TANK_LIMITS.fcr.max, unit: "" },
-    ];
-    const parsed: number[] = [];
-
-    for (const field of numericFields) {
-      const trimmed = field.raw.trim();
-      if (!/^\d+(?:\.\d{1,4})?$/.test(trimmed)) {
-        return this.merge({
-          error: `${field.label} must be a valid non-negative number (up to 4 decimal places).`,
-        });
-      }
-      const value = Number(trimmed);
-      if (!Number.isFinite(value) || value < field.min || value > field.max) {
-        return this.merge({
-          error: `${field.label} must be between ${field.min.toLocaleString("en-US")} and ${field.max.toLocaleString("en-US")}${field.unit}.`,
-        });
-      }
-      parsed.push(value);
-    }
-
-    return this.merge({
-      error: null,
-      pendingChanges: {
-        name,
-        pl,
-        biomass: parsed[0],
-        targetToday: parsed[1],
-        dispensedToday: parsed[2],
-        fcr: parsed[3],
-      },
-    });
-  }
-}
-
-interface TankFieldProps {
-  id: string;
-  fieldKey: keyof EditTankModelValues;
-  label: string;
-  icon: IconName;
-  maxLength?: number;
-}
-
-abstract class TankFieldDefinition implements TankFieldProps {
-  constructor(
-    readonly id: string,
-    readonly fieldKey: keyof EditTankModelValues,
-    readonly label: string,
-    readonly icon: IconName,
-  ) {}
-
-  abstract getValue(model: EditTankFormModel): string;
-  abstract getInputProps(): InputHTMLAttributes<HTMLInputElement>;
-}
-
-class TextTankFieldDefinition extends TankFieldDefinition {
-  constructor(id: string, fieldKey: keyof EditTankModelValues, label: string, icon: IconName) {
-    super(id, fieldKey, label, icon);
-  }
-
-  getValue(model: EditTankFormModel): string {
-    return model.getValue(this.fieldKey);
-  }
-
-  getInputProps(): InputHTMLAttributes<HTMLInputElement> {
-    return {
-      type: "text",
-      maxLength: TANK_LIMITS.nameMaxLength,
-    };
-  }
-}
-
-class NumberTankFieldDefinition extends TankFieldDefinition {
-  constructor(
-    id: string,
-    fieldKey: keyof EditTankModelValues,
-    label: string,
-    icon: IconName,
-    private readonly max: number,
-  ) {
-    super(id, fieldKey, label, icon);
-  }
-
-  getValue(model: EditTankFormModel): string {
-    return model.getValue(this.fieldKey);
-  }
-
-  getInputProps(): InputHTMLAttributes<HTMLInputElement> {
-    return {
-      type: "number",
-      inputMode: "decimal",
-      min: 0,
-      max: this.max,
-      step: "any",
-    };
-  }
-}
-
-const tankFields: readonly TankFieldDefinition[] = [
-  new TextTankFieldDefinition("name", "name", "Tank name", "layers"),
-  new TextTankFieldDefinition("pl", "pl", "PL batch code", "package"),
-  new NumberTankFieldDefinition("biomass", "biomass", "Biomass stock (kg)", "sprout", TANK_LIMITS.biomass.max),
-  new NumberTankFieldDefinition("target", "targetToday", "Feed target today (kg)", "utensils", TANK_LIMITS.targetToday.max),
-  new NumberTankFieldDefinition("dispensed", "dispensedToday", "Feed dispensed today (kg)", "clock", TANK_LIMITS.dispensedToday.max),
-  new NumberTankFieldDefinition("fcr", "fcr", "Feed conversion ratio (FCR)", "chart-bars-trend", TANK_LIMITS.fcr.max),
+const FIELDS: readonly FieldDef[] = [
+  { kind: "text", id: "name", key: "name", label: "Tank name", icon: "layers", maxLength: TANK_LIMITS.nameMaxLength },
+  { kind: "text", id: "pl", key: "pl", label: "PL batch code", icon: "package", maxLength: TANK_LIMITS.plMaxLength },
+  { kind: "number", id: "biomass", key: "biomass", label: "Biomass stock (kg)", icon: "sprout", max: TANK_LIMITS.biomass.max },
+  { kind: "number", id: "target", key: "targetToday", label: "Feed target today (kg)", icon: "utensils", max: TANK_LIMITS.targetToday.max },
+  { kind: "number", id: "dispensed", key: "dispensedToday", label: "Feed dispensed today (kg)", icon: "clock", max: TANK_LIMITS.dispensedToday.max },
+  { kind: "number", id: "fcr", key: "fcr", label: "Feed conversion ratio (FCR)", icon: "chart-bars-trend", max: TANK_LIMITS.fcr.max },
 ];
+
+function inputPropsFor(field: FieldDef): InputHTMLAttributes<HTMLInputElement> {
+  return field.kind === "text"
+    ? { type: "text", maxLength: field.maxLength }
+    : { type: "number", inputMode: "decimal", min: 0, max: field.max, step: "any" };
+}
+
+const BLANK_VALUES: EditTankValues = {
+  name: "",
+  pl: "",
+  biomass: "",
+  targetToday: "",
+  dispensedToday: "",
+  fcr: "",
+};
+
+function toFormValues(tank: Tank | null): EditTankValues {
+  if (!tank) return BLANK_VALUES;
+  return {
+    name: tank.name,
+    pl: tank.pl,
+    biomass: String(tank.biomass),
+    targetToday: String(tank.targetToday),
+    dispensedToday: String(tank.dispensedToday),
+    fcr: String(tank.fcr),
+  };
+}
 
 function formatDisplayId(id: string): string {
   return `#${id.replace(/^tank-?/i, "").padStart(2, "0") || id}`;
 }
 
+interface SaveConfirmDialogProps {
+  uid: string;
+  displayId: string;
+  tankName: string;
+  saving: boolean;
+  onReview: () => void;
+  onConfirm: () => void;
+}
+
+function SaveConfirmDialog({ uid, displayId, tankName, saving, onReview, onConfirm }: SaveConfirmDialogProps) {
+  return (
+    <div className="dashboard-confirm-layer fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md" role="presentation">
+      <section
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby={`${uid}-confirm-title`}
+        aria-describedby={`${uid}-confirm-description`}
+        className="dashboard-confirm-panel w-full max-w-md rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-2xl"
+      >
+        <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ep-accent-tint)] text-[var(--ep-primary)]">
+          <Icon name="check" size={18} strokeWidth={2.5} />
+        </div>
+        <h3 id={`${uid}-confirm-title`} className="text-lg font-bold text-[var(--ep-text)]">
+          Save changes to {displayId}?
+        </h3>
+        <p id={`${uid}-confirm-description`} className="mt-2 text-sm leading-6 text-[var(--ep-text-muted)]">
+          Are you sure you want to update the records for <strong className="text-[var(--ep-text)]">{tankName}</strong>?
+        </p>
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={onReview}
+            className="min-h-10 rounded-xl border border-[var(--ep-line)] px-4 text-sm font-semibold text-[var(--ep-text)] hover:bg-[var(--ep-tint)] disabled:opacity-50"
+          >
+            Review changes
+          </button>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={onConfirm}
+            className="min-h-10 rounded-xl bg-[var(--ep-primary)] px-4 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+          >
+            {saving ? "Saving…" : "Yes, save changes"}
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 export function EditTankModal({ tank, onClose, onSave }: EditTankModalProps) {
   const uid = useId();
-  const [model, setModel] = useState(() => new EditTankFormModel(tank));
+  const [values, setValues] = useState<EditTankValues>(() => toFormValues(tank));
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  // Set once the form validates; shows the confirm step until saved or reviewed.
+  const [pending, setPending] = useState<TankPatch | null>(null);
 
   useEffect(() => {
-    if (tank) setModel((current) => current.reset(tank));
+    if (!tank) return;
+    setValues(toFormValues(tank));
+    setError(null);
+    setSaving(false);
+    setPending(null);
   }, [tank]);
 
   useEffect(() => {
@@ -247,44 +141,44 @@ export function EditTankModal({ tank, onClose, onSave }: EditTankModalProps) {
   useEffect(() => {
     if (!tank) return;
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || model.isSaving()) return;
+      if (event.key !== "Escape" || saving) return;
       event.preventDefault();
-      if (model.getPendingChanges()) setModel((current) => current.reviewChanges());
+      if (pending) setPending(null);
       else onClose();
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [tank, model, onClose]);
+  }, [tank, saving, pending, onClose]);
 
   if (!tank) return null;
   const currentTank = tank;
   const displayId = formatDisplayId(tank.id);
-  const pendingChanges = model.getPendingChanges();
-  const saving = model.isSaving();
-  const error = model.getError();
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setModel((current) => current.validate());
+    const result = validateTankEdit(values);
+    if (!result.patch) {
+      setError(result.error);
+      return;
+    }
+    setError(null);
+    setPending(result.patch);
   }
 
   async function confirmSave() {
-    const pending = model.getPendingChanges();
-    if (!pending || model.isSaving()) return;
-    setModel((current) => current.setSaving(true).setError(null));
+    if (!pending || saving) return;
+    setSaving(true);
+    setError(null);
     const saved = await onSave(currentTank.id, pending);
-    setModel((current) => current.setSaving(false));
-    if (saved) {
-      setModel((current) => current.reviewChanges());
-      onClose();
-    } else {
-      setModel((current) => current.reviewChanges().setError("Could not save changes. Check your connection and try again."));
-    }
+    setSaving(false);
+    setPending(null);
+    if (saved) onClose();
+    else setError("Could not save changes. Check your connection and try again.");
   }
 
   return (
     <>
-      {!pendingChanges && (
+      {!pending && (
         <DashboardModalShell
           titleId={`${uid}-title`}
           onClose={onClose}
@@ -322,14 +216,17 @@ export function EditTankModal({ tank, onClose, onSave }: EditTankModalProps) {
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {tankFields.map((field) => (
+            {FIELDS.map((field) => (
               <DashboardFormField key={field.id} id={`${uid}-${field.id}`} label={field.label} icon={field.icon}>
                 <input
-                  {...field.getInputProps()}
+                  {...inputPropsFor(field)}
                   id={`${uid}-${field.id}`}
                   className={`${fieldClass} mt-1`}
-                  value={field.getValue(model)}
-                  onChange={(event) => setModel((current) => current.setField(field.fieldKey, event.target.value))}
+                  value={values[field.key]}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setValues((current) => ({ ...current, [field.key]: value }));
+                  }}
                   required
                 />
               </DashboardFormField>
@@ -362,44 +259,15 @@ export function EditTankModal({ tank, onClose, onSave }: EditTankModalProps) {
         </DashboardModalShell>
       )}
 
-      {pendingChanges && (
-        <div className="dashboard-confirm-layer fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md" role="presentation">
-          <section
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby={`${uid}-confirm-title`}
-            aria-describedby={`${uid}-confirm-description`}
-            className="dashboard-confirm-panel w-full max-w-md rounded-2xl border border-[var(--ep-line)] bg-[var(--ep-surface)] p-6 shadow-2xl"
-          >
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ep-accent-tint)] text-[var(--ep-primary)]">
-              <Icon name="check" size={18} strokeWidth={2.5} />
-            </div>
-            <h3 id={`${uid}-confirm-title`} className="text-lg font-bold text-[var(--ep-text)]">
-              Save changes to {displayId}?
-            </h3>
-            <p id={`${uid}-confirm-description`} className="mt-2 text-sm leading-6 text-[var(--ep-text-muted)]">
-              Are you sure you want to update the records for <strong className="text-[var(--ep-text)]">{pendingChanges.name}</strong>?
-            </p>
-            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => setModel((current) => current.reviewChanges())}
-                className="min-h-10 rounded-xl border border-[var(--ep-line)] px-4 text-sm font-semibold text-[var(--ep-text)] hover:bg-[var(--ep-tint)] disabled:opacity-50"
-              >
-                Review changes
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => void confirmSave()}
-                className="min-h-10 rounded-xl bg-[var(--ep-primary)] px-4 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
-              >
-                {saving ? "Saving…" : "Yes, save changes"}
-              </button>
-            </div>
-          </section>
-        </div>
+      {pending && (
+        <SaveConfirmDialog
+          uid={uid}
+          displayId={displayId}
+          tankName={pending.name}
+          saving={saving}
+          onReview={() => setPending(null)}
+          onConfirm={() => void confirmSave()}
+        />
       )}
     </>
   );

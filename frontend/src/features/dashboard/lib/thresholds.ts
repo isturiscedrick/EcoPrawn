@@ -18,26 +18,39 @@ export const THRESHOLDS: ThresholdSettings = {
 
 const STORAGE_KEY = "ecoprawn.water-quality-thresholds";
 
+/** The one definition of a usable set of limits. Used when saving and when loading. */
+export function isValidThresholds(s: ThresholdSettings): boolean {
+  const values = [
+    s.dissolvedOxygen.min,
+    s.ph.min, s.ph.max,
+    s.temperature.min, s.temperature.max,
+    s.salinity.min, s.salinity.max,
+    s.waterLevel.min,
+  ];
+  return (
+    values.every(Number.isFinite) &&
+    s.dissolvedOxygen.min >= 0 && s.dissolvedOxygen.min <= 20 &&
+    s.ph.min >= 0 && s.ph.max <= 14 && s.ph.min < s.ph.max &&
+    s.temperature.min >= -5 && s.temperature.max <= 60 && s.temperature.min < s.temperature.max &&
+    s.salinity.min >= 0 && s.salinity.max <= 100 && s.salinity.min < s.salinity.max &&
+    s.waterLevel.min >= 0 && s.waterLevel.min <= 100
+  );
+}
+
 export function getThresholds(): ThresholdSettings {
   if (typeof window === "undefined") return THRESHOLDS;
   try {
     const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null");
     if (!parsed || typeof parsed !== "object") return THRESHOLDS;
     const value = parsed as Record<string, Record<string, unknown>>;
-    const next = {
+    const next: ThresholdSettings = {
       dissolvedOxygen: { min: Number(value.dissolvedOxygen?.min) },
       ph: { min: Number(value.ph?.min), max: Number(value.ph?.max) },
       temperature: { min: Number(value.temperature?.min), max: Number(value.temperature?.max) },
       salinity: { min: Number(value.salinity?.min), max: Number(value.salinity?.max) },
       waterLevel: { min: Number(value.waterLevel?.min) },
     };
-    const values = [next.dissolvedOxygen.min, next.ph.min, next.ph.max, next.temperature.min, next.temperature.max, next.salinity.min, next.salinity.max, next.waterLevel.min];
-    if (!values.every(Number.isFinite) || next.dissolvedOxygen.min < 0 || next.dissolvedOxygen.min > 20 ||
-      next.ph.min < 0 || next.ph.max > 14 || next.ph.min >= next.ph.max ||
-      next.temperature.min < -5 || next.temperature.max > 60 || next.temperature.min >= next.temperature.max ||
-      next.salinity.min < 0 || next.salinity.max > 100 || next.salinity.min >= next.salinity.max ||
-      next.waterLevel.min < 0 || next.waterLevel.min > 100) return THRESHOLDS;
-    return next;
+    return isValidThresholds(next) ? next : THRESHOLDS;
   } catch {
     return THRESHOLDS;
   }
