@@ -1,13 +1,4 @@
 /* Dashboard overview title: keep its eyebrow, heading, and description stacked. */
-.dashboard-shell header.dashboard-page-header,
-.dashboard-shell header.dashboard-page-header > div,
-.dashboard-shell header.dashboard-page-header > div > :is(div, h1, p) {
-  display: block !important;
-  width: 100%;
-  min-width: 0;
-  float: none;
-  clear: both;
-}
 .dashboard-shell header.dashboard-page-header h1 {
   margin: 0;
   text-align: left;

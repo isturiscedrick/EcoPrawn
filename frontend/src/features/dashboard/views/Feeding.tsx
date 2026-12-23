@@ -24,30 +24,28 @@ export function Feeding() {
         eyebrow="Operations"
         title="Feeding"
         description="Daily schedule and feed allocation by tank."
+        actions={<>
+          <button
+            type="button"
+            onClick={() => {
+              const rows: (string | number)[][] = [
+                ...feedSchedule.map(item => ["Scheduled cycle", "", item.time, item.amount, item.status]),
+                ...tanks.map(tank => ["Tank allocation", tank.name, "Today", tank.dispensedToday, "kg dispensed"]),
+                ...tanks.map(tank => ["Tank target", tank.name, "Today", tank.targetToday, "kg target"]),
+                ...tanks.map(tank => ["Feed conversion", tank.name, "Today", tank.fcr, "FCR"]),
+              ];
+              downloadCsv(`ecoprawn-feeding-${new Date().toISOString().slice(0, 10)}.csv`, ["Record type", "Tank", "Time / period", "Amount / value", "Status / unit"], rows);
+            }}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-primary)] hover:bg-[var(--ep-tint)]"
+          >
+            <span aria-hidden="true">↓</span> Export CSV
+          </button>
+          <div className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-text)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--ep-accent)]" />
+            {nextEntry ? `Next dispense · ${nextEntry.time}` : "All complete"}
+          </div>
+        </>}
       />
-      <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
-        
-        <button
-          type="button"
-          onClick={() => {
-            const rows: (string | number)[][] = [
-              ...feedSchedule.map(item => ["Scheduled cycle", "", item.time, item.amount, item.status]),
-              ...tanks.map(tank => ["Tank allocation", tank.name, "Today", tank.dispensedToday, "kg dispensed"]),
-              ...tanks.map(tank => ["Tank target", tank.name, "Today", tank.targetToday, "kg target"]),
-              ...tanks.map(tank => ["Feed conversion", tank.name, "Today", tank.fcr, "FCR"]),
-            ];
-            downloadCsv(`ecoprawn-feeding-${new Date().toISOString().slice(0, 10)}.csv`, ["Record type", "Tank", "Time / period", "Amount / value", "Status / unit"], rows);
-          }}
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--ep-line)] bg-[var(--ep-surface)] px-4 py-2 text-xs font-semibold text-[var(--ep-primary)] transition-colors hover:bg-[var(--ep-tint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-primary)]"
-        >
-          <span aria-hidden="true">↓</span> Export CSV
-        </button>
-        <div className="inline-flex items-center gap-2 bg-[var(--ep-surface)] border border-[var(--ep-line)] px-4 py-[9px] rounded-full text-[12.5px] font-semibold text-[var(--water-deep)] shadow-[var(--shadow-pill)]">
-          <span className="ep-pulse-dot w-[7px] h-[7px] rounded-full bg-[var(--ep-accent)]" />
-          {nextEntry ? `Next dispense · ${nextEntry.time}` : "All complete"}
-        </div>
-      </div>
-
       {tankCount > 0 ? (
         <>
 

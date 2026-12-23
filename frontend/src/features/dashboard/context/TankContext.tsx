@@ -79,6 +79,8 @@ export function TankProvider({ children }: { children: ReactNode }) {
   const mounted = useRef(true);
   const controller = useRef<AbortController | null>(null);
 
+  const lastPayload = useRef("");
+
   const refreshTanks = useCallback(async (force = false) => {
     if (pendingMutations.current > 0 && !force) return;
     if (refreshing.current) {
@@ -98,12 +100,21 @@ export function TankProvider({ children }: { children: ReactNode }) {
         throw new Error(
           "Unable to load dashboard. Check the backend connection.",
         );
-      const result = parseDashboardResponse(await res.json());
+      const body = await res.text();
       if (!mounted.current || request.signal.aborted || pendingMutations.current > 0) return;
-      setTanks(result.tanks.map(mapTank));
-      setData(result);
+      if (force || body !== lastPayload.current) {
+        const result = parseDashboardResponse(JSON.parse(body));
+        setTanks(result.tanks.map(mapTank));
+        setData(result);
+        lastPayload.current = body;
+      }
       setConnected(true);
-      setLastUpdatedAt(new Date());
+      // Refresh time-based labels at most once every 10 seconds.
+      setLastUpdatedAt((previous) =>
+        previous && Math.floor(previous.getTime() / 10000) === Math.floor(Date.now() / 10000)
+          ? previous
+          : new Date(),
+      );
       setError(null);
     } catch (e) {
       if (request.signal.aborted || !mounted.current) return;
@@ -122,15 +133,19 @@ export function TankProvider({ children }: { children: ReactNode }) {
     mounted.current = true;
     void refreshTanks();
     const refreshVisible = () => { if (!document.hidden) void refreshTanks(); };
-    const refreshHardware = () => { if (!document.hidden) void refreshTanks(true); };
+    const refreshNow = () => { if (!document.hidden) void refreshTanks(true); };
     const timer = setInterval(refreshVisible, 5000);
     document.addEventListener("visibilitychange", refreshVisible);
-    window.addEventListener("ecoprawn:hardware-saved", refreshHardware);
+    window.addEventListener("ecoprawn:hardware-saved", refreshNow);
+    window.addEventListener("ecoprawn:thresholds-updated", refreshNow);
+    window.addEventListener("storage", refreshNow);
     return () => {
       mounted.current = false;
       clearInterval(timer);
       document.removeEventListener("visibilitychange", refreshVisible);
-      window.removeEventListener("ecoprawn:hardware-saved", refreshHardware);
+      window.removeEventListener("ecoprawn:hardware-saved", refreshNow);
+      window.removeEventListener("ecoprawn:thresholds-updated", refreshNow);
+      window.removeEventListener("storage", refreshNow);
       controller.current?.abort();
       controller.current = null;
       refreshing.current = false;

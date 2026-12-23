@@ -5,7 +5,8 @@ export function getRouter() {
     routeTree,
     scrollRestoration: true,
     defaultPreload: "viewport",
-    defaultPendingMs: 0,
+    defaultPendingMs: 100,
+    defaultPendingMinMs: 0,
   });
 }
 declare module "@tanstack/react-router" {

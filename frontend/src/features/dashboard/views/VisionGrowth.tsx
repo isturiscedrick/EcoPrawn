@@ -139,20 +139,19 @@ export function VisionGrowth() {
         eyebrow="Operations"
         title="Vision"
         description="Camera scans, shrimp growth, and behavior signals."
+        actions={
+          <div className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-text)]">
+            <span className="h-2 w-2 rounded-full bg-[var(--ep-accent)]" />
+            Last scan · {lastScan}
+          </div>
+        }
       />
-      <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
-        
-        <div className="inline-flex items-center gap-2 bg-[var(--ep-surface)] border border-[var(--ep-line)] px-4 py-[9px] rounded-full text-[12.5px] font-semibold text-[var(--water-deep)] shadow-[var(--shadow-pill)]">
-          <span className="ep-pulse-dot w-[7px] h-[7px] rounded-full bg-[var(--ep-accent)]" />
-          Last scan · {lastScan}
-        </div>
-      </div>
 
       {tankCount > 0 ? (
         <>
           <KpiGrid label="Growth summary">
-            <KpiCard label="Avg. Body Length" value={avgBodyLength.toFixed(1)} unit="cm" delta="▲ 0.2 cm vs last week" deltaTone="ok" />
-            <KpiCard label="Avg. Weight" value={avgWeight.toFixed(1)} unit="g" delta="▲ 1.4 g vs last week" deltaTone="ok" />
+            <KpiCard label="Avg. Body Length" value={avgBodyLength.toFixed(1)} unit="cm" delta="Latest scan average" deltaTone="ok" />
+            <KpiCard label="Avg. Weight" value={avgWeight.toFixed(1)} unit="g" delta="Latest scan average" deltaTone="ok" />
             <KpiCard
               label="Population Est."
               value={totalPopulation.toLocaleString()}

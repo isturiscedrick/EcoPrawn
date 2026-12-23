@@ -5,7 +5,9 @@ import { RecentActivityPanel } from "@/features/dashboard/components/RecentActiv
 import { DashboardPageHeader } from "@/features/dashboard/components/DashboardPageHeader";
 import { TankSnapshotSection } from "@/features/dashboard/components/TankSnapshotSection";
 import { useTanks } from "@/features/dashboard/context/TankContext";
+import { useThresholdSettings } from "@/features/dashboard/hooks/useThresholdSettings";
 import { buildRecentDashboardActivity } from "@/features/dashboard/lib/dashboard-activity";
+import { rangeStatus } from "@/features/dashboard/lib/thresholds";
 import {
   filterDashboardTanks,
   formatDashboardMetric,
@@ -21,6 +23,7 @@ export function Dashboard() {
     loading,
     error,
   } = useTanks();
+  const [limits] = useThresholdSettings();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] =
     useState<DashboardStatusFilter>("all");
@@ -66,6 +69,13 @@ export function Dashboard() {
     );
   }
 
+  const { dissolvedOxygen, temperature } = limits;
+  const doOk =
+    metrics.avgDo !== null && rangeStatus(metrics.avgDo, dissolvedOxygen.min) === "ok";
+  const tempOk =
+    metrics.avgTemp !== null &&
+    rangeStatus(metrics.avgTemp, temperature.min, temperature.max) === "ok";
+
   return (
     <>
       <DashboardPageHeader
@@ -74,7 +84,6 @@ export function Dashboard() {
         description="Live facility status and tank performance."
       />
 
-      {/* 4 PRIMARY KPI CARDS */}
       <KpiGrid label="Facility snapshot metrics">
         <KpiCard
           icon="tank-stack"
@@ -97,16 +106,16 @@ export function Dashboard() {
           label="Mean Dissolved Oxygen"
           value={formatDashboardMetric(metrics.avgDo)}
           unit="mg/L"
-          delta={metrics.avgDo !== null && metrics.avgDo < 5.0 ? "Below target threshold" : "Optimal (5.5 - 7.5 mg/L)"}
-          deltaTone={metrics.avgDo !== null && metrics.avgDo < 5.0 ? "warn" : "ok"}
+          delta={metrics.avgDo === null ? "No readings" : `${doOk ? "In range" : "Out of range"} (≥ ${dissolvedOxygen.min} mg/L)`}
+          deltaTone={doOk ? "ok" : "warn"}
         />
         <KpiCard
           icon="thermometer"
           label="Mean Temperature"
           value={formatDashboardMetric(metrics.avgTemp)}
           unit="°C"
-          delta={metrics.avgTemp !== null && (metrics.avgTemp < 26 || metrics.avgTemp > 31.5) ? "Outside optimal band" : "Nominal (27 - 31 °C)"}
-          deltaTone={metrics.avgTemp !== null && (metrics.avgTemp < 26 || metrics.avgTemp > 31.5) ? "warn" : "ok"}
+          delta={metrics.avgTemp === null ? "No readings" : `${tempOk ? "In range" : "Out of range"} (${temperature.min}–${temperature.max} °C)`}
+          deltaTone={tempOk ? "ok" : "warn"}
         />
       </KpiGrid>
 

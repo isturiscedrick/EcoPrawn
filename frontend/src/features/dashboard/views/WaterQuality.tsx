@@ -109,18 +109,18 @@ export function WaterQuality() {
         eyebrow="Operations"
         title="Water Quality"
         description="Live readings, safe ranges, and sensor history."
+        actions={<>
+          <button type="button" onClick={() => {
+            downloadCsv(`ecoprawn-water-quality-${new Date().toISOString().slice(0, 10)}.csv`, WATER_CSV_HEADERS, waterCsvRows(tanks, waterHistory));
+          }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-primary)] hover:bg-[var(--ep-tint)]">
+            <span aria-hidden="true">↓</span> Export readings
+          </button>
+          <div className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-text)]">
+            <span className={`h-2 w-2 rounded-full ${pill.dot}`} />
+            {pill.label}
+          </div>
+        </>}
       />
-      <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
-        <button type="button" onClick={() => {
-          downloadCsv(`ecoprawn-water-quality-${new Date().toISOString().slice(0, 10)}.csv`, WATER_CSV_HEADERS, waterCsvRows(tanks, waterHistory));
-        }} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--ep-line)] bg-[var(--ep-surface)] px-3 text-xs font-semibold text-[var(--ep-primary)] transition-colors hover:bg-[var(--ep-tint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-primary)] sm:w-auto">
-          <span aria-hidden="true">↓</span> Export readings
-        </button>
-        <div className="inline-flex items-center gap-2 bg-[var(--ep-surface)] border border-[var(--ep-line)] px-4 py-[9px] rounded-full text-[12.5px] font-semibold text-[var(--water-deep)] shadow-[var(--shadow-pill)]">
-          <span className={`w-[7px] h-[7px] rounded-full ${pill.dot}`} />
-          {pill.label}
-        </div>
-      </div>
       {tankCount > 0 ? (
         <>
           <div className="mb-4">
