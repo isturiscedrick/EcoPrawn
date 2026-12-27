@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/ui/Icon";
 import { useTanks } from "@/features/dashboard/context/TankContext";
 import { deriveTankAlerts } from "@/features/dashboard/lib/alerts";
+import { getDashboardMetrics } from "@/features/dashboard/lib/dashboard-metrics";
+import { getThresholds } from "@/features/dashboard/lib/thresholds";
 
 interface ChatMessage {
   id: string;
@@ -37,7 +39,7 @@ const SUGGESTED_QUERIES = [
 ];
 
 export function AssistantView() {
-  const { tanks } = useTanks();
+  const { tanks, isDbConnected } = useTanks();
   const liveAlerts = deriveTankAlerts(tanks);
   const activeAlertCount = liveAlerts.length;
 
@@ -46,15 +48,14 @@ export function AssistantView() {
       id: "welcome-msg",
       sender: "assistant",
       timestamp: "Just now",
-      text: `Hello Operator! I am your **EcoPrawn AI Aquaculture Assistant**. 
-I have real-time access to your telemetry data, currently monitoring **${tanks.length} tanks** and **${activeAlertCount} active alert${activeAlertCount === 1 ? "" : "s"}**.
+      text: `Hello Operator! I am your **EcoPrawn AI Aquaculture Assistant**.
 
-Ask me anything regarding water chemistry (DO, pH, ORP, Temp), biofloc microbial management, optimal feeding ratios, or alarm triage.`,
+Ask me about water quality (DO, pH, temperature), biofloc management, feeding, or active alerts.`,
       category: "diagnostics",
       actions: [
         { label: "View Tanks", href: "/dashboard/tanks" },
         { label: "Water Quality", href: "/dashboard/water" },
-        ...(activeAlertCount > 0 ? [{ label: `Review Alerts (${activeAlertCount})`, href: "/dashboard/alerts" }] : []),
+        { label: "Alerts", href: "/dashboard/alerts" },
       ],
     },
   ]);
@@ -76,16 +77,38 @@ Ask me anything regarding water chemistry (DO, pH, ORP, Temp), biofloc microbial
     const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
     // Water quality / Dissolved Oxygen / pH
-    if (textLower.includes("oxygen") || textLower.includes("do") || textLower.includes("water") || textLower.includes("ph")) {
-      const avgTemp = tanks.length > 0
-        ? (tanks.reduce((acc, t) => acc + (t.temperature ?? 28), 0) / tanks.length).toFixed(1)
-        : "28.4";
-      const avgPh = tanks.length > 0
-        ? (tanks.reduce((acc, t) => acc + (t.ph ?? 7.8), 0) / tanks.length).toFixed(2)
-        : "7.75";
-      const avgDo = tanks.length > 0
-        ? (tanks.reduce((acc, t) => acc + (t.dissolvedOxygen ?? 6.2), 0) / tanks.length).toFixed(1)
-        : "6.4";
+    // Whole words only, so "dosing" is not read as "DO". More specific topics win.
+    const mentionsWater =
+      /\b(oxygen|water|ph)\b/.test(textLower) ||
+      /\bdo (level|reading)s?\b/.test(textLower) ||
+      /\bDO\b/.test(userText);
+    const mentionsOtherTopic =
+      /biofloc|c:n|molasses|carbon|alert|alarm|critical|warning|feed|nutrition|biomass|growth/.test(textLower);
+
+    if (mentionsWater && !mentionsOtherTopic) {
+      // Averages cover only tanks that have readings.
+      const { avgDo, avgPh, avgTemp } = getDashboardMetrics(tanks);
+      const limits = getThresholds();
+      const actions = [
+        { label: "Inspect Water Quality", href: "/dashboard/water" },
+        { label: "Check Analytics", href: "/dashboard/analytics" },
+      ];
+
+      if (avgDo === null || avgPh === null || avgTemp === null) {
+        return {
+          id: `ai-${Date.now()}`,
+          sender: "assistant",
+          timestamp: timeStr,
+          category: "water",
+          text: `### 🌊 Telemetry Diagnostics: Water Quality Analysis
+
+No water readings are available yet, so I can't evaluate any tank.`,
+          actions,
+        };
+      }
+
+      // Check each tank, because an average can hide one that is out of range.
+      const phOutOfRange = liveAlerts.some((alert) => alert.title.startsWith("pH "));
 
       return {
         id: `ai-${Date.now()}`,
@@ -94,18 +117,15 @@ Ask me anything regarding water chemistry (DO, pH, ORP, Temp), biofloc microbial
         category: "water",
         text: `### 🌊 Telemetry Diagnostics: Water Quality Analysis
 
-Based on real-time sensory inputs from your monitoring probes:
-- **Average Dissolved Oxygen (DO):** \`${avgDo} mg/L\` (Target: 5.5 - 7.5 mg/L)
-- **Mean Temperature:** \`${avgTemp} °C\` (Optimal range: 27.0 - 30.5 °C)
-- **Mean pH:** \`${avgPh}\` (Optimal range: 7.50 - 8.30)
+Based on the latest readings from your tanks:
+- **Average Dissolved Oxygen (DO):** \`${avgDo.toFixed(1)} mg/L\` (Target: ≥ ${limits.dissolvedOxygen.min} mg/L)
+- **Mean Temperature:** \`${avgTemp.toFixed(1)} °C\` (Target: ${limits.temperature.min} - ${limits.temperature.max} °C)
+- **Mean pH:** \`${avgPh.toFixed(2)}\` (Target: ${limits.ph.min} - ${limits.ph.max})
 
 **Recommendations:**
-1. **Aeration Output:** Maintain continuous paddlewheel/diffuser cycles. Low DO during early dawn hours (< 5.0 mg/L) is the primary stress factor for juvenile prawns.
-2. **Buffer Capacity:** Your pH stability is nominal. Ensure total alkalinity stays above 120 mg/L CaCO₃ to avoid swings after rain events.`,
-        actions: [
-          { label: "Inspect Water Quality", href: "/dashboard/water" },
-          { label: "Check Analytics", href: "/dashboard/analytics" },
-        ],
+1. **Aeration Output:** Maintain continuous paddlewheel/diffuser cycles. Watch for DO below ${limits.dissolvedOxygen.min} mg/L, especially in the early dawn hours.
+2. **Buffer Capacity:** ${phOutOfRange ? "At least one tank has pH out of range. Check it on the Water Quality page." : "No tank has pH out of range."} Ensure total alkalinity stays above 120 mg/L CaCO₃ to avoid swings after rain events.`,
+        actions,
       };
     }
 
@@ -118,14 +138,16 @@ Based on real-time sensory inputs from your monitoring probes:
         category: "biofloc",
         text: `### 🧪 Biofloc System & Carbon:Nitrogen Balance
 
-In intensive zero-exchange Macrobrachium/Penaeid culture, maintaining a **C:N ratio of 15:1 to 20:1** is crucial to stimulate heterotrophic bacterial assimilation of total ammonia nitrogen (TAN).
+For white shrimp (*Penaeus vannamei*) in biofloc, carbon is added so bacteria can take up total ammonia nitrogen (TAN).
 
-**Dosing Calculation:**
-- Assuming a commercial feed with 35% crude protein, approx. 16% is Nitrogen.
-- To balance each 100g of nitrogen excreted, add **400–500g of carbon source** (e.g., standard industrial blackstrap molasses ~40% organic carbon).
-- **Probiotic Inoculum:** Supplement Bacillus subtilis / nitrifiers once weekly during morning hours.
+**Dosing:**
+- **Startup (first week):** feed the system at a C:N ratio of 15:1, based on the nitrogen in the feed.
+- **After startup:** when TAN reaches 1 mg/L, add 6 g of carbon for every 1 g of TAN.
+- **Molasses (g)** = TAN (mg/L) × tank volume (L) ÷ 1000 × 6 ÷ 0.375. This assumes 37.5% carbon, so check your product.
 
-**Caution:** Monitor settleable floc volume (Imhoff Cone). Desirable volume: **15–25 mL/L**. If floc exceeds 35 mL/L, activate foam fractionator or partial foam purge to avoid gill fouling.`,
+**Limits:** keep TAN below 3 mg/L and total suspended solids between 200 and 500 mg/L.
+
+Source: Virginia Cooperative Extension, AREC-314P (2026).`,
         actions: [
           { label: "View Tanks", href: "/dashboard/tanks" },
         ],
@@ -145,7 +167,11 @@ Currently detected facility notifications: **${activeAlertCount} active conditio
 
 ${
   activeAlertCount === 0
-    ? "✅ **All systems are currently within nominal thresholds.** Dissolved oxygen, thermal levels, and sensor communication pings are green across all monitored tanks."
+    ? !tanks.some((t) => t.hasWaterReadings)
+      ? "No water readings are available yet, so I can't check any tank."
+      : tanks.some((t) => !t.hasWaterReadings)
+        ? "No alerts for tanks with readings. Some tanks have no readings, so they weren't checked."
+        : "✅ **All tank readings are within your limits.**"
     : `⚠️ **Action Required:**
 - Review highlighted warning tanks immediately.
 - Ensure backup aerator circuits are energized.
@@ -169,12 +195,15 @@ You can acknowledge or inspect each alert directly in the Alerts dashboard.`,
         category: "feeding",
         text: `### 🦐 Precision Feeding & Biomass Estimation
 
-Prawn appetite is strongly correlated with water temperature and dissolved oxygen.
+Appetite of white shrimp (*Penaeus vannamei*) depends on water temperature and dissolved oxygen.
 
 **Key Operating Guidelines:**
-1. **Dynamic Rationing:** If dissolved oxygen falls below \`4.5 mg/L\`, reduce feed ration by 50% immediately to prevent feed decay and toxic un-ionized ammonia (NH₃) surges.
-2. **Frequency:** Split daily rations into 4 distinct broadcast feedings (07:00, 11:30, 16:30, 21:00). Macrobrachium are nocturnal grazers and consume ~40% of their daily intake after dusk.
-3. **Feed Tray Check:** Inspect feeding trays 2 hours post-broadcast. If > 10% uneaten feed remains, reduce the next feeding cycle by 15%.`,
+1. **Oxygen:** if DO falls below your limit of \`${getThresholds().dissolvedOxygen.min} mg/L\`, reduce feed and check aeration. At 3 mg/L or lower, act immediately.
+2. **Frequency:** feed at least twice a day early in the cycle, rising to 3 to 4 times a day near harvest.
+3. **Ration:** adjust weekly from sampled shrimp weight, total biomass and a feeding table.
+4. **Feed Tray Check:** check about 2 hours after feeding. If more than 10% is left, reduce the next ration.
+
+Sources: Virginia Cooperative Extension AREC-314P; Global Seafood Alliance; FAO.`,
         actions: [
           { label: "View Analytics", href: "/dashboard/analytics" },
           { label: "Water Quality", href: "/dashboard/water" },
@@ -188,16 +217,15 @@ Prawn appetite is strongly correlated with water temperature and dissolved oxyge
       sender: "assistant",
       timestamp: timeStr,
       category: "diagnostics",
-      text: `### 💡 Aquaculture Copilot Recommendation
+      text: `### 💡 I can't answer that yet
 
-Regarding: *"User query analysis"*
+I can help with these topics:
+- Water quality (DO, pH, temperature)
+- Biofloc and C:N dosing
+- Feeding
+- Active alerts
 
-Here are operational best practices for your current facility state:
-1. **Real-time Telemetry:** Probes are calibrated for high-density prawn grow-out.
-2. **Water Stability:** Daily diurnal swings should remain < 1.0 pH units and < 3.0 °C.
-3. **Preventive Biosecurity:** Conduct daily inspection of prawn uropods, antennae, and hepatopancreas coloration. Healthy prawns exhibit translucent carapace and full gut fullness.
-
-Would you like me to analyze a specific tank's sensor stream or generate an automated facility report?`,
+Try asking about one of them.`,
       actions: [
         { label: "View Tanks", href: "/dashboard/tanks" },
         { label: "Water Quality", href: "/dashboard/water" },
@@ -245,9 +273,8 @@ Would you like me to analyze a specific tank's sensor stream or generate an auto
               EcoPrawn Intelligence
             </span>
             <span className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--ep-text-muted)]">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block" />
-              <span className="hidden sm:inline">Active Telemetry Linked</span>
-              <span className="sm:hidden">Online</span>
+              <span className={`h-2 w-2 rounded-full inline-block ${isDbConnected ? "bg-emerald-500" : "bg-slate-400"}`} />
+              <span>{isDbConnected ? "Data connected" : "Not connected"}</span>
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ep-text)]">

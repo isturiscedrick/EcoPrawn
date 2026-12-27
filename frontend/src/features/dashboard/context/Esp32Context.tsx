@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { parseCalibration } from "../lib/esp32-calibration";
 import { createEsp32Parser } from "../lib/esp32-serial";
+import { isValidTankId } from "../lib/tank-model";
 import { parseHardwareReadingResponse } from "../lib/validate-response";
 
 export interface HardwareReading {
@@ -81,20 +83,16 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
 
   async function connect(tankId: string, emptyDistance: string, fullDistance: string) {
     if (!navigator.serial || session.current) return;
-    if (!tankId || tankId.length > 128 || tankId.trim() !== tankId || /\s/.test(tankId)) {
+    if (!isValidTankId(tankId)) {
       setError("Choose a valid tank before connecting.");
       return;
     }
-    const empty = emptyDistance.trim();
-    const full = fullDistance.trim();
-    const calibrated = empty !== "" || full !== "";
-    if (calibrated && (empty === "" || full === "" ||
-      !Number.isFinite(Number(empty)) || !Number.isFinite(Number(full)) ||
-      Number(empty) < 2 || Number(full) > 400 ||
-      Number(full) < 2 || Number(empty) > 400 || Number(empty) <= Number(full))) {
-      setError("Enter both distances from 2 to 400 cm. Empty distance must be greater than full distance.");
+    const parsed = parseCalibration(emptyDistance, fullDistance);
+    if (!parsed.ok) {
+      setError(parsed.error);
       return;
     }
+    const { calibration } = parsed;
     const current = new Esp32SerialSession();
     session.current = current;
     setError(null);
@@ -132,9 +130,7 @@ export function Esp32Provider({ children }: { children: ReactNode }) {
           try {
             const response = await fetch("/api/hardware", {
               method: "POST", headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ tankId, ...sample, ...(calibrated ? {
-                emptyDistanceCm: Number(empty), fullDistanceCm: Number(full),
-              } : {}) }),
+              body: JSON.stringify({ tankId, ...sample, ...calibration }),
               signal: current.signal(),
             });
             const result: unknown = await response.json();
