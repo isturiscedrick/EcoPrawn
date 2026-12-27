@@ -1,0 +1,73 @@
+/* Corporate landing layout. Everything is scoped to .mx. */
+.ep-landing.mx { --mx-navy: #0b2c34; --mx-teal: #087e8b; --mx-tint: #f1f5f9; background: #fff; }
+.ep-landing.mx .mx-wrap { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }
+.ep-landing.mx h1,
+.ep-landing.mx h2,
+.ep-landing.mx h3 { margin: 0; font-family: var(--font-display); text-wrap: balance; }
+.ep-landing.mx h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 600; color: var(--mx-navy); }
+.ep-landing.mx h3 { font-size: 1.3rem; color: var(--mx-navy); }
+.ep-landing.mx p { color: #475569; line-height: 1.75; }
+
+/* Hero. To use a photo, set --mx-hero-image: url("/assets/your-photo.jpg"); */
+.ep-landing.mx .mx-hero {
+  --mx-hero-image: none;
+  display: flex;
+  align-items: center;
+  min-height: min(88svh, 800px);
+  padding-block: 7rem 5rem;
+  background:
+    linear-gradient(90deg, rgb(4 22 27 / 0.92), rgb(4 22 27 / 0.45)),
+    var(--mx-hero-image) center / cover,
+    linear-gradient(135deg, #0b2c34, #087e8b);
+}
+.ep-landing.mx .mx-hero h1 { max-width: 14ch; color: #fff; font-size: clamp(2.6rem, 7vw, 5.25rem); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
+.ep-landing.mx .mx-hero p { max-width: 34rem; margin-block: 1.5rem 2rem; color: #e8f4f2; font-size: 1.05rem; }
+
+.ep-landing.mx a.mx-btn { display: inline-flex; min-height: 48px; align-items: center; padding: 0 1.75rem; border-radius: 4px; background: var(--mx-teal); color: #fff; font-weight: 600; }
+.ep-landing.mx a.mx-btn:hover { background: var(--mx-navy); color: #fff; }
+.ep-landing.mx a.mx-btn-light { background: #fff; color: var(--mx-navy); }
+.ep-landing.mx a.mx-btn-light:hover { background: #d9f0ef; color: var(--mx-navy); }
+
+.ep-landing.mx .mx-section { padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: 4rem; }
+.ep-landing.mx .mx-tint { background: var(--mx-tint); }
+.ep-landing.mx .mx-split { display: grid; gap: 2rem; }
+.ep-landing.mx .mx-split p { margin: 0 0 1.5rem; }
+
+.ep-landing.mx .mx-cards { display: grid; gap: 1px; margin: 3rem 0 0; padding: 1px; list-style: none; background: #dbe2ea; }
+.ep-landing.mx .mx-cards li { display: flex; min-height: 19rem; flex-direction: column; padding: 2rem; background: #fff; }
+.ep-landing.mx .mx-num { margin-bottom: auto; font-size: 2.5rem; font-weight: 600; color: var(--mx-teal); }
+.ep-landing.mx .mx-cards p { margin-block: 0.75rem 1.25rem; }
+.ep-landing.mx .mx-cards a { color: var(--mx-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+
+.ep-landing.mx .mx-dark { background: var(--mx-navy); }
+.ep-landing.mx .mx-dark h2 { color: #fff; }
+.ep-landing.mx .mx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 3rem 0 0; }
+.ep-landing.mx .mx-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 1px solid rgb(255 255 255 / 0.25); padding-top: 1.25rem; }
+.ep-landing.mx .mx-stats dd { margin: 0; color: #fff; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 600; white-space: nowrap; }
+.ep-landing.mx .mx-stats dt { color: #b8d8d5; }
+
+.ep-landing.mx .mx-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.ep-landing.mx .mx-strip li { display: grid; gap: 0.35rem; padding: 1.5rem; background: #fff; text-align: center; color: var(--mx-navy); }
+.ep-landing.mx .mx-strip span { color: #475569; }
+
+.ep-landing.mx details { border-bottom: 1px solid #dbe2ea; }
+.ep-landing.mx summary { cursor: pointer; padding: 1.25rem 0; font-weight: 600; color: var(--mx-navy); }
+
+@media (min-width: 900px) {
+  .ep-landing.mx .mx-split { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .ep-landing.mx .mx-cards { grid-template-columns: repeat(3, 1fr); }
+  .ep-landing.mx .mx-stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Desktop header: clear over the hero, white once scrolled. */
+@media (min-width: 1024px) {
+  html body .ep-landing.mx #site-header { position: fixed !important; inset: 0 0 auto; background: transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
+  html body .ep-landing.mx #site-header[data-scrolled="true"] { background: #fff !important; box-shadow: 0 8px 24px -20px rgb(0 0 0 / 0.4) !important; }
+  html body .ep-landing.mx #site-header nav[aria-label="Primary navigation"] { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  html body .ep-landing.mx #site-header nav[aria-label="Primary navigation"] a,
+  html body .ep-landing.mx #site-header .ep-header-login-link,
+  html body .ep-landing.mx #site-header .ep-logo span.ep-logo-wordmark { background: transparent !important; box-shadow: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+  html body .ep-landing.mx #site-header[data-scrolled="true"] nav[aria-label="Primary navigation"] a,
+  html body .ep-landing.mx #site-header[data-scrolled="true"] .ep-header-login-link,
+  html body .ep-landing.mx #site-header[data-scrolled="true"] .ep-logo span.ep-logo-wordmark { color: #0b2c34 !important; -webkit-text-fill-color: #0b2c34 !important; }
+}
