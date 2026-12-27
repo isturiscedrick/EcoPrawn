@@ -281,7 +281,7 @@ Try asking about one of them.`,
             AI Assistant
           </h1>
           <p className="text-xs sm:text-sm text-[var(--ep-text-muted)] mt-1">
-            Real-time sensory analysis, biofloc diagnostics, and intelligent aquaculture recommendations.
+            Quick answers on water quality, biofloc, feeding, and alerts.
           </p>
         </div>
 
@@ -415,7 +415,7 @@ Try asking about one of them.`,
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)]" />
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)]" />
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--ep-primary)]" />
-                <span className="ml-1 font-medium">Analyzing telemetry & telemetry models…</span>
+                <span className="ml-1 font-medium">Preparing answer…</span>
               </div>
             </div>
           )}
@@ -453,7 +453,7 @@ Try asking about one of them.`,
             </button>
           </form>
           <div data-assistant-composer-hint className="flex items-center justify-between px-1 pt-2 text-[11px] text-[var(--ep-text-muted)]">
-            <span>Powered by EcoPrawn Biofloc & Sensory Intelligence Model</span>
+            <span>Rule-based assistant with preset answers</span>
             <span>Enter to send</span>
           </div>
         </div>
