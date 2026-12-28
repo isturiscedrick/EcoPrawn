@@ -44,6 +44,11 @@ export function LandingPage() {
 
       <main id="main" tabIndex={-1}>
         <section className="mx-hero lp-hero" aria-labelledby="hero-title">
+          <div className="lp-hero-photos" aria-hidden="true">
+            {["hero-tanks", "hero-greenhouse", "hero-team"].map((name) => (
+              <img key={name} src={`/assets/landing/${name}.webp`} alt="" />
+            ))}
+          </div>
           <div className="mx-wrap">
             <h1 id="hero-title">Shrimp farming always in range</h1>
             <p>Water monitoring, automated feeding, and camera-based growth estimates in one workspace.</p>
