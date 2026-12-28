@@ -1,91 +1,44 @@
 import { Link } from "@tanstack/react-router";
 import { AuthLink } from "@/features/auth/AuthModalProvider";
-import { BrandMark } from "./BrandMark";
-
-const linkClass =
-  "inline-flex min-h-10 items-center rounded-md text-sm transition-colors duration-200 hover:text-[var(--ep-accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]";
-
-const headingClass =
-  "text-xs font-semibold uppercase tracking-[0.16em] text-[var(--ep-text-muted)]";
+import "@/styles/marketing/site-chrome.css";
 
 export function SiteFooter() {
   return (
-    <>
-      <footer
-        data-site-footer
-        className="relative isolate overflow-hidden border-t border-[var(--ep-line)] bg-[var(--ep-surface)] px-4 py-9 sm:px-6 sm:py-11 lg:px-8 lg:py-14 xl:py-16"
-      >
-        <div className="ep-footer-inner mx-auto w-full max-w-[1280px]">
-          <div className="ep-footer-grid grid grid-cols-2 gap-x-5 gap-y-8 border-b border-[var(--ep-line)] pb-8 sm:gap-x-8 sm:gap-y-9 sm:pb-9 lg:grid-cols-[1.45fr_0.72fr_0.95fr_0.88fr] lg:gap-12">
-            <div className="ep-footer-brand col-span-2 min-w-0 border-0 bg-transparent p-0 shadow-none ring-0 lg:col-span-1">
-              <Link
-                to="/"
-                resetScroll
-                className="inline-flex rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ep-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ep-bg)]"
-                aria-label="Ecoprawn home"
-                activeOptions={{ exact: true }}
-              >
-                <BrandMark size={38} />
-              </Link>
-              <p className="mt-4 max-w-[25rem] text-sm leading-6 text-[var(--ep-text-muted)]">
-                AIoT monitoring and precision feeding for indoor shrimp farms.
-              </p>
-            </div>
+    <footer className="ep-ft">
+      <div className="ep-ft-wrap">
+        <div className="ep-ft-top">
+          <Link to="/" className="ep-brand ep-ft-brand" aria-label="Ecoprawn home">
+            <span className="ep-mark-box" aria-hidden="true"><span className="ep-mark" /></span>
+            Ecoprawn
+          </Link>
 
-            <div className="ep-footer-explore min-w-0 border-0 bg-transparent p-0 shadow-none ring-0">
-              <h2 className={headingClass}>Explore</h2>
-              <nav
-                className="mt-3 flex flex-col items-start gap-1 text-[var(--ep-primary)]"
-                aria-label="Footer navigation"
-              >
-                <Link className={linkClass} to="/" resetScroll activeOptions={{ exact: true }}>
-                  Home
-                </Link>
-                <Link className={linkClass} to="/about" activeOptions={{ exact: true }}>
-                  About
-                </Link>
-                <Link className={linkClass} to="/contact" activeOptions={{ exact: true }}>
-                  Contact
-                </Link>
-              </nav>
-            </div>
+          <nav aria-label="Platform">
+            <p className="ep-ft-title">Platform</p>
+            <Link to="/" hash="tools">Water monitoring</Link>
+            <Link to="/" hash="tools">Precision feeding</Link>
+            <Link to="/" hash="tools">Camera assessment</Link>
+          </nav>
 
-            <div className="ep-footer-platform min-w-0 border-0 bg-transparent p-0 shadow-none ring-0">
-              <h2 className={headingClass}>Platform</h2>
-              <ul className="mt-3 flex flex-col gap-3 text-sm leading-5 text-[var(--ep-text-muted)]">
-                <li>Five water parameters</li>
-                <li>Camera assessment</li>
-                <li>Precision feeding</li>
-                <li>Contained effluent routing</li>
-              </ul>
-            </div>
+          <nav aria-label="Explore">
+            <p className="ep-ft-title">Explore</p>
+            <Link to="/" hash="flow-title">How it works</Link>
+            <Link to="/about">About the project</Link>
+            <Link to="/" hash="faq-title">FAQs</Link>
+          </nav>
 
-            <div className="ep-footer-account min-w-0 border-0 bg-transparent p-0 shadow-none ring-0">
-              <h2 className={headingClass}>Get started</h2>
-              <p className="mt-3 max-w-[15rem] text-sm leading-6 text-[var(--ep-text-muted)]">
-                Explore Ecoprawn’s monitoring and feeding tools.
-              </p>
-              <nav
-                className="mt-2 flex flex-col items-start gap-0 text-[var(--ep-primary)]"
-                aria-label="Account"
-              >
-                <AuthLink className={linkClass}>Sign in</AuthLink>
-                <Link to="/contact" hash="contact-form" className={linkClass}>
-                  Book a demo
-                </Link>
-              </nav>
-            </div>
-          </div>
-
-          <div className="ep-footer-bottom flex flex-col gap-2 pt-5 text-xs leading-5 text-[var(--ep-text-muted)] sm:flex-row sm:items-center sm:justify-between sm:pt-6">
-            <p>
-              University of Caloocan City · Computer Studies Department · CS 118
-            </p>
-            <p>© {new Date().getFullYear()} Ecoprawn. All rights reserved.</p>
-          </div>
+          <nav aria-label="Get started">
+            <p className="ep-ft-title">Get started</p>
+            <Link to="/contact" hash="contact-form" className="ep-ft-accent">Book a demo</Link>
+            <Link to="/contact">Contact the team</Link>
+            <AuthLink>Log in</AuthLink>
+          </nav>
         </div>
-      </footer>
 
-    </>
+        <div className="ep-ft-bottom">
+          <span>© {new Date().getFullYear()} Ecoprawn. All rights reserved.</span>
+          <span>University of Caloocan City, Computer Studies Department, CS 118</span>
+        </div>
+      </div>
+    </footer>
   );
 }
