@@ -45,7 +45,7 @@ export function LandingPage() {
       <main id="main" tabIndex={-1}>
         <section className="mx-hero lp-hero" aria-labelledby="hero-title">
           <div className="lp-hero-photos" aria-hidden="true">
-            {["hero-tanks", "hero-greenhouse", "hero-team"].map((name) => (
+            {["hero-greenhouse", "hero-tanks",  "hero-team"].map((name) => (
               <img key={name} src={`/assets/landing/${name}.webp`} alt="" />
             ))}
           </div>

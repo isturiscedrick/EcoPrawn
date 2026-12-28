@@ -79,3 +79,15 @@ html {
   scroll-behavior: auto !important;
 }
 
+/* Inter everywhere, including headings and monospace text. */
+:root {
+  --font-display: "Inter", system-ui, sans-serif;
+}
+.font-mono,
+code,
+kbd,
+pre,
+samp {
+  font-family: "Inter", system-ui, sans-serif;
+}
+

@@ -43,3 +43,50 @@
   .ep-landing.mx .lp-hero-photos img:not(:nth-child(2)) { display: block; }
   .ep-landing.mx .lp-hero-photos img:nth-child(3) { object-position: center 20%; }
 }
+
+/* Landing buttons: header, hero and bottom banner. */
+.ep-landing.mx a.ep-book-demo-link,
+.ep-landing.mx a.lp-ghost,
+.ep-landing.mx .ep-hd.ep-hd a.ep-hd-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 0 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ep-landing.mx a.ep-book-demo-link { min-width: 160px; box-shadow: none; }
+.ep-landing.mx .ep-hd.ep-hd a.ep-hd-cta { min-width: 152px; }
+
+.ep-landing.mx a.lp-ghost {
+  min-width: 184px;
+  gap: 12px;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(11 60 70 / 0.6);
+  color: #fff;
+}
+.ep-landing.mx a.lp-ghost::after { content: "↓"; }
+.ep-landing.mx a.lp-ghost:hover {
+  border-color: #fff;
+  background: rgb(11 60 70 / 0.85);
+  color: #fff;
+}
+
+/* Hero fills the screen and scales with its height, including when zoomed. */
+.ep-landing.mx .mx-hero.lp-hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: clamp(5rem, 14svh, 7rem) clamp(1.5rem, 6svh, 5rem);
+}
+.ep-landing.mx .mx-hero.lp-hero h1 {
+  font-size: clamp(2.25rem, min(7vw, 12svh), 5.25rem);
+}
+.ep-landing.mx .mx-hero.lp-hero p {
+  margin-block: clamp(0.75rem, 3svh, 1.5rem) clamp(1rem, 4svh, 2rem);
+}
