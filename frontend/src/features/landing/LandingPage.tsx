@@ -1,24 +1,37 @@
 import "@/styles/marketing.css";
 import "@/styles/marketing/landing-style.css";
-import { Link } from "@tanstack/react-router";
+import "@/styles/marketing/landing-bento.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { ContactForm } from "@/features/contact/ContactForm";
-import { waterQualityThresholds } from "@/content/landing-preview";
-import { platformCapabilities } from "./landing-content";
+import { BookDemoLink } from "@/components/layout/BookDemoLink";
 
-const stats = [
-  ["5", "Water parameters tracked"],
-  ["3", "Connected farm tools"],
-  ["≥ 4.5", "Dissolved oxygen limit, mg/L"],
-  ["26–30", "Target temperature, °C"],
+const art = (name: string) => `/assets/landing/${name}.svg`;
+
+const steps = [
+  ["01", "Monitor", "Track five water parameters against your configured limits."],
+  ["02", "Respond", "Threshold alerts show which tank needs attention. Low oxygen can trigger backup aeration."],
+  ["03", "Plan ahead", "Forecasts are advisory only. You decide on feeding and aeration."],
+];
+
+// Illustrative rows, not live readings.
+const tanks = [
+  ["Tank 1", "6.2", "7.9", "28.4"],
+  ["Tank 2", "5.8", "8.0", "28.9"],
+  ["Tank 3", "4.3", "7.8", "29.1"],
+  ["Tank 4", "6.0", "8.1", "28.2"],
+];
+
+const notes = [
+  ["Qualified growth estimates", "Size and weight come from qualified captures. Biomass needs an approved stock count."],
+  ["Contained discharge", "Exchange water is routed to holding or irrigation."],
+  ["Responsible resource use", "Daily feed caps and a manual pause. Feed-waste savings remain unproven."],
 ];
 
 const questions = [
-  ["How does camera assessment work?", "A camera estimates size and weight from qualified captures on a scale-marked tray. Biomass requires an approved stock count."],
-  ["What controls feeding and aeration?", "Feeding uses approved schedules, daily caps, and a manual pause. Low measured oxygen can trigger backup aeration; forecasts are advisory."],
-  ["Where does exchange water go?", "It is routed to holding or irrigation. Wetland and mangrove trials are deferred, and discharge safety must be tested."],
-  ["Is the public page showing real farm data?", "No. Figures on this page are targets and illustrative information."],
+  ["Can Ecoprawn diagnose or prevent disease?", "No. Ecoprawn monitors water, assesses size and weight, and supports feeding. It does not diagnose disease."],
+  ["How is growth estimated?", "A camera estimates size and weight from qualified captures on a scale-marked tray."],
+  ["What controls feeding and aeration?", "Feeding uses approved schedules, daily caps, and a manual pause. Forecasts are advisory."],
+  ["Where does exchange water go?", "To holding or irrigation. Wetland and mangrove trials are deferred."],
 ];
 
 export function LandingPage() {
@@ -30,80 +43,108 @@ export function LandingPage() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1}>
-        <section className="mx-hero" aria-labelledby="hero-title">
+        <section className="mx-hero lp-hero" aria-labelledby="hero-title">
           <div className="mx-wrap">
-            <h1 id="hero-title">Shrimp farming, always in range.</h1>
-            <p>AIoT monitoring, camera-assisted growth estimates, and precision feeding for indoor white shrimp farms.</p>
-            <a className="mx-btn mx-btn-light" href="#tools">Explore our tools</a>
+            <h1 id="hero-title">Shrimp farming always in range</h1>
+            <p>Water monitoring, automated feeding, and camera-based growth estimates in one workspace.</p>
+            <div className="lp-actions">
+              <BookDemoLink label="Book a demo" />
+              <a className="mx-btn lp-ghost" href="#tools">Explore the platform</a>
+            </div>
           </div>
         </section>
 
         <section id="tools" className="mx-section" aria-labelledby="tools-title">
           <div className="mx-wrap">
-            <div className="mx-split">
-              <h2 id="tools-title">Our tools</h2>
-              <div>
-                <p>Three tools that work from one workspace: watch the water, assess growth, and plan each feeding.</p>
-                <Link className="mx-btn" to="/about">See how they work</Link>
+            <h2 id="tools-title" className="lp-center">One farm. <span className="lp-accent">Three smart tools.</span></h2>
+            <div className="lp-grid">
+              <figure className="lp-photo">
+                <img src={art("water")} alt="Illustration of a sensor probe beside a shrimp" />
+                <h3>Your water. In clear view.</h3>
+              </figure>
+              <div className="lp-stack">
+                <figure className="lp-photo">
+                  <img src={art("feeding")} alt="Illustration of feed pellets dropping into a tank" loading="lazy" />
+                  <h3>Right amount. Right time.</h3>
+                </figure>
+                <figure className="lp-photo">
+                  <img src={art("camera")} alt="Illustration of a camera measuring a shrimp on a marked tray" loading="lazy" />
+                  <h3>Look closer. Without netting.</h3>
+                </figure>
+              </div>
+              <div className="lp-stack">
+                <div className="lp-card">
+                  <p>Feed is dispensed on approved schedules and recorded.</p>
+                  <p className="lp-note">Daily cap and manual pause available.</p>
+                </div>
+                <div className="lp-card">
+                  <p>Camera estimates of shrimp size and weight.</p>
+                  <div className="lp-bars" aria-hidden="true">
+                    {[30, 38, 45, 52, 60, 68, 79, 90].map((h) => <i key={h} style={{ height: `${h}%` }} />)}
+                  </div>
+                  <small>Sample trend</small>
+                </div>
               </div>
             </div>
-            <ol className="mx-cards">
-              {platformCapabilities.map((item, i) => (
-                <li key={item.title}>
-                  <span className="mx-num">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <Link to="/about">Learn more<span className="sr-only"> about {item.title}</span></Link>
-                </li>
+          </div>
+        </section>
+
+        <section className="mx-section lp-band" aria-labelledby="flow-title">
+          <div className="mx-wrap">
+            <h2 id="flow-title">Monitor. Respond. Plan ahead.</h2>
+            <ol className="lp-steps">
+              {steps.map(([n, title, body]) => (
+                <li key={n}><b>{n}</b><h3>{title}</h3><p>{body}</p></li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="mx-section mx-dark" aria-labelledby="numbers-title">
+        <section className="mx-section" aria-labelledby="view-title">
           <div className="mx-wrap">
-            <h2 id="numbers-title">Built around clear limits.</h2>
-            <dl className="mx-stats">
-              {stats.map(([value, label]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
+            <div className="mx-split">
+              <h2 id="view-title">Your farm in view.<br />You in control.</h2>
+              <p>Remote monitoring supports your team. It does not replace routine checks and calibration.</p>
+            </div>
+            <div className="mx-split" style={{ marginTop: "2rem" }}>
+              <figure className="lp-photo">
+                <img src={art("hero")} alt="Illustration of an indoor farm with round tanks" loading="lazy" />
+                <div className="lp-preview" style={{ position: "relative", maxWidth: "15rem" }}>
+                  <small>Tank 1 sample</small>
+                  <div><strong>6.2 mg/L</strong> oxygen, <strong>28.4 °C</strong></div>
                 </div>
+              </figure>
+              <div className="lp-preview lp-card">
+                <h3>Every tank, in view.</h3>
+                <table>
+                  <caption className="sr-only">Sample tank readings</caption>
+                  <thead><tr><th>Tank</th><th>DO mg/L</th><th>pH</th><th>°C</th></tr></thead>
+                  <tbody>
+                    {tanks.map((row) => (
+                      <tr key={row[0]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+                <small>Sample data</small>
+              </div>
+            </div>
+            <div className="lp-three">
+              {notes.map(([title, body]) => (
+                <div key={title}><h3>{title}</h3><p>{body}</p></div>
               ))}
-            </dl>
-          </div>
-        </section>
-
-        <section className="mx-section" aria-labelledby="story-title">
-          <div className="mx-wrap mx-split">
-            <h2 id="story-title">One farm. Connected readings. Shared routine.</h2>
-            <div>
-              <p>Ecoprawn brings water readings, feeding records, and camera assessments together, so the people running the tanks work from the same information.</p>
-              <Link className="mx-btn" to="/about">About us</Link>
             </div>
           </div>
         </section>
 
-        <section className="mx-section mx-tint" aria-labelledby="water-title">
-          <div className="mx-wrap">
-            <h2 id="water-title">What we watch in every tank</h2>
-            <ul className="mx-strip">
-              {waterQualityThresholds.map((t) => (
-                <li key={t.label}>
-                  <strong>{t.label}</strong>
-                  <span>{t.range}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="mx-section" aria-labelledby="faq-title">
+        <section className="mx-section mx-tint" aria-labelledby="faq-title">
           <div className="mx-wrap mx-split">
-            <h2 id="faq-title">Common questions</h2>
             <div>
-              {questions.map(([q, a]) => (
-                <details key={q}>
+              <h2 id="faq-title">Good questions.<br />Clear answers.</h2>
+              <p>Still have one? <a href="/contact">Talk to the Ecoprawn team</a>.</p>
+            </div>
+            <div>
+              {questions.map(([q, a], i) => (
+                <details key={q} name="faq" open={i === 0}>
                   <summary>{q}</summary>
                   <p>{a}</p>
                 </details>
@@ -112,13 +153,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="inquire" className="mx-section mx-tint" aria-labelledby="inquire-title">
-          <div className="mx-wrap mx-split">
-            <div>
-              <h2 id="inquire-title">Connect with our team.</h2>
-              <p>Tell us about your farm or the collaboration you have in mind.</p>
-            </div>
-            <ContactForm />
+        <section className="mx-section lp-band lp-cta" aria-labelledby="cta-title">
+          <div className="mx-wrap">
+            <h2 id="cta-title">A clearer view.<br />A smarter routine.</h2>
+            <p>Let’s talk about your indoor shrimp farm.</p>
+            <BookDemoLink label="Book a demo" />
           </div>
         </section>
       </main>
