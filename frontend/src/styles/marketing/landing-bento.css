@@ -51,8 +51,8 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  justify-content: center;
+  gap: 8px;
   padding: 0 16px;
   border-radius: 4px;
   font-size: 13px;
@@ -89,4 +89,28 @@
 }
 .ep-landing.mx .mx-hero.lp-hero p {
   margin-block: clamp(0.75rem, 3svh, 1.5rem) clamp(1rem, 4svh, 2rem);
+}
+
+/* One farm. Three smart tools: photo and text pairs. */
+.ep-landing.mx .lp-grid.lp-tools { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.ep-landing.mx .lp-tool { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ep-landing.mx .lp-tools .lp-photo { min-height: 15rem; border-radius: 0; }
+.ep-landing.mx .lp-tools .lp-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(4 22 27 / .45), transparent 40%, rgb(4 22 27 / .85)); }
+.ep-landing.mx .lp-tools .lp-photo h3 { z-index: 1; }
+.ep-landing.mx .lp-tools .lp-eyebrow { position: absolute; z-index: 1; top: 1.25rem; left: 1.5rem; color: #fff; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.ep-landing.mx .lp-info { display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; background: #f8fafc; }
+.ep-landing.mx .lp-info::before { content: ""; width: 1.5rem; height: 3px; margin-bottom: 1rem; background: #087e8b; }
+.ep-landing.mx .lp-info p { margin: 0; font-size: .9rem; }
+.ep-landing.mx .lp-chip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: .75rem 1rem; border-radius: 4px; background: #f1f5f9; color: #0b2c34; font-size: .8rem; }
+.ep-landing.mx .lp-chip small, .ep-landing.mx .lp-chip strong { display: block; }
+.ep-landing.mx .lp-chip-feed { background: #fbeee2; color: #7a4a0b; }
+.ep-landing.mx .lp-chip-grow { background: #e0f0ee; }
+.ep-landing.mx .lp-chip .lp-bars { flex: 1; max-width: 9rem; height: 2.5rem; gap: 4px; margin: 0; }
+
+@media (min-width: 700px) {
+  .ep-landing.mx .lp-tool-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+}
+@media (min-width: 900px) {
+  .ep-landing.mx .lp-grid.lp-tools { grid-template-columns: minmax(0, 1.5fr) minmax(0, 2.25fr); grid-template-rows: repeat(2, minmax(15rem, auto)); }
+  .ep-landing.mx .lp-tool-main { grid-row: 1 / span 2; grid-template-rows: 1fr auto; }
 }

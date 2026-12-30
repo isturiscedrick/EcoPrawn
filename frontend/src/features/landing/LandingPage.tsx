@@ -62,32 +62,56 @@ export function LandingPage() {
         <section id="tools" className="mx-section" aria-labelledby="tools-title">
           <div className="mx-wrap">
             <h2 id="tools-title" className="lp-center">One farm. <span className="lp-accent">Three smart tools.</span></h2>
-            <div className="lp-grid">
-              <figure className="lp-photo">
-                <img src={art("water")} alt="Illustration of a sensor probe beside a shrimp" />
-                <h3>Your water. In clear view.</h3>
-              </figure>
-              <div className="lp-stack">
+            <div className="lp-grid lp-tools">
+              <div className="lp-tool lp-tool-main">
                 <figure className="lp-photo">
-                  <img src={art("feeding")} alt="Illustration of feed pellets dropping into a tank" loading="lazy" />
-                  <h3>Right amount. Right time.</h3>
+                  <img src="/assets/landing/tools-water.webp" alt="Round water tanks inside a greenhouse farm" loading="lazy" />
+                  <span className="lp-eyebrow">01 / Water monitoring</span>
+                  <h3>Your water.<br />In clear view.</h3>
                 </figure>
-                <figure className="lp-photo">
-                  <img src={art("camera")} alt="Illustration of a camera measuring a shrimp on a marked tray" loading="lazy" />
-                  <h3>Look closer. Without netting.</h3>
-                </figure>
-              </div>
-              <div className="lp-stack">
-                <div className="lp-card">
-                  <p>Feed is dispensed on approved schedules and recorded.</p>
-                  <p className="lp-note">Daily cap and manual pause available.</p>
-                </div>
-                <div className="lp-card">
-                  <p>Camera estimates of shrimp size and weight.</p>
-                  <div className="lp-bars" aria-hidden="true">
-                    {[30, 38, 45, 52, 60, 68, 79, 90].map((h) => <i key={h} style={{ height: `${h}%` }} />)}
+                <div className="lp-info">
+                  <p>Dissolved oxygen, pH, temperature, salinity, and water level.</p>
+                  <div className="lp-chip">
+                    <div>
+                      <small>Dissolved oxygen (sample)</small>
+                      <strong>6.4 mg/L</strong>
+                    </div>
+                    <small>In range</small>
                   </div>
-                  <small>Sample trend</small>
+                </div>
+              </div>
+
+              <div className="lp-tool lp-tool-side">
+                <figure className="lp-photo">
+                  <img src="/assets/landing/tools-feeding.webp" alt="Rows of stocked tanks at sunset" loading="lazy" />
+                  <span className="lp-eyebrow">02 / Precision feeding</span>
+                  <h3>Right amount.<br />Right time.</h3>
+                </figure>
+                <div className="lp-info">
+                  <p>Approved schedules and delivery logs.</p>
+                  <div className="lp-chip lp-chip-feed">
+                    <div>
+                      <strong>You control feeding</strong>
+                      <small>Daily feed cap · Manual pause</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lp-tool lp-tool-side">
+                <figure className="lp-photo">
+                  <img src="/assets/landing/tools-camera.webp" alt="Farm worker checking tank water with a handheld meter" loading="lazy" />
+                  <span className="lp-eyebrow">03 / Computer vision</span>
+                  <h3>Look closer.<br />Without netting.</h3>
+                </figure>
+                <div className="lp-info">
+                  <p>Camera + marked tray. Experimental size and weight estimates.</p>
+                  <div className="lp-chip lp-chip-grow">
+                    <small>Sample trend</small>
+                    <div className="lp-bars" aria-hidden="true">
+                      {[30, 38, 45, 52, 60, 68, 79, 90].map((h) => <i key={h} style={{ height: `${h}%` }} />)}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
