@@ -53,3 +53,25 @@
   .ep-landing.mx .sx-view { grid-template-columns: 1fr 1fr; }
   .ep-landing.mx .sx-faq-grid { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
 }
+
+/* ---------- Responsive fixes ---------- */
+
+/* All sizes: older shared CSS lets text break in the middle of a word. */
+.ep-landing.mx :is(h1, h2, h3, p, li, a, button) { overflow-wrap: break-word; }
+.ep-landing.mx .sx-flow h2 + p { margin-top: 1rem; }
+
+/* Tablet landscape and small laptop: the three tool cards are too narrow
+   in two columns, so stack them. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .ep-landing.mx .lp-grid.lp-tools { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .ep-landing.mx .lp-tool-main { grid-row: auto; grid-template-rows: auto; }
+}
+
+/* Phones: matching hero buttons, and a sample table that fits. */
+@media (max-width: 479px) {
+  .ep-landing.mx .lp-actions { flex-direction: column; align-items: center; }
+  .ep-landing.mx .lp-actions > a { width: min(100%, 18rem); }
+  .ep-landing.mx .sx-card { padding: 1rem; }
+  .ep-landing.mx .sx-card table { font-size: .7rem; }
+  .ep-landing.mx .sx-card :is(th, td) { padding: .65rem .15rem; }
+}
