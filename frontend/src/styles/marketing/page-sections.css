@@ -1,0 +1,26 @@
+/* About and Contact additions on top of the landing styles. Scoped to .ep-landing.mx. */
+
+/* Shorter photo hero than the landing page. */
+.ep-landing.mx .mx-hero.lp-hero.pg-hero {
+  min-height: clamp(26rem, 70svh, 40rem);
+  padding-block: 7rem 4rem;
+  background:
+    linear-gradient(rgb(4 22 27 / .74), rgb(4 22 27 / .6) 50%, rgb(4 22 27 / .82)),
+    var(--pg-photo) center / cover,
+    #04191d;
+}
+.ep-landing.mx .pg-hero-about { --pg-photo: url("/assets/landing/hero-tanks.webp"); }
+.ep-landing.mx .pg-hero-contact { --pg-photo: url("/assets/landing/hero-greenhouse.webp"); }
+
+.ep-landing.mx .sx-steps strong { display: block; color: #fff; }
+.ep-landing.mx .pg-link { color: #087e8b; font-weight: 600; }
+
+/* Contact form: same corners, borders and button as the landing page. */
+.ep-landing.mx .pg-form { min-width: 0; }
+.ep-landing.mx .pg-form :is(form, [role="status"]) { border-color: #dbe2ea; border-radius: 6px; background: #fff; box-shadow: none; }
+.ep-landing.mx .pg-form :is(input, select, textarea) { border-color: #dbe2ea; border-radius: 4px; font-size: 16px; }
+.ep-landing.mx .pg-form :is(input, select, textarea):focus { border-color: #087e8b; }
+.ep-landing.mx .pg-form button { min-height: 48px; border: 1px solid #087e8b; border-radius: 4px !important; font-size: 13px; font-weight: 600; translate: none; }
+.ep-landing.mx .pg-form button[type="submit"] { background: #087e8b; color: #fff; }
+.ep-landing.mx .pg-form button[type="submit"]:hover { border-color: #066874; background: #066874; }
+.ep-landing.mx .pg-form [role="status"] h2 { font-size: 1.5rem; margin-bottom: .5rem; }

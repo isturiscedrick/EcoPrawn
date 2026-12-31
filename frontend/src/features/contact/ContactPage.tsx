@@ -1,55 +1,40 @@
 import "@/styles/marketing.css";
+import "@/styles/marketing/landing-style.css";
+import "@/styles/marketing/landing-bento.css";
+import "@/styles/marketing/landing-redesign.css";
+import "@/styles/marketing/page-sections.css";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { PageHero } from "@/components/layout/PageHero";
-import { PublicSectionHeading } from "@/components/layout/PublicSectionHeading";
-import { Icon } from "@/components/ui/Icon";
 import { ContactForm } from "./ContactForm";
-
-const SECTION_PAD = "px-4 py-16 sm:px-8 sm:py-20 lg:py-24";
 
 export function ContactPage() {
   return (
-    <div className="ep-landing ep-contact-page flex flex-col">
-      <a
-        href="#main"
-        className="sr-only z-[120] rounded-lg bg-[var(--ep-accent)] px-4 py-2 text-sm font-semibold text-[var(--ep-on-accent)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
+    <div className="ep-landing mx">
+      <a href="#main" className="sr-only z-[120] rounded bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
       <SiteHeader />
 
-      <main id="main" tabIndex={-1} className="focus:outline-none">
-        <PageHero
-          title={
-            <>
-              <span>Contact</span>
-              <span data-page-hero-accent="">{" "}us.</span>
-            </>
-          }
-          lead="Questions about the project or collaboration?"
-          actions={
-            <>
-              <a href="#contact-form">
-                Write a message <Icon name="arrow-right" size={16} />
-              </a>
-              <Link to="/about">
-                About the project <Icon name="arrow-up-right" size={16} />
-              </Link>
-            </>
-          }
-        />
+      <main id="main" tabIndex={-1}>
+        <section className="mx-hero lp-hero pg-hero pg-hero-contact" aria-labelledby="contact-title">
+          <div className="mx-wrap">
+            <h1 id="contact-title">Contact us.</h1>
+            <p>Questions about the project or collaboration?</p>
+            <div className="lp-actions">
+              <a className="mx-btn lp-ghost" href="#contact-form">Write a message</a>
+            </div>
+          </div>
+        </section>
 
-        <section id="contact" className={`ep-contact-details-section ${SECTION_PAD}`}>
-          <div className="mx-auto w-full max-w-[760px]">
-            <PublicSectionHeading
-              eyebrow="Get in touch"
-              title="Send an inquiry."
-              description="Choose a topic and tell us what you need."
-              className="mb-8 w-full sm:mb-10"
-            />
-            <div id="contact-form" data-contact-form="" tabIndex={-1} className="scroll-mt-24 focus:outline-none">
+        <section className="mx-section mx-tint" aria-labelledby="inquiry-title">
+          <div className="mx-wrap sx-faq-grid">
+            <div>
+              <h2 id="inquiry-title">Send an<br /><span className="lp-accent">inquiry.</span></h2>
+              <p>Choose a topic and tell us what you need.</p>
+              <Link to="/about" className="pg-link">About the project ↗</Link>
+            </div>
+            <div id="contact-form" tabIndex={-1} className="pg-form scroll-mt-24 focus:outline-none">
               <ContactForm />
             </div>
           </div>

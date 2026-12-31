@@ -6,16 +6,18 @@ import "@/styles/marketing/site-chrome.css";
 
 const links = [
   { label: "Platform", to: "/", hash: "tools" },
-  { label: "How it works", to: "/", hash: "flow-title" },
   { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ] as const;
+
+// Pages with a dark hero behind the header.
+const darkHeroPaths = ["/", "/login", "/about", "/contact"];
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // Only the landing page has a dark hero behind the header.
-  const overDark = (pathname === "/" || pathname === "/login") && !scrolled && !open;
+  const overDark = darkHeroPaths.includes(pathname) && !scrolled && !open;
 
   useEffect(() => setOpen(false), [pathname]);
 
