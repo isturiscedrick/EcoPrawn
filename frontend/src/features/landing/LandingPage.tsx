@@ -2,6 +2,10 @@ import "@/styles/marketing.css";
 import "@/styles/marketing/landing-style.css";
 import "@/styles/marketing/landing-bento.css";
 import "@/styles/marketing/landing-redesign.css";
+import "@/styles/marketing/page-sections.css";
+import "@/styles/marketing/landing-motion.css";
+import { ContactForm } from "@/features/contact/ContactForm";
+import { useLandingMotion } from "./useLandingMotion";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BookDemoLink } from "@/components/layout/BookDemoLink";
@@ -33,6 +37,8 @@ const questions = [
 ];
 
 export function LandingPage() {
+  useLandingMotion();
+
   return (
     <div className="ep-landing mx">
       <a href="#main" className="sr-only z-[120] rounded bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">

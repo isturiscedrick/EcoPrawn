@@ -78,10 +78,9 @@
   color: #fff;
 }
 
-/* Hero fills the screen and scales with its height, including when zoomed. */
+/* Hero height is capped like About and Contact, so it stays in proportion when zoomed out. */
 .ep-landing.mx .mx-hero.lp-hero {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: clamp(26rem, 70svh, 40rem);
   padding-block: clamp(5rem, 14svh, 7rem) clamp(1.5rem, 6svh, 5rem);
 }
 .ep-landing.mx .mx-hero.lp-hero h1 {
