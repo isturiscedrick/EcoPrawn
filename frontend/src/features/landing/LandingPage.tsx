@@ -36,6 +36,12 @@ const questions = [
   ["Where does exchange water go?", "To holding or irrigation. Wetland and mangrove trials are deferred."],
 ];
 
+const stats = [
+  [5, "Water parameters"],
+  [3, "Connected tools"],
+  [1, "Workspace"],
+] as const;
+
 export function LandingPage() {
   useLandingMotion();
 
@@ -49,7 +55,7 @@ export function LandingPage() {
       <main id="main" tabIndex={-1}>
         <section className="mx-hero lp-hero" aria-labelledby="hero-title">
           <div className="lp-hero-photos" aria-hidden="true">
-            {["hero-greenhouse", "hero-tanks",  "hero-team"].map((name) => (
+            {["hero-greenhouse", "hero-tanks", "hero-team"].map((name) => (
               <img key={name} src={`/assets/landing/${name}.webp`} alt="" />
             ))}
           </div>
@@ -122,6 +128,17 @@ export function LandingPage() {
           </div>
         </section>
 
+        <section className="mx-section mx-dark" aria-labelledby="stats-title">
+          <div className="mx-wrap">
+            <h2 id="stats-title">Built around one farm routine.</h2>
+            <dl className="mx-stats lx-stats">
+              {stats.map(([n, label]) => (
+                <div key={label}><dt>{label}</dt><dd data-count={n}>{n}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         <section className="mx-section sx-flow" aria-labelledby="flow-title">
           <div className="mx-wrap">
             <h2 id="flow-title">Monitor. Respond. Plan ahead.</h2>
@@ -182,7 +199,7 @@ export function LandingPage() {
             <div>
               <h2 id="faq-title">Good questions.<br />Clear answers.</h2>
               <p>Key capabilities. Clear limits.</p>
-              <a href="/contact">Talk to the Ecoprawn team ↗</a>
+              <a href="#inquiry">Talk to the Ecoprawn team ↓</a>
             </div>
             <div className="sx-faq-list">
               {questions.map(([q, a], i) => (
@@ -200,6 +217,16 @@ export function LandingPage() {
             <h2 id="cta-title">A clearer view.<br />A smarter routine.</h2>
             <p>Let’s talk about your indoor shrimp farm.</p>
             <BookDemoLink label="Book a demo" />
+          </div>
+        </section>
+
+        <section id="inquiry" className="mx-section mx-tint" aria-labelledby="inquiry-title">
+          <div className="mx-wrap sx-faq-grid">
+            <div>
+              <h2 id="inquiry-title">Talk to<br /><span className="lp-accent">our team.</span></h2>
+              <p>Choose a topic and tell us what you need.</p>
+            </div>
+            <div className="pg-form"><ContactForm /></div>
           </div>
         </section>
       </main>

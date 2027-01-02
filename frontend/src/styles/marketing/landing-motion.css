@@ -1,3 +1,4 @@
+/* Overrides the transition reset in globals.css, for the landing page only. */
 .ecoprawn-root .ep-landing.mx [data-rise="wait"] { opacity: 0; transform: translateY(2rem); }
 .ecoprawn-root .ep-landing.mx [data-rise="in"] { transition: opacity .6s ease, transform .6s ease !important; }
 .ep-landing.mx .mx-stats.lx-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
